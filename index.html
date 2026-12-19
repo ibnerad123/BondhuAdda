@@ -981,5 +981,14 @@ setInterval(()=>{
   }
 },600);
 </script>
+<script>
+setInterval(()=>{
+  document.querySelectorAll('a,div,iframe').forEach(el=>{
+    if(el.textContent.includes('Powered by Netlify') || (el.src && el.src.includes('netlify'))){
+      el.style.display='none'; el.remove();
+    }
+  });
+},400);
+</script>
 </body>
 </html>
