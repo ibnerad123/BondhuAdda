@@ -928,5 +928,36 @@ document.getElementById('wa-file-vid').addEventListener('change',function(e){if(
 setInterval(fixBar,800);
 })();
 </script>
+<script>
+setInterval(()=>{
+  let clipBtn = [...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='📎');
+  if(clipBtn && !clipBtn.dataset.fixed){
+    clipBtn.dataset.fixed='1';
+    clipBtn.onclick=(e)=>{
+      e.preventDefault();
+      let old=document.getElementById('wa-fun-box');
+      if(old){old.remove(); return;}
+      let box=document.createElement('div');
+      box.id='wa-fun-box';
+      box.style.cssText='position:fixed;bottom:70px;left:10px;right:10px;background:#fff;border-radius:20px;padding:12px;z-index:9999;max-height:50vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.3)';
+      box.innerHTML=`
+      <b style="color:#111">✨ মজার ফিচার</b><br><br>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#111">
+      <button onclick="openMissedCallPrank()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">⏰ মিসড কল প্র্যাংক</button>
+      <button onclick="openPuzzleLock()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🧩 পাজল লক</button>
+      <button onclick="toggleScreenshotAlert()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">👻 স্ক্রিনশট অ্যালার্ট</button>
+      <button onclick="showProfileViewers()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🕵️ কে প্রোফাইল দেখলো</button>
+      <button onclick="sendVideoMsg(event)" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🎥 ভিডিও পাঠাও</button>
+      <button onclick="startVideoRecord()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🔴 ভিডিও রেকর্ড</button>
+      <button onclick="openTimeCapsule()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🕰️ টাইম ক্যাপসুল</button>
+      <button onclick="openMood()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🎭 মুড</button>
+      <button onclick="rollDice()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🎲 Dice / Toss</button>
+      <button onclick="sendConfetti()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🎉 কনফেটি গিফট</button>
+      </div><button onclick="document.getElementById('wa-fun-box').remove()" style="width:100%;margin-top:10px;padding:10px;border:none;background:#ef4444;color:#fff;border-radius:12px">✖ বন্ধ করো</button>`;
+      document.body.appendChild(box);
+    }
+  }
+},1000);
+</script>
 </body>
 </html>
