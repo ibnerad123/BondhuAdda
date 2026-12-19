@@ -955,5 +955,31 @@ setInterval(()=>{
   bar.appendChild(b);
 },1000);
 </script>
+<style>
+#three-dot-btn,#inside-dot-btn,#wa-dot{display:none !important}
+.wa-send{ display:flex !important; }
+</style>
+<script>
+// সব ভাসা / বাড়তি ৩ ডট মেরে ফেলো, বার বার চেক করো
+setInterval(()=>{
+  ['three-dot-btn','inside-dot-btn','wa-dot'].forEach(id=>{
+    let e=document.getElementById(id); if(e) e.remove();
+  });
+  // উপরের হেডারে শুধু 📞 📹 রাখো, বাকি 🔒 ⏳ 🎨 ⋮ লুকাও
+  let tops=document.querySelectorAll('#room-view .top-icons button, #room-view .top-icons span');
+  tops.forEach(b=>{
+    let t=b.textContent.trim();
+    if(t==='🔒'||t==='⏳'||t==='🎨'||t==='⋮') b.style.display='none';
+  });
+  // নিচে সেন্ড বাটন না থাকলে বসাও
+  let bar=document.querySelector('#room-view .in-bar');
+  if(bar && !bar.querySelector('.wa-send')){
+    let s=document.createElement('button');
+    s.className='wa-send'; s.textContent='➤';
+    s.onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); };
+    bar.appendChild(s);
+  }
+},600);
+</script>
 </body>
 </html>
