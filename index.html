@@ -1005,5 +1005,81 @@ setInterval(()=>{
   `;
 },800);
 </script>
+<!-- ===== সব একসাথে - FINAL ===== -->
+<input type="file" id="my-pic" accept="image/*" hidden>
+<style>
+#room-view .in-bar{ display:flex !important; width:100% !important; box-sizing:border-box !important; gap:2px !important; padding:5px 4px !important; overflow:hidden !important; }
+#room-view .in-bar input{ flex:1 !important; min-width:0 !important; padding:10px 8px !important; font-size:14px !important; }
+#room-view .in-bar button{ flex-shrink:0 !important; padding:2px !important; font-size:20px !important; }
+#my-send2{ width:40px !important; height:40px !important; min-width:40px !important; border-radius:50% !important; background:#00a884 !important; color:#fff !important; border:none !important; font-size:18px !important; }
+#my-game-btn{ font-size:22px !important; background:none !important; border:none !important; }
+#my-game-menu{ display:none; position:fixed; top:60px; right:10px; width:240px; background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.25); z-index:99999; padding:8px; }
+#my-game-menu.open{ display:block !important; }
+#my-game-menu button{ width:100%; text-align:left; padding:11px; border:none; background:transparent; font-size:15px; }
+#my-chat-menu{ display:none; position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:260px; background:#fff; border-radius:18px; box-shadow:0 15px 40px rgba(0,0,0,.35); z-index:999999; padding:8px; }
+#my-chat-menu.open{ display:block !important; }
+#my-chat-menu button{ width:100%; text-align:left; padding:13px; border:none; background:transparent; font-size:16px; }
+#my-bg{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:999998; }
+#my-bg.open{ display:block !important; }
+</style>
+
+<div id="my-bg" onclick="closeChatMenu()"></div>
+<div id="my-chat-menu">
+  <div style="padding:10px; font-weight:700; border-bottom:1px solid #eee;">Chat</div>
+  <button onclick="doChatAction('pin')">📌 Pin Chat</button>
+  <button onclick="doChatAction('mute')">🔇 Mute</button>
+  <button onclick="doChatAction('archive')">🗄️ Archive</button>
+  <button onclick="closeChatMenu()" style="color:red;">✖️ বাদ দাও</button>
+</div>
+<div id="my-game-menu">
+  <button onclick="closeGameMenu(); if(typeof slotGame==='function') slotGame();">🎰 স্লট গেম</button>
+  <button onclick="closeGameMenu(); if(typeof rollDiceOrToss==='function') rollDiceOrToss();">🎲 Dice / Toss</button>
+  <button onclick="closeGameMenu(); if(typeof puzzleLock==='function') puzzleLock();">🧩 পাজল লক</button>
+  <button onclick="closeGameMenu(); if(typeof togetherSong==='function') togetherSong();">🎵 একসাথে গান</button>
+  <button onclick="closeGameMenu(); if(typeof sendConfettiGift==='function') sendConfettiGift();">🎉 কনফেটি গিফট</button>
+</div>
+
+<script>
+let myCurrentChat=null;
+function closeChatMenu(){ document.getElementById('my-chat-menu').classList.remove('open'); document.getElementById('my-bg').classList.remove('open'); }
+function closeGameMenu(){ document.getElementById('my-game-menu').classList.remove('open'); }
+function doChatAction(type){
+  if(!myCurrentChat) return;
+  if(type==='pin'){ document.querySelector('#list-view')?.prepend(myCurrentChat); alert('📌 Pin হইছে!'); }
+  if(type==='mute'){ myCurrentChat.style.opacity='0.6'; alert('🔇 Mute হইছে!'); }
+  if(type==='archive'){ myCurrentChat.style.display='none'; alert('🗄️ Archive হইছে!'); }
+  closeChatMenu();
+}
+setInterval(()=>{
+  // 1. নিচের বার - 😊 [Message] 🎙️ 📎 ➤
+  let bar=document.querySelector('#room-view .in-bar');
+  if(bar && !document.getElementById('my-send2')){
+    let b=document.createElement('button'); b.id='my-send2'; b.textContent='➤';
+    b.onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); };
+    bar.appendChild(b);
+  }
+  // 2. 📎 তে চাপ দিলে ছবি
+  if(bar){
+    let clip=[...bar.querySelectorAll('button')].find(x=>x.textContent.trim()==='📎');
+    if(clip && !clip.dataset.fixed){ clip.dataset.fixed='1'; clip.onclick=()=>{ let m=document.getElementById('wa-attach'); if(m && m.style.display!=='flex') m.style.display='flex'; else document.getElementById('my-pic').click(); }; }
+  }
+  // 3. উপরে 🎮 গেম বাটন
+  let tops=document.querySelector('#room-view .top-icons');
+  if(tops && !document.getElementById('my-game-btn')){
+    let g=document.createElement('button'); g.id='my-game-btn'; g.textContent='🎮';
+    g.onclick=(e)=>{ e.stopPropagation(); document.getElementById('my-game-menu').classList.toggle('open'); };
+    tops.appendChild(g);
+  }
+},800);
+// 4. Main Chat এ চেপে ধরলে Pin/Mute/Archive
+let pressTimer=null;
+document.addEventListener('touchstart',(e)=>{
+  let row=e.target.closest('#list-view .chat-item, #list-view .chat-row, #list-view .user-item');
+  if(!row) return;
+  pressTimer=setTimeout(()=>{ myCurrentChat=row; document.getElementById('my-chat-menu').classList.add('open'); document.getElementById('my-bg').classList.add('open'); },500);
+},{passive:true});
+document.addEventListener('touchend',()=>clearTimeout(pressTimer));
+document.addEventListener('click',(e)=>{ if(!e.target.closest('#my-game-menu') && !e.target.closest('#my-game-btn')) closeGameMenu(); });
+</script>
 </body>
 </html>
