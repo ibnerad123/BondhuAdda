@@ -887,5 +887,46 @@ function putButtonsInsideMsgBox(){
 }
 setInterval(putButtonsInsideMsgBox, 1000);
 </script>
+<!-- FIX: WhatsApp style -->
+<style>
+#three-dot-btn,#pro-bar,#ultra-bar,#unique-bar,#inside-dot-btn{display:none!important}
+#three-dot-menu{top:auto!important;bottom:78px!important;right:10px!important;left:10px!important;width:auto!important;border-radius:20px!important}
+.wa-inbar{display:flex!important;align-items:center!important;gap:6px!important;padding:6px!important;background:#f0f2f5!important}
+.wa-inbar .wa-box{flex:1!important;display:flex!important;align-items:center!important;background:#fff!important;border-radius:25px!important;padding:0 8px!important}
+.wa-inbar .wa-box input{flex:1!important;border:none!important;outline:none!important;padding:12px 6px!important;font-size:15px!important;background:transparent!important}
+.wa-inbar .tool-btn{background:none!important;border:none!important;font-size:21px!important;padding:6px!important}
+.wa-send{width:48px!important;height:48px!important;border-radius:50%!important;background:#00a884!important;color:#fff!important;border:none!important;font-size:22px!important;flex-shrink:0!important}
+#wa-attach{display:none;position:fixed;bottom:78px;left:10px;right:10px;background:#fff;border-radius:18px;padding:12px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.25);gap:8px;justify-content:space-around}
+#wa-attach button{border:none;background:#f0f2f5;padding:12px 8px;border-radius:12px;font-size:14px;flex:1}
+#wa-longpress{display:none;background:#202c33;color:#fff;padding:10px;gap:8px;justify-content:space-around;border-radius:12px;margin:8px}
+#wa-longpress button{background:#2a3942;color:#fff;border:none;padding:9px 10px;border-radius:10px;font-size:13px}
+</style>
+<div id="wa-attach">
+<button onclick="waPick('img')">📷<br>Photo</button>
+<button onclick="waPick('vid')">🎥<br>Video</button>
+<button onclick="waPick('aud')">🎤<br>Audio</button>
+<button onclick="waPick('file')">📄<br>File</button>
+<button onclick="document.getElementById('wa-attach').style.display='none'" style="background:#ef4444;color:#fff">✖</button>
+</div>
+<input type="file" id="wa-file-img" accept="image/*" hidden>
+<input type="file" id="wa-file-vid" accept="video/*" hidden>
+<input type="file" id="wa-file-aud" accept="audio/*" hidden>
+<input type="file" id="wa-file-all" hidden>
+<script>
+(function(){
+var topIcons=document.querySelector('#room-view .top-icons');
+if(topIcons&&!document.getElementById('wa-dot')){var b=document.createElement('button');b.id='wa-dot';b.className='icon-btn';b.textContent='⋮';b.onclick=function(e){e.stopPropagation();toggleThreeDot()};topIcons.appendChild(b)}
+var chats=document.getElementById('tab-chats');
+if(chats&&!document.getElementById('wa-longpress')){var bar=document.createElement('div');bar.id='wa-longpress';bar.innerHTML='<button onclick="archiveChat()">📦 Archive</button><button onclick="muteChat()">🔇 Mute / 🔊 Unmute</button><button onclick="pinChat()">📌 Pin</button><button onclick="hideWALong()">✖</button>';chats.insertBefore(bar,chats.firstChild);window.hideWALong=function(){bar.style.display='none'};var timer=null;chats.addEventListener('touchstart',function(e){if(!e.target.closest('.chat-item'))return;timer=setTimeout(function(){bar.style.display='flex'},500)},{passive:true});chats.addEventListener('touchend',function(){clearTimeout(timer)})}
+function fixBar(){var bar=document.querySelector('#room-view .in-bar');if(!bar)return;if(bar.classList.contains('wa-inbar'))return;bar.classList.add('wa-inbar');bar.innerHTML='<div class="wa-box"><button class="tool-btn" onclick="el(\'emoji-bar\').classList.toggle(\'hide\')">😊</button><input type="text" id="msg-in" placeholder="Message" oninput="handleTyping();waCheck()" onkeypress="if(event.key===\'Enter\')sendMsg()"><button class="tool-btn" onclick="waToggleAttach()">📎</button><label class="tool-btn" style="cursor:pointer">📷<input type="file" accept="image/*" class="hide" onchange="sendImage(event)"></label></div><button class="wa-send" id="wa-send-btn" onclick="waSend()">🎤</button>'}
+window.waToggleAttach=function(){var m=document.getElementById('wa-attach');m.style.display=(m.style.display==='flex')?'none':'flex'};
+window.waCheck=function(){var v=document.getElementById('msg-in');var s=document.getElementById('wa-send-btn');if(s)s.textContent=(v&&v.value.trim())?'➤':'🎤'};
+window.waSend=function(){var v=document.getElementById('msg-in');if(v&&v.value.trim()){sendMsg()}else{toggleVoice()}waCheck()};
+window.waPick=function(kind){document.getElementById('wa-attach').style.display='none';if(kind==='img')document.getElementById('wa-file-img').click();if(kind==='vid')document.getElementById('wa-file-vid').click();if(kind==='aud')document.getElementById('wa-file-aud').click();if(kind==='file')document.getElementById('wa-file-all').click()};
+document.getElementById('wa-file-img').addEventListener('change',function(e){if(e.target.files[0])sendImage(e)});
+document.getElementById('wa-file-vid').addEventListener('change',function(e){if(e.target.files[0])sendVideoMsg(e)});
+setInterval(fixBar,800);
+})();
+</script>
 </body>
 </html>
