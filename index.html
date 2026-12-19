@@ -1081,6 +1081,61 @@ document.addEventListener('touchstart',(e)=>{
 document.addEventListener('touchend',()=>clearTimeout(pressTimer));
 document.addEventListener('click',(e)=>{ if(!e.target.closest('#my-game-menu') && !e.target.closest('#my-game-btn')) closeGameMenu(); });
 </script>
-<script>setInterval(()=>{ document.querySelectorAll('#my-send2').forEach((b,i)=>{ if(i>0) b.style.display='none'; }); },500);</script>
+<script>setInterval(()=>{ document.querySelectorAll('#my-send2').forEach((b,i)=>{ if(i>0) b.style.display='none'; }); },500);
+</script>
+<script>
+// ===== ১টা ➤ + ডাইরেক্ট ভয়েস - FINAL =====
+let myRecorder=null, myChunks=[], myRecording=false;
+
+setInterval(()=>{
+  // 1. ➤ ৪টা থেকে ১টা করো
+  let all=document.querySelectorAll('#my-send2');
+  for(let i=1;i<all.length;i++){ all[i].remove(); }
+
+  let bar=document.querySelector('#room-view .in-bar');
+  if(!bar) return;
+
+  // যদি ➤ না থাকে, ১টা বানাও
+  if(!document.getElementById('my-send2')){
+    let b=document.createElement('button');
+    b.id='my-send2'; b.textContent='➤';
+    b.style.cssText='width:40px !important; height:40px !important; min-width:40px !important; border-radius:50% !important; background:#00a884 !important; color:#fff !important; border:none !important; font-size:18px !important;';
+    b.onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); };
+    bar.appendChild(b);
+  }
+
+  // 2. 🎙️ ডাইরেক্ট ভয়েস
+  let mic=[...bar.querySelectorAll('button')].find(x=>x.textContent.trim()==='🎙️' || x.textContent.trim()==='🔴');
+  if(mic && !mic.dataset.directFixed){
+    mic.dataset.directFixed='1';
+    mic.onclick=async()=>{
+      if(!myRecording){
+        try{
+          let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+          myRecorder=new MediaRecorder(stream); myChunks=[];
+          myRecorder.ondataavailable=e=>myChunks.push(e.data);
+          myRecorder.onstop=()=>{
+            let blob=new Blob(myChunks,{type:'audio/webm'});
+            let url=URL.createObjectURL(blob);
+            let chat=document.querySelector('#room-view .msgs, #room-view .chat-box, #room-view .messages');
+            if(chat){
+              let d=document.createElement('div');
+              d.style.cssText='text-align:right; margin:8px;';
+              d.innerHTML=`<div style="display:inline-block; background:#dcf8c6; padding:8px 12px; border-radius:16px;">🎙️ ভয়েস মেসেজ<br><audio controls src="${url}" style="width:200px;"></audio></div>`;
+              chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
+            }
+            alert('ভয়েস পাঠায় দিছি! ✅');
+          };
+          myRecorder.start(); myRecording=true; mic.textContent='🔴';
+          alert('রেকর্ড হচ্ছে... 🔴\nশেষ হলে আবার 🔴 তে চাপ দাও');
+        }catch(e){ alert('মাইক পারমিশন দাও - Allow চাপ দাও'); }
+      } else {
+        myRecorder.stop(); myRecording=false; mic.textContent='🎙️';
+        myRecorder.stream.getTracks().forEach(t=>t.stop());
+      }
+    };
+  }
+},300);
+</script>
 </body>
 </html>
