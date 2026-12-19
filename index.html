@@ -990,5 +990,20 @@ setInterval(()=>{
   });
 },400);
 </script>
+<script>
+setInterval(()=>{
+  let bar=document.querySelector('#room-view .in-bar');
+  if(!bar || bar.dataset.fixed==='1') return;
+  bar.dataset.fixed='1';
+  bar.style.cssText='display:flex !important; align-items:center !important; gap:6px !important; padding:6px !important; background:#f0f2f5 !important;';
+  bar.innerHTML=`
+    <button class="tool-btn" onclick="document.getElementById('emoji-bar')?.classList.toggle('hide')" style="font-size:22px;background:none;border:none">😊</button>
+    <input type="text" id="msg-in" placeholder="Message" style="flex:1;padding:11px 14px;border-radius:25px;border:none;outline:none;font-size:15px;background:#fff" oninput="if(typeof handleTyping==='function') handleTyping();">
+    <button onclick="if(typeof voiceToText==='function') voiceToText(); else alert('ভয়েস চালু হচ্ছে...')" style="font-size:22px;background:none;border:none">🎙️</button>
+    <button onclick="document.getElementById('wa-attach').style.display='flex'" style="font-size:22px;background:none;border:none">📎</button>
+    <button onclick="if(typeof sendMsg==='function') sendMsg();" style="width:46px;height:46px;min-width:46px;border-radius:50%;background:#00a884;color:#fff;border:none;font-size:20px">➤</button>
+  `;
+},800);
+</script>
 </body>
 </html>
