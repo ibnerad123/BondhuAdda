@@ -212,7 +212,6 @@ button:active{transform:scale(.95)}
       <div class="top-icons">
         <button class="icon-btn" id="lock-btn" onclick="openPinSetup()" title="চ্যাট লক">🔒</button>
         <button class="icon-btn" id="vanish-btn" onclick="toggleVanish()" title="অদৃশ্য মেসেজ (১৫ সেকেন্ড)">⏳</button>
-        <button class="icon-btn" onclick="changeWallpaper()" title="ওয়ালপেপার">🎨</button>
         <button class="icon-btn" id="btn-acall" onclick="startCall(false)" title="অডিও কল">📞</button>
         <button class="icon-btn" id="btn-vcall" onclick="startCall(true)" title="ভিডিও কল">📹</button>
       </div>
@@ -868,25 +867,6 @@ setInterval(function(){
   if(v) v.remove();
 }, 500);
 </script>
-<!-- ===== Video + 3 Dot - Message Box er vitore ===== -->
-<script>
-function putButtonsInsideMsgBox(){
-  var bar = document.querySelector('.in-bar');
-  if(!bar) return;
-  if(document.getElementById('inside-dot-btn')) return;
-  var dBtn = document.createElement('button');
-  dBtn.id = 'inside-dot-btn';
-  dBtn.className = 'tool-btn';
-  dBtn.textContent = '⋮';
-  dBtn.style.fontSize = '22px';
-  dBtn.style.fontWeight = 'bold';
-  dBtn.onclick = function(e){ e.stopPropagation(); toggleThreeDot(); };
-  var input = document.getElementById('msg-in');
-  if(input){ bar.insertBefore(dBtn, input); }
-  else { bar.appendChild(dBtn); }
-}
-setInterval(putButtonsInsideMsgBox, 1000);
-</script>
 <!-- FIX: WhatsApp style -->
 <style>
 #three-dot-btn,#pro-bar,#ultra-bar,#unique-bar,#inside-dot-btn{display:none!important}
@@ -957,6 +937,22 @@ setInterval(()=>{
       document.body.appendChild(box);
     }
   }
+},1000);
+</script>
+<style>
+.in-bar{ display:flex !important; align-items:center !important; gap:4px !important; overflow-x:auto !important; }
+#back-send-btn{ width:46px !important; height:46px !important; min-width:46px !important; border-radius:50% !important; background:#00a884 !important; color:#fff !important; border:none !important; font-size:22px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+</style>
+<script>
+setInterval(()=>{
+  let bar=document.querySelector('.in-bar');
+  if(!bar) return;
+  if(document.getElementById('back-send-btn')) return;
+  let b=document.createElement('button');
+  b.id='back-send-btn';
+  b.textContent='➤';
+  b.onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); };
+  bar.appendChild(b);
 },1000);
 </script>
 </body>
