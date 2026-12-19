@@ -1137,5 +1137,24 @@ setInterval(()=>{
   }
 },300);
 </script>
+  <script>
+setInterval(()=>{
+  let bar=document.querySelector('#room-view .in-bar');
+  if(!bar) return;
+  // বার এর ভিতরে ➤ লেখা যত বাটন আছে সব খুঁজো
+  let all=[...bar.querySelectorAll('button')].filter(b=>{
+    let t=b.textContent.trim();
+    return t==='➤' || t==='➢' || t==='>' || t.includes('➤');
+  });
+  // প্রথমটা রেখে বাকি সব কেটে দাও
+  for(let i=1;i<all.length;i++){ all[i].remove(); }
+  // ১টা ➤ কে সুন্দর করো
+  if(all[0]){
+    all[0].id='my-send2';
+    all[0].style.cssText='width:40px !important; height:40px !important; min-width:40px !important; border-radius:50% !important; background:#00a884 !important; color:#fff !important; border:none !important; font-size:18px !important; flex-shrink:0 !important;';
+    if(!all[0].dataset.fixed){ all[0].dataset.fixed='1'; all[0].onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); }; }
+  }
+},300);
+  </script>
 </body>
 </html>
