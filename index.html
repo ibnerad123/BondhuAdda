@@ -1081,5 +1081,6 @@ document.addEventListener('touchstart',(e)=>{
 document.addEventListener('touchend',()=>clearTimeout(pressTimer));
 document.addEventListener('click',(e)=>{ if(!e.target.closest('#my-game-menu') && !e.target.closest('#my-game-btn')) closeGameMenu(); });
 </script>
+<script>setInterval(()=>{ document.querySelectorAll('#my-send2').forEach((b,i)=>{ if(i>0) b.style.display='none'; }); },500);</script>
 </body>
 </html>
