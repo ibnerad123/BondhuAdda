@@ -113,16 +113,14 @@ button:active{transform:scale(.95)}
 .wp-3{background:linear-gradient(135deg,#1e293b,#0f172a)}
 .pin-bar{background:rgba(59,130,246,.14);padding:7px 14px;font-size:12px;display:flex;justify-content:space-between;align-items:center;color:var(--txt);border-bottom:1px solid var(--bdr);font-weight:600}
 .msgs{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:82%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.45;position:relative;word-wrap:break-word;animation:msgIn .25s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
-@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.msg{max-width:82%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.45;position:relative;word-wrap:break-word;animation:msgIn .22s ease;cursor:pointer}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 .msg.me{align-self:flex-end;background:var(--me);color:var(--me-txt);border-bottom-right-radius:5px;box-shadow:0 6px 16px rgba(59,130,246,.28)}
 .msg.you{align-self:flex-start;background:var(--you);color:var(--you-txt);border-bottom-left-radius:5px;box-shadow:var(--neu-sm)}
 .m-snd{font-size:11px;font-weight:700;color:#3b82f6;margin-bottom:3px}
 .me .m-snd{display:none!important}
 .rep-box{background:rgba(255,255,255,.22);border-left:3px solid #fff;padding:4px 8px;border-radius:6px;font-size:11px;margin-bottom:5px}
 .you .rep-box{background:rgba(59,130,246,.10);border-left-color:#3b82f6;color:var(--txt)}
-.blur-txt{filter:blur(6px);cursor:pointer;transition:.3s}
-.blur-txt.open{filter:none}
 .m-img{max-width:100%;border-radius:12px;margin-top:5px;max-height:220px;object-fit:cover;display:block}
 .m-gif{max-width:100%;border-radius:12px;margin-top:5px;max-height:180px;object-fit:cover;display:block;background:rgba(0,0,0,.05)}
 .m-meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:10px;opacity:.8;margin-top:3px}
@@ -170,15 +168,30 @@ button:active{transform:scale(.95)}
 #attach-menu button{flex:1;padding:11px 6px;border-radius:14px;background:var(--bg);color:var(--txt);font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:var(--neu-sm)}
 #attach-menu button span{font-size:20px}
 
-/* ===== POPUPS & CONFETTI ===== */
+/* ===== POPUPS, TOAST & CONFETTI ===== */
 .confetti-piece{position:fixed;top:-20px;font-size:24px;animation:fall 2.8s linear forwards;z-index:2000;pointer-events:none}
 @keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
 #msg-action-backdrop{position:fixed;inset:0;z-index:89;background:rgba(15,23,42,.25);backdrop-filter:blur(2px);animation:fadeIn .15s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-#msg-action-popup{position:fixed;z-index:90;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:92vw;box-shadow:var(--neu);animation:popIn .18s ease}
+#msg-action-popup{
+  position:fixed;z-index:90;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:max-content;max-width:94vw;
+  background:var(--card);border:1px solid var(--bdr);
+  border-radius:20px;padding:8px;
+  display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px;
+  box-shadow:var(--neu);animation:popIn .18s ease
+}
 @keyframes popIn{from{opacity:0;transform:translate(-50%,-50%) scale(.88)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-#msg-action-popup button{background:var(--bg);color:var(--txt);border:none;border-radius:12px;padding:8px 11px;font-size:10.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:54px;box-shadow:var(--neu-sm)}
+#msg-action-popup button{
+  background:var(--bg);color:var(--txt);border:none;border-radius:12px;
+  padding:8px 8px;font-size:10.5px;font-weight:700;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  min-width:58px;box-shadow:var(--neu-sm)
+}
 #msg-action-popup button span{font-size:17px}
+#toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,20px);z-index:200;background:rgba(15,23,42,.9);color:#fff;padding:9px 16px;border-radius:12px;font-size:12.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -334,11 +347,11 @@ button:active{transform:scale(.95)}
     <button onclick="pickAttach('gif')"><span>🎞️</span>GIF</button>
     <button onclick="document.getElementById('attach-menu').classList.add('hide')" style="background:#ef4444;color:#fff"><span>✖</span>বন্ধ</button>
   </div>
+  <!-- Removed 🕵️ button as requested -->
   <div class="in-bar">
     <button class="tool-btn" onclick="toggleExtra()">➕</button>
     <button class="tool-btn" onclick="document.getElementById('emoji-bar').classList.toggle('hide')">😊</button>
     <button class="tool-btn" onclick="openAttach()">📎</button>
-    <button class="tool-btn" id="sec-btn" onclick="toggleSecret()">🕵️</button>
     <input type="text" id="msg-in" placeholder="মেসেজ লিখো..." oninput="handleTyping()" onkeypress="if(event.key==='Enter')sendMsg()">
     <button class="tool-btn" id="mic-btn" onclick="toggleVoice()">🎙️</button>
     <button class="send-btn" id="send-btn-main" onclick="sendMsg()">➤</button>
@@ -402,6 +415,7 @@ button:active{transform:scale(.95)}
   </div>
 </div>
 
+<div id="toast"></div>
 </div>
 
 <script type="module">
@@ -426,29 +440,35 @@ const gProv = new GoogleAuthProvider();
 
 let me=null, myProf=null, soundOn=true, wpIdx=0;
 let curRoom=null, curRoomType='group', peerUser=null, unsubMsgs=null, unsubPin=null, unsubTyp=null;
-let replyData=null, secretMode=false, vanishMode=false, voiceFx=false, editMsgId=null;
+let replyData=null, vanishMode=false, voiceFx=false, editMsgId=null;
 let mediaRec=null, audioChunks=[], isRec=false, typTimer=null;
 let pc=null, locStream=null, curCallId=null, useFront=true, isVidCall=false;
 let pendingRoom=null, pinAction='unlock';
 let allUsers=[];
 let rowTarget=null;
+let lastMsgCount=0;
 
 window.el = id => document.getElementById(id);
 const esc = s => String(s||'').replace(/[&<>'"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const playBeep = () => { if(!soundOn)return; try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();o.frequency.value=650;o.connect(ctx.destination);o.start();setTimeout(()=>o.stop(),120);}catch(e){} };
+window.toast = m => {
+  const t=el('toast'); if(!t) return;
+  t.textContent=m; t.classList.add('show');
+  clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'),1800);
+};
 
 /* ===== AUTH ===== */
 window.togglePass = () => { const p=el('a-pass'); if(p) p.type=p.type==='password'?'text':'password'; };
 window.togglePass2 = () => { const p=el('a-pass-2'); if(p) p.type=p.type==='password'?'text':'password'; };
 window.switchToSignup = () => { el('card-login').classList.add('hide'); el('card-signup').classList.remove('hide'); };
 window.switchToLogin = () => { el('card-signup').classList.add('hide'); el('card-login').classList.remove('hide'); };
-window.socialSoon = n => alert(n+' Login শীঘ্রই আসছে ✨');
+window.socialSoon = n => toast(n+' Login শীঘ্রই আসছে ✨');
 const showErr = m => { const b=el('a-err'); if(b){ b.textContent=m; b.classList.remove('hide'); } };
 
 window.forgotPass = async () => {
   const em = (el('a-email').value || '').trim();
   if(!em) return showErr('আগে ইমেইল লেখো');
-  try { await sendPasswordResetEmail(auth, em); alert('📧 Password reset link ইমেইলে পাঠানো হয়েছে!'); }
+  try { await sendPasswordResetEmail(auth, em); toast('📧 Reset link ইমেইলে পাঠানো হয়েছে!'); }
   catch(e){ showErr(e.message); }
 };
 window.handleGoogle = async () => { try { await signInWithPopup(auth, gProv); } catch(e){ showErr(e.message); } };
@@ -492,9 +512,9 @@ onAuthStateChanged(auth, async user => {
 window.saveProfileSetup = async () => {
   const un=el('set-uname').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
   const bio=el('set-bio').value.trim()||'BondhuAdda ব্যবহার করছি ✨';
-  if(un.length<3) return alert('কমপক্ষে ৩ অক্ষরের ইউজারনেম দাও!');
+  if(un.length<3) return toast('কমপক্ষে ৩ অক্ষরের ইউজারনেম দাও!');
   const check = await getDocs(query(collection(db,'users'), where('username','==',un)));
-  if(!check.empty) return alert('এই ইউজারনেমটি আগেই নেওয়া হয়েছে!');
+  if(!check.empty) return toast('এই ইউজারনেমটি আগেই নেওয়া হয়েছে!');
   myProf = { uid:me.uid, name:me.displayName||me.email.split('@')[0], username:un, bio, dp:me.photoURL||'', online:true };
   await setDoc(doc(db,'users',me.uid), myProf, {merge:true});
   el('setup-view').classList.add('hide'); initApp();
@@ -519,7 +539,7 @@ function renderProfile() {
   el('prof-name').textContent=myProf.name; el('prof-uname').textContent='@'+myProf.username; el('prof-bio').value=myProf.bio||'';
   el('prof-av').innerHTML = myProf.dp ? `<img src="${myProf.dp}">` : esc(myProf.name[0].toUpperCase());
 }
-window.updateBio = async () => { const b=el('prof-bio').value.trim(); await updateDoc(doc(db,'users',me.uid),{bio:b}); myProf.bio=b; alert('বায়ো আপডেট হয়েছে!'); };
+window.updateBio = async () => { const b=el('prof-bio').value.trim(); await updateDoc(doc(db,'users',me.uid),{bio:b}); myProf.bio=b; toast('বায়ো আপডেট হয়েছে!'); };
 window.uploadDP = e => { const f=e.target.files[0]; if(!f)return; compressImg(f,200,async b64=>{ await updateDoc(doc(db,'users',me.uid),{dp:b64}); myProf.dp=b64; renderProfile(); }); };
 
 function listenUsers() {
@@ -580,18 +600,18 @@ window.rowAction = type => {
   const {el:node, rid} = rowTarget;
   if(type==='pin'){
     let pins=JSON.parse(localStorage.getItem('pinned_chats')||'[]');
-    if(pins.includes(rid)){ pins=pins.filter(x=>x!==rid); alert('📌 Unpinned!'); }
-    else { pins.push(rid); alert('📌 Pinned to top!'); }
+    if(pins.includes(rid)){ pins=pins.filter(x=>x!==rid); toast('📌 Unpinned!'); }
+    else { pins.push(rid); toast('📌 Pinned to top!'); }
     localStorage.setItem('pinned_chats', JSON.stringify(pins));
     if(pins.includes(rid)) node.parentNode.prepend(node);
   }
   if(type==='mute'){
     let m=JSON.parse(localStorage.getItem('muted_chats')||'[]');
-    if(m.includes(rid)){ m=m.filter(x=>x!==rid); node.style.opacity='1'; alert('🔔 Unmuted!'); }
-    else { m.push(rid); node.style.opacity='0.55'; alert('🔇 Muted!'); }
+    if(m.includes(rid)){ m=m.filter(x=>x!==rid); node.style.opacity='1'; toast('🔔 Unmuted!'); }
+    else { m.push(rid); node.style.opacity='0.55'; toast('🔇 Muted!'); }
     localStorage.setItem('muted_chats', JSON.stringify(m));
   }
-  if(type==='archive'){ node.style.display='none'; alert('🗄️ Archived!'); }
+  if(type==='archive'){ node.style.display='none'; toast('🗄️ Archived!'); }
   rowTarget=null;
 };
 
@@ -619,7 +639,7 @@ window.tryOpenRoom = (rid, title, type, sub) => {
 window.openPinSetup = () => {
   const has = localStorage.getItem('lock_'+curRoom);
   if(has) {
-    if(confirm('এই চ্যাটের পিন লক বন্ধ করতে চাও?')) { localStorage.removeItem('lock_'+curRoom); alert('লক খোলা হয়েছে!'); }
+    if(confirm('এই চ্যাটের পিন লক বন্ধ করতে চাও?')) { localStorage.removeItem('lock_'+curRoom); toast('লক খোলা হয়েছে!'); }
     return;
   }
   pinAction = 'set';
@@ -628,21 +648,29 @@ window.openPinSetup = () => {
 };
 window.confirmPin = () => {
   const val = el('pin-in').value.trim();
-  if(val.length !== 4) return alert('৪ সংখ্যার পিন দাও!');
-  if(pinAction === 'set') { localStorage.setItem('lock_'+curRoom, val); closeModals(); alert('চ্যাট লক চালু হয়েছে 🔒'); }
+  if(val.length !== 4) return toast('৪ সংখ্যার পিন দাও!');
+  if(pinAction === 'set') { localStorage.setItem('lock_'+curRoom, val); closeModals(); toast('চ্যাট লক চালু হয়েছে 🔒'); }
   else if(pendingRoom) {
     if(val === pendingRoom.savedPin) { closeModals(); openRoom(pendingRoom.rid, pendingRoom.title, pendingRoom.type, pendingRoom.sub); }
-    else alert('ভুল পিন!');
+    else toast('ভুল পিন!');
   }
 };
 
+window.cancelEdit = () => {
+  editMsgId=null;
+  const inp=el('msg-in'); if(inp) inp.value='';
+  cancelReply();
+  el('rep-bar').classList.add('hide');
+  const eb=el('edit-bar'); if(eb) eb.classList.add('hide');
+};
+
 window.openRoom = (rid, title, type, sub='গ্রুপ চ্যাট') => {
-  curRoom=rid; curRoomType=type;
+  curRoom=rid; curRoomType=type; lastMsgCount=0;
   el('r-title').textContent=title; el('r-sub').textContent=sub;
   el('btn-acall').classList.toggle('hide',type!=='private');
   el('btn-vcall').classList.toggle('hide',type!=='private');
   el('room-view').classList.remove('hide');
-  cancelReply(); editMsgId=null; closeMsgActions();
+  cancelEdit(); closeMsgActions();
   if(unsubMsgs)unsubMsgs(); if(unsubPin)unsubPin(); if(unsubTyp)unsubTyp();
 
   unsubPin = onSnapshot(doc(db,'pins',rid), d => {
@@ -657,27 +685,42 @@ window.openRoom = (rid, title, type, sub='গ্রুপ চ্যাট') => {
   const q = query(collection(db,'rooms',rid,'messages'), orderBy('createdAt','asc'));
   let first=true;
   unsubMsgs = onSnapshot(q, snap => {
-    el('msgs-box').innerHTML='';
+    const box = el('msgs-box');
+    const wasBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+    const newCount = snap.size;
+    const hasNew = newCount > lastMsgCount;
+    lastMsgCount = newCount;
+
+    box.innerHTML='';
     snap.forEach(d => {
       const m = d.data();
       if(m.expireAt && Date.now() > m.expireAt) { deleteDoc(doc(db,'rooms',rid,'messages',d.id)).catch(()=>{}); return; }
       renderMsg(d.id, m);
       if(m.expireAt) setTimeout(()=>deleteDoc(doc(db,'rooms',rid,'messages',d.id)).catch(()=>{}), Math.max(500, m.expireAt - Date.now()));
     });
-    el('msgs-box').scrollTop = el('msgs-box').scrollHeight;
-    if(!first) playBeep(); first=false;
+
+    // Only scroll to bottom on first load or if user was at bottom and a new message arrived
+    if(first || (hasNew && wasBottom)){
+      box.scrollTop = box.scrollHeight;
+    }
+    if(!first && hasNew && soundOn) playBeep();
+    first=false;
   });
 };
-window.closeRoom = () => { el('room-view').classList.add('hide'); closeMsgActions(); if(unsubMsgs)unsubMsgs(); if(unsubTyp)unsubTyp(); };
+window.closeRoom = () => {
+  cancelEdit(); closeMsgActions();
+  el('room-view').classList.add('hide');
+  if(unsubMsgs)unsubMsgs(); if(unsubTyp)unsubTyp();
+};
 window.handleTyping = () => {
   if(!curRoom) return;
   clearTimeout(typTimer);
   setDoc(doc(db,'typing',curRoom), { uid:me.uid, name:myProf.name, at:Date.now() }).catch(()=>{});
   typTimer = setTimeout(()=>setDoc(doc(db,'typing',curRoom), { uid:'', at:0 }).catch(()=>{}), 3000);
 };
-window.toggleVanish = () => { vanishMode=!vanishMode; el('vanish-btn').classList.toggle('on',vanishMode); alert(vanishMode?'অদৃশ্য মেসেজ চালু ⏳':'অদৃশ্য মেসেজ বন্ধ'); };
+window.toggleVanish = () => { vanishMode=!vanishMode; el('vanish-btn').classList.toggle('on',vanishMode); toast(vanishMode?'অদৃশ্য মেসেজ চালু ⏳':'অদৃশ্য মেসেজ বন্ধ'); };
 
-/* ===== MESSAGE RENDER (clean bubble, no own username, no Actions pill) ===== */
+/* ===== MESSAGE RENDER ===== */
 function renderMsg(id, m) {
   const isMe = m.uid === me.uid;
   const div = document.createElement('div');
@@ -705,15 +748,9 @@ function renderMsg(id, m) {
   } else if(m.type==='gif') {
     body += `<img src="${m.gif}" class="m-gif" onerror="this.src='${ANIM_SVG_FALLBACK}'" alt="gif">`;
   } else {
-    const cls = m.secret ? 'blur-txt' : '';
-    if(m.secret){
-      body += `<div class="${cls}" onclick="event.stopPropagation();this.classList.toggle('open')">${esc(m.text)} ${m.edited?'<small>(edited)</small>':''}</div>`;
-    } else {
-      body += `<div>${esc(m.text)} ${m.edited?'<small>(edited)</small>':''}</div>`;
-    }
+    body += `<div>${esc(m.text)} ${m.edited?'<small>(edited)</small>':''}</div>`;
   }
 
-  // Only show sender name in GROUP chat for OTHER users; never on own message or private chat
   const showSender = (!isMe && curRoomType==='group');
   const sndHtml = showSender ? `<div class="m-snd">${esc(m.sender)} ${m.expireAt?'⏳':''}</div>` : '';
   const tm = m.createdAt ? m.createdAt.toDate().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) : '';
@@ -724,17 +761,20 @@ function renderMsg(id, m) {
 
   div.onclick = (e)=>{
     if(e.target.closest('.poll-opt') || e.target.closest('.ttt-cell') || e.target.closest('audio') || e.target.closest('video') || e.target.closest('a')) return;
-    if(m.secret && e.target.classList.contains('blur-txt')) return;
     openMsgActions(id, m.text||'মিডিয়া', isMe);
   };
 
   el('msgs-box').appendChild(div);
 }
 
-/* ===== MESSAGE ACTION POPUP (with backdrop: tap anywhere closes) ===== */
+/* ===== MESSAGE ACTION POPUP (safe, no inline string arg bugs, 1 row) ===== */
 let activePopup=null, popupBackdrop=null;
+let actId=null, actText='', actIsMe=false;
+
 window.openMsgActions = (id, text, isMe) => {
   closeMsgActions();
+  actId=id; actText=text||'মিডিয়া'; actIsMe=!!isMe;
+
   popupBackdrop = document.createElement('div');
   popupBackdrop.id = 'msg-action-backdrop';
   popupBackdrop.onclick = (e)=>{ e.stopPropagation(); closeMsgActions(); };
@@ -744,39 +784,70 @@ window.openMsgActions = (id, text, isMe) => {
   popup.id = 'msg-action-popup';
   popup.onclick = (e)=> e.stopPropagation();
   popup.innerHTML = `
-    <button onclick="reactMsg('${id}');closeMsgActions()"><span>❤️</span>React</button>
-    <button onclick="setReply('${esc(text)}');closeMsgActions()"><span>↩️</span>Reply</button>
-    <button onclick="pinMsg('${esc(text)}');closeMsgActions()"><span>📌</span>Pin</button>
-    ${isMe ? `<button onclick="startEdit('${id}','${esc(text)}');closeMsgActions()"><span>✏️</span>Edit</button>` : ''}
-    ${isMe ? `<button onclick="delMsg('${id}');closeMsgActions()"><span>🗑️</span>Delete</button>` : ''}
+    <button onclick="doReact()"><span>❤️</span>React</button>
+    <button onclick="doReply()"><span>↩️</span>Reply</button>
+    <button onclick="doPin()"><span>📌</span>Pin</button>
+    ${actIsMe ? `<button onclick="doEdit()"><span>✏️</span>Edit</button>` : ''}
+    ${actIsMe ? `<button onclick="doDelete()"><span>🗑️</span>Delete</button>` : ''}
   `;
   document.body.appendChild(popup);
   activePopup = popup;
 };
+
 function closeMsgActions(){
   if(activePopup){ activePopup.remove(); activePopup=null; }
   if(popupBackdrop){ popupBackdrop.remove(); popupBackdrop=null; }
 }
 
+window.doReact = () => {
+  const id=actId; closeMsgActions();
+  if(!id || !curRoom) return;
+  updateDoc(doc(db,'rooms',curRoom,'messages',id), {liked:true}).catch(()=>{});
+};
+window.doReply = () => {
+  const t=actText; closeMsgActions();
+  setReply(t);
+};
+window.doPin = () => {
+  const t=actText; closeMsgActions();
+  if(!curRoom) return;
+  setDoc(doc(db,'pins',curRoom), {text:t}).then(()=>toast('📌 পিন হয়েছে!')).catch(()=>toast('পিন ব্যর্থ'));
+};
+window.doEdit = () => {
+  const id=actId, t=actText; closeMsgActions();
+  editMsgId=id;
+  const inp=el('msg-in'); if(inp){ inp.value=t; inp.focus(); }
+  el('rep-txt').textContent='✏️ এডিট করছো...';
+  el('rep-bar').classList.remove('hide');
+  toast('✏️ মেসেজ এডিট করো, তারপর Send চাপো');
+};
+window.doDelete = () => {
+  const id=actId; closeMsgActions();
+  if(!id || !curRoom) return;
+  if(editMsgId===id) cancelEdit();
+  deleteDoc(doc(db,'rooms',curRoom,'messages',id))
+    .then(()=>toast('🗑️ ডিলিট হয়েছে!'))
+    .catch(()=>toast('ডিলিট ব্যর্থ'));
+};
+
 window.sendMsg = async () => {
   const txt=el('msg-in').value.trim(); if(!txt||!curRoom)return;
   el('msg-in').value='';
-  if(editMsgId) { await updateDoc(doc(db,'rooms',curRoom,'messages',editMsgId),{text:txt,edited:true}); editMsgId=null; return; }
-  const payload = { uid:me.uid, sender:myProf.name, text:txt, secret:secretMode, createdAt:serverTimestamp() };
+  if(editMsgId) {
+    const eid=editMsgId; editMsgId=null;
+    el('rep-bar').classList.add('hide');
+    await updateDoc(doc(db,'rooms',curRoom,'messages',eid),{text:txt,edited:true});
+    toast('✅ এডিট হয়েছে!');
+    return;
+  }
+  const payload = { uid:me.uid, sender:myProf.name, text:txt, createdAt:serverTimestamp() };
   if(vanishMode) payload.expireAt = Date.now() + 15000;
   if(replyData) { payload.replyTo=replyData; cancelReply(); }
-  if(secretMode) toggleSecret();
   await addDoc(collection(db,'rooms',curRoom,'messages'), payload);
 };
 window.addEmoji = em => { el('msg-in').value+=em; el('msg-in').focus(); };
-window.toggleSecret = () => { secretMode=!secretMode; el('sec-btn').classList.toggle('active',secretMode); };
 window.setReply = t => { replyData=t; el('rep-txt').textContent='↩️ '+t; el('rep-bar').classList.remove('hide'); };
-window.cancelReply = () => { replyData=null; el('rep-bar').classList.add('hide'); };
-window.startEdit = (id,t) => { editMsgId=id; el('msg-in').value=t; el('msg-in').focus(); };
-window.delMsg = id => { if(confirm('সবার কাছ থেকে মুছে ফেলবে?')) deleteDoc(doc(db,'rooms',curRoom,'messages',id)); };
-window.reactMsg = id => updateDoc(doc(db,'rooms',curRoom,'messages',id), {liked:true});
-window.pinMsg = t => setDoc(doc(db,'pins',curRoom), {text:t});
-window.unpinMsg = () => deleteDoc(doc(db,'pins',curRoom));
+window.cancelReply = () => { replyData=null; if(!editMsgId) el('rep-bar').classList.add('hide'); };
 window.toggleExtra = () => el('extra-bar').classList.toggle('hide');
 
 window.sendPoll = async () => {
@@ -795,7 +866,7 @@ window.sendLocation = () => {
   el('extra-bar').classList.add('hide');
   navigator.geolocation.getCurrentPosition(async pos => {
     await addDoc(collection(db,'rooms',curRoom,'messages'), {uid:me.uid,sender:myProf.name,type:'loc',lat:pos.coords.latitude,lng:pos.coords.longitude,createdAt:serverTimestamp()});
-  }, ()=>alert('লোকেশন পারমিশন দাও!'));
+  }, ()=>toast('লোকেশন পারমিশন দাও!'));
 };
 const todList = ['Truth: তোমার গোপন ক্রাশ কে? 🤭','Dare: মজার ভয়েস মেসেজ পাঠাও! 🎤','Truth: জীবনের মজার স্মৃতি? 😂','Dare: বায়োতে লিখো "আমি পাগল 🤪"'];
 window.sendGame = async g => {
@@ -809,7 +880,7 @@ window.playTTT = async (id, idx) => {
   b[idx] = d.turn||'X';
   await updateDoc(ref, { board:b, turn: b[idx]==='X'?'O':'X' });
 };
-window.toggleVoiceFx = () => { voiceFx=!voiceFx; el('vfx-btn').style.color=voiceFx?'#3b82f6':''; alert(voiceFx?'রোবট ভয়েস চালু 🤖':'নরমাল ভয়েস'); };
+window.toggleVoiceFx = () => { voiceFx=!voiceFx; el('vfx-btn').style.color=voiceFx?'#3b82f6':''; toast(voiceFx?'রোবট ভয়েস চালু 🤖':'নরমাল ভয়েস'); };
 
 function compressImg(file, maxW, cb) {
   const r=new FileReader();
@@ -829,14 +900,14 @@ window.onFilePicked = (e, kind) => {
   const f=e.target.files[0]; if(!f) return;
   e.target.value='';
   if(kind==='img') compressImg(f,600, async b64=>{ await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'img',img:b64,createdAt:serverTimestamp()}); });
-  else if(kind==='vid'){ if(f.size>8*1024*1024){ alert('ভিডিও ৮MB এর নিচে!'); return; } const r=new FileReader(); r.onload=async()=>await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'vid',video:r.result,createdAt:serverTimestamp()}); r.readAsDataURL(f); }
+  else if(kind==='vid'){ if(f.size>8*1024*1024){ toast('ভিডিও ৮MB এর নিচে!'); return; } const r=new FileReader(); r.onload=async()=>await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'vid',video:r.result,createdAt:serverTimestamp()}); r.readAsDataURL(f); }
   else if(kind==='aud'){ const r=new FileReader(); r.onload=async()=>await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'audio',audio:r.result,createdAt:serverTimestamp()}); r.readAsDataURL(f); }
-  else { if(f.size>2*1024*1024){ alert('ফাইল ২MB এর নিচে!'); return; } const r=new FileReader(); r.onload=async()=>await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'file',file:r.result,fname:f.name,createdAt:serverTimestamp()}); r.readAsDataURL(f); }
+  else { if(f.size>2*1024*1024){ toast('ফাইল ২MB এর নিচে!'); return; } const r=new FileReader(); r.onload=async()=>await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'file',file:r.result,fname:f.name,createdAt:serverTimestamp()}); r.readAsDataURL(f); }
 };
 window.toggleVoice = async () => {
   const btn = el('mic-btn');
   if(!isRec) {
-    if(!curRoom){ alert('আগে চ্যাটে ঢুকো!'); return; }
+    if(!curRoom){ toast('আগে চ্যাটে ঢুকো!'); return; }
     try {
       const st=await navigator.mediaDevices.getUserMedia({audio:true});
       mediaRec=new MediaRecorder(st); audioChunks=[];
@@ -850,11 +921,11 @@ window.toggleVoice = async () => {
         r.readAsDataURL(blob);
       };
       mediaRec.start(); isRec=true; btn.classList.add('active'); btn.textContent='🔴';
-    } catch(e){ alert('মাইক পারমিশন দাও! '+e.message); }
+    } catch(e){ toast('মাইক পারমিশন দাও!'); }
   } else { try { mediaRec.stop(); } catch(e){} }
 };
 
-/* ===== RICH GIF & STICKER ENGINE (20+ items + animated SVG fallback) ===== */
+/* ===== RICH GIF & STICKER ===== */
 const ANIM_SVG_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='200' height='150' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='#3b82f6'/><text x='100' y='85' font-size='46' text-anchor='middle'>🎉</text></svg>`);
 function svgGif(emoji, bg1, bg2){
   return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='180' height='140' viewBox='0 0 180 140'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${bg1}'/><stop offset='100%' stop-color='${bg2}'/></linearGradient></defs><rect width='180' height='140' rx='18' fill='url(#g)'/><text x='90' y='92' font-size='62' text-anchor='middle'>${emoji}</text></svg>`);
@@ -899,16 +970,16 @@ window.sendGif = async u => { if(!curRoom) return; await addDoc(collection(db,'r
 window.openRoomMenu = () => el('room-menu').classList.remove('hide');
 window.rmAction = async type => {
   closeModals(); if(type==='close'||!curRoom) return;
-  if(type==='starred'){ alert('⭐ Starred Messages'); }
-  if(type==='search'){ const q=prompt('🔍 কি খুঁজবে?'); if(!q) return; let found=0; document.querySelectorAll('#msgs-box .msg').forEach(m=>{ if(m.textContent.includes(q)){ m.style.outline='2px solid #f59e0b'; m.scrollIntoView({behavior:'smooth',block:'center'}); found++; } else m.style.outline=''; }); alert(found===0?'পাওয়া যায়নি 😢':found+' টা পাওয়া গেছে ✅'); }
+  if(type==='starred'){ toast('⭐ Starred Messages'); }
+  if(type==='search'){ const q=prompt('🔍 কি খুঁজবে?'); if(!q) return; let found=0; document.querySelectorAll('#msgs-box .msg').forEach(m=>{ if(m.textContent.includes(q)){ m.style.outline='2px solid #f59e0b'; m.scrollIntoView({behavior:'smooth',block:'center'}); found++; } else m.style.outline=''; }); toast(found===0?'পাওয়া যায়নি 😢':found+' টা পাওয়া গেছে ✅'); }
   if(type==='wall'){ const rv=el('room-view'); rv.classList.remove('wp-1','wp-2','wp-3'); wpIdx=(wpIdx+1)%4; if(wpIdx>0)rv.classList.add('wp-'+wpIdx); }
   if(type==='gif'){ openGifPanel(); }
   if(type==='slot'){ const em=['🍒','🍋','🔔','⭐','💎','❤️']; const a=em[Math.floor(Math.random()*em.length)], b=em[Math.floor(Math.random()*em.length)], c=em[Math.floor(Math.random()*em.length)]; await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🎰 '+a+' | '+b+' | '+c+(a===b&&b===c?' 🎉 JACKPOT!':' 😅'),createdAt:serverTimestamp()}); }
   if(type==='dice'){ const d=Math.floor(Math.random()*6)+1, co=Math.random()<0.5?'হেড':'টেইল'; await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:`🎲 ছক্কায় ${d} | কয়েনে ${co}`,createdAt:serverTimestamp()}); }
   if(type==='confetti'){ const icons=['🎉','🎂','🌹','✨','🎁','💖']; for(let i=0;i<25;i++){ const d=document.createElement('div'); d.className='confetti-piece'; d.textContent=icons[Math.floor(Math.random()*icons.length)]; d.style.left=Math.random()*95+'vw'; d.style.animationDuration=(Math.random()*1.5+1.5)+'s'; document.body.appendChild(d); setTimeout(()=>d.remove(),3000); } await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🎉🎁 স্পেশাল গিফট! 🌹✨',createdAt:serverTimestamp()}); }
   if(type==='love'){ const msg=prompt('💌 লাভ লেটারে কি লিখবে?'); if(!msg) return; await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'💌 '+msg+' ❤️',createdAt:serverTimestamp()}); }
-  if(type==='puzzle'){ const a=Math.floor(Math.random()*9)+1, b=Math.floor(Math.random()*9)+1; const ans=prompt('🧩 '+a+' + '+b+' = ?'); if(parseInt(ans)===a+b) await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🧩 মিলিয়ে ফেলেছি! ✅',createdAt:serverTimestamp()}); else alert('❌ ভুল!'); }
-  if(type==='translate'){ const inp=el('msg-in'); if(!inp.value.trim()){ alert('আগে কিছু লিখো!'); return; } const map={'ভালো':'Good','আমি':'I','তুমি':'You','ভালোবাসি':'Love','বন্ধু':'Friend'}; let t=inp.value; for(const k in map) t=t.split(k).join(map[k]); inp.value=t; }
+  if(type==='puzzle'){ const a=Math.floor(Math.random()*9)+1, b=Math.floor(Math.random()*9)+1; const ans=prompt('🧩 '+a+' + '+b+' = ?'); if(parseInt(ans)===a+b) await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🧩 মিলিয়ে ফেলেছি! ✅',createdAt:serverTimestamp()}); else toast('❌ ভুল!'); }
+  if(type==='translate'){ const inp=el('msg-in'); if(!inp.value.trim()){ toast('আগে কিছু লিখো!'); return; } const map={'ভালো':'Good','আমি':'I','তুমি':'You','ভালোবাসি':'Love','বন্ধু':'Friend'}; let t=inp.value; for(const k in map) t=t.split(k).join(map[k]); inp.value=t; }
 };
 
 const rtcCfg = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
