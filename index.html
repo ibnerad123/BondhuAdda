@@ -38,7 +38,7 @@ button:active{transform:scale(.95)}
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:10px}
 
-/* ===== AUTH ===== */
+/* AUTH */
 #auth-view{position:absolute;inset:0;z-index:50;padding:20px;display:flex;align-items:center;justify-content:center;overflow-y:auto;background:#e8eef7}
 .auth-bg::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#c7d6ee,transparent 70%);top:-40px;left:-60px;opacity:.7;filter:blur(10px)}
 .auth-bg::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#cfd9ff,transparent 70%);bottom:-80px;right:-90px;opacity:.7;filter:blur(14px)}
@@ -78,12 +78,12 @@ button:active{transform:scale(.95)}
 .dark .plus-btn,.dark .social-btn,.dark .icon-circle{background:linear-gradient(145deg,#1e2c44,#121b2e);color:#e2e8f0;box-shadow:4px 4px 10px #060a0e,-3px -3px 8px #1f2d45}
 @media (max-width:760px){.auth-wrap{flex-direction:column;align-items:center;max-width:360px}.neu-card{width:100%;max-width:340px;padding:26px 20px 20px}}
 
-/* ===== SETUP ===== */
+/* SETUP */
 #setup-view{position:absolute;inset:0;z-index:45;background:var(--bg);color:var(--txt);display:flex;flex-direction:column;justify-content:center;padding:28px}
 #setup-view input{width:100%;padding:14px;border-radius:14px;border:none;font-size:15px;margin:12px 0;background:var(--card);color:var(--txt);box-shadow:var(--neu-in)}
 .btn-main{width:100%;padding:13px;border-radius:14px;background:var(--me);color:#fff;font-weight:800;font-size:15px;box-shadow:var(--neu-sm)}
 
-/* ===== TOPBAR & TABS ===== */
+/* TOPBAR & TABS */
 .topbar{background:var(--hdr);color:var(--hdr-txt);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bdr)}
 .topbar h2{font-size:19px;font-weight:800;letter-spacing:.2px;background:linear-gradient(90deg,#3b82f6,#6366f1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top-icons{display:flex;gap:8px}
@@ -93,7 +93,7 @@ button:active{transform:scale(.95)}
 .tab{flex:1;text-align:center;padding:9px 4px;border-radius:12px;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--sub);background:transparent;transition:.2s}
 .tab.active{color:var(--p);background:var(--card);box-shadow:var(--neu-in)}
 
-/* ===== CONTENT & CARDS ===== */
+/* CARDS */
 .content{flex:1;overflow-y:auto;padding:12px;background:radial-gradient(circle at 0% 0%,rgba(59,130,246,.10),transparent 45%),radial-gradient(circle at 100% 100%,rgba(99,102,241,.10),transparent 45%),var(--bg)}
 .search-box input{width:100%;padding:12px 16px;border-radius:16px;border:none;background:var(--card);color:var(--txt);font-size:14px;outline:none;box-shadow:var(--neu-in);margin-bottom:12px}
 .chat-item{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:18px;cursor:pointer;background:var(--card);box-shadow:var(--neu-sm);margin-bottom:9px;position:relative;transition:.2s;animation:fadeUp .3s ease;user-select:none;-webkit-touch-callout:none}
@@ -112,7 +112,7 @@ button:active{transform:scale(.95)}
 .row-menu-btn,.restore-btn{width:32px;height:32px;border-radius:50%;background:var(--bg);color:var(--txt);font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:var(--neu-sm);padding:0;position:relative;z-index:2}
 .restore-btn{color:#10b981}
 
-/* ===== ROOM ===== */
+/* ROOM */
 #room-view{position:absolute;inset:0;z-index:30;background:radial-gradient(circle at 15% 20%,rgba(59,130,246,.10),transparent 45%),radial-gradient(circle at 85% 80%,rgba(99,102,241,.10),transparent 45%),var(--bg2);display:flex;flex-direction:column}
 .wp-1{background:linear-gradient(135deg,#e0f2fe,#dcfce7)}
 .wp-2{background:linear-gradient(135deg,#fce7f3,#ede9fe)}
@@ -137,7 +137,7 @@ button:active{transform:scale(.95)}
 .ttt-grid{display:grid;grid-template-columns:repeat(3,46px);gap:5px;margin-top:8px}
 .ttt-cell{width:46px;height:46px;background:var(--card);color:var(--txt);border:1px solid var(--bdr);border-radius:10px;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--neu-sm)}
 
-/* ===== CLEAN INPUT BAR ===== */
+/* INPUT BAR */
 .emoji-bar{background:var(--card);padding:8px 10px;display:flex;gap:10px;overflow-x:auto;border-top:1px solid var(--bdr);font-size:20px}
 .emoji-bar span{cursor:pointer;transition:.15s}
 .emoji-bar span:hover{transform:scale(1.25)}
@@ -152,30 +152,91 @@ button:active{transform:scale(.95)}
 .wa-send-mic.recording{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 16px rgba(239,68,68,.45);animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 
-/* ===== MODALS ===== */
+/* MODALS */
 .modal{position:absolute;inset:0;z-index:60;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:center;padding:20px}
 .m-card{background:var(--card);color:var(--txt);width:100%;max-width:360px;border-radius:24px;padding:22px;text-align:center;box-shadow:var(--neu)}
 .m-card input{width:100%;padding:12px 14px;margin:10px 0;border-radius:14px;border:none;background:var(--bg);color:var(--txt);font-size:14px;box-shadow:var(--neu-in);outline:none}
 .rm-btn{width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:transparent;color:var(--txt);font-size:14.5px;font-weight:600;margin-bottom:2px;display:flex;align-items:center;gap:10px}
 .rm-btn:hover{background:rgba(59,130,246,.10)}
 
-/* ===== ATTACH ===== */
+/* ATTACH */
 #attach-menu{position:absolute;bottom:74px;left:12px;right:12px;background:var(--card);border-radius:24px;padding:14px;z-index:40;border:1px solid var(--bdr);box-shadow:var(--neu)}
 .attach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .attach-grid button{padding:11px 4px;border-radius:16px;background:var(--bg);color:var(--txt);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:var(--neu-sm)}
 .attach-grid button span{font-size:21px}
 
-/* ===== CALL ===== */
-#call-view{position:absolute;inset:0;z-index:70;background:linear-gradient(160deg,#0f172a,#1e293b);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:24px;text-align:center}
-.vids{position:relative;flex:1;margin:14px 0;border-radius:24px;overflow:hidden;background:#0b1220;box-shadow:0 15px 40px rgba(0,0,0,.5)}
-#rem-vid{width:100%;height:100%;object-fit:cover}
-#loc-vid{position:absolute;bottom:14px;right:14px;width:102px;height:142px;border-radius:16px;object-fit:cover;border:2px solid #3b82f6;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.c-ctrls{display:flex;justify-content:center;gap:16px}
-.c-btn{width:52px;height:52px;border-radius:50%;font-size:19px;color:#fff;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
-.c-end{background:linear-gradient(135deg,#ef4444,#dc2626)}
+/* ===== CALL (REDESIGNED) ===== */
+#call-view{
+  position:absolute;inset:0;z-index:70;
+  background:radial-gradient(circle at 20% 0%,#1e3a8a 0%,transparent 55%),
+             radial-gradient(circle at 80% 100%,#312e81 0%,transparent 55%),
+             #0b1220;
+  color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  padding:22px 18px 26px;text-align:center;
+}
+.call-top{padding-top:6px}
+#c-peer{font-size:19px;font-weight:800;letter-spacing:.3px}
+#c-stat{font-size:12.5px;color:#34d399;margin-top:4px;font-weight:600}
+#c-timer{
+  font-size:26px;font-weight:800;letter-spacing:2px;color:#fff;
+  margin-top:8px;font-variant-numeric:tabular-nums;
+  text-shadow:0 2px 12px rgba(59,130,246,.6);
+}
+.vids{
+  position:relative;flex:1;margin:16px 0 20px;
+  border-radius:28px;overflow:hidden;background:#0b1220;
+  box-shadow:0 20px 50px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06);
+}
+#rem-vid{width:100%;height:100%;object-fit:cover;background:#0b1220}
+#loc-vid{
+  position:absolute;bottom:14px;right:14px;
+  width:104px;height:144px;border-radius:18px;object-fit:cover;
+  border:2.5px solid rgba(96,165,250,.9);
+  box-shadow:0 10px 24px rgba(0,0,0,.5);
+}
+#screen-indicator{
+  position:absolute;top:14px;left:14px;
+  background:linear-gradient(135deg,#10b981,#059669);
+  color:#fff;padding:6px 12px;border-radius:12px;
+  font-size:11.5px;font-weight:700;
+  box-shadow:0 8px 20px rgba(16,185,129,.4);
+}
+
+.c-ctrls{
+  display:flex;justify-content:center;align-items:center;gap:14px;
+  flex-wrap:wrap;
+}
+.c-btn{
+  width:58px;height:58px;border-radius:50%;
+  font-size:22px;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.2);
+  transition:.18s;
+}
+.c-btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.c-btn:active{transform:scale(.93)}
+.c-btn.off{
+  background:linear-gradient(145deg,#ef4444,#b91c1c);
+  border-color:rgba(255,255,255,.25);
+  box-shadow:0 10px 24px rgba(239,68,68,.45), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.c-btn.active-blue{
+  background:linear-gradient(145deg,#3b82f6,#6366f1);
+  border-color:rgba(255,255,255,.25);
+  box-shadow:0 10px 24px rgba(59,130,246,.55), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.c-btn.c-end{
+  width:64px;height:64px;font-size:24px;
+  background:linear-gradient(145deg,#ef4444,#dc2626);
+  box-shadow:0 12px 28px rgba(239,68,68,.55), inset 0 1px 0 rgba(255,255,255,.2);
+}
+
 #inc-banner{position:absolute;top:14px;left:14px;right:14px;z-index:80;background:var(--card);color:var(--txt);padding:14px;border-radius:20px;border:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;box-shadow:var(--neu)}
 
-/* ===== POPUPS, TOAST ===== */
+/* POPUPS & TOAST */
 #msg-action-backdrop{position:fixed;inset:0;z-index:89;background:rgba(15,23,42,.25);backdrop-filter:blur(2px);animation:fadeIn .15s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 #msg-action-popup{position:fixed;z-index:90;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:94vw;background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:8px;display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px;box-shadow:var(--neu);animation:popIn .18s ease}
@@ -185,7 +246,7 @@ button:active{transform:scale(.95)}
 #toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,20px);z-index:200;background:rgba(15,23,42,.9);color:#fff;padding:9px 16px;border-radius:12px;font-size:12.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ===== BOTTOM SHEET (Chat Row Menu) ===== */
+/* BOTTOM SHEET */
 .sheet-backdrop{position:fixed;inset:0;z-index:95;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);animation:fadeIn .15s ease}
 .bottom-sheet{position:fixed;left:0;right:0;bottom:0;z-index:96;background:var(--card);color:var(--txt);border-radius:26px 26px 0 0;padding:14px 14px 22px;box-shadow:0 -12px 40px rgba(0,0,0,.3);border-top:1px solid var(--bdr);animation:slideUp .22s cubic-bezier(.2,.9,.3,1.1);max-width:480px;margin:0 auto}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
@@ -205,7 +266,6 @@ button:active{transform:scale(.95)}
   </div>
 </div>
 
-<!-- AUTH -->
 <div id="auth-view" class="auth-bg">
   <div class="auth-wrap">
     <div class="neu-card" id="card-login">
@@ -227,7 +287,6 @@ button:active{transform:scale(.95)}
         <button class="social-btn" onclick="socialSoon('LinkedIn')">in</button>
       </div>
     </div>
-
     <div class="neu-card hide" id="card-signup">
       <div class="icon-circle blue"><span>👤</span></div>
       <h2>Create Account</h2>
@@ -248,16 +307,14 @@ button:active{transform:scale(.95)}
   </div>
 </div>
 
-<!-- SETUP -->
 <div id="setup-view" class="hide">
-  <h2 style="font-size:22px;font-weight:800">ইউনিক ইউজারনেম সেট করো 🚀</h2>
-  <p style="font-size:13px;color:var(--sub);margin-top:6px">যাতে বন্ধুরা সার্চ করে খুঁজে পায়</p>
-  <input type="text" id="set-uname" placeholder="যেমন: nafi123">
-  <input type="text" id="set-bio" placeholder="তোমার বায়ো">
+  <h2 style="font-size:22px;font-weight:800">প্রোফাইল সেটআপ 🚀</h2>
+  <p style="font-size:13px;color:var(--sub);margin-top:6px">ইউজারনেম ফাঁকা রাখলেও চলবে — পরে প্রোফাইল থেকে সেট করা যাবে</p>
+  <input type="text" id="set-uname" placeholder="ইউজারনেম (ঐচ্ছিক): nafi123">
+  <input type="text" id="set-bio" placeholder="তোমার বায়ো (ঐচ্ছিক)">
   <button class="btn-main" onclick="saveProfileSetup()">সেভ করে শুরু করো</button>
 </div>
 
-<!-- HOME -->
 <div class="topbar">
   <h2>BondhuAdda ✨</h2>
   <div class="top-icons">
@@ -306,10 +363,14 @@ button:active{transform:scale(.95)}
     <input type="text" id="prof-bio" style="width:100%;padding:12px 14px;border-radius:14px;border:none;background:var(--bg);color:var(--txt);margin-top:8px;box-shadow:var(--neu-in);outline:none">
     <button class="btn-main" style="margin-top:10px" onclick="updateBio()">বায়ো আপডেট করো</button>
   </div>
+  <div style="margin:0 0 18px;text-align:left;background:var(--card);padding:16px;border-radius:20px;box-shadow:var(--neu-sm)">
+    <label style="font-size:12px;color:var(--sub);font-weight:700">ইউজারনেম:</label>
+    <input type="text" id="prof-uname-in" style="width:100%;padding:12px 14px;border-radius:14px;border:none;background:var(--bg);color:var(--txt);margin-top:8px;box-shadow:var(--neu-in);outline:none" placeholder="নতুন ইউজারনেম">
+    <button class="btn-main" style="margin-top:10px" onclick="updateUsername()">ইউজারনেম আপডেট করো</button>
+  </div>
   <button onclick="doLogout()" style="width:100%;padding:13px;border-radius:16px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(239,68,68,.35)">লগআউট করো</button>
 </div>
 
-<!-- ROOM -->
 <div id="room-view" class="hide">
   <div class="topbar">
     <div style="display:flex;align-items:center;gap:10px">
@@ -373,7 +434,6 @@ button:active{transform:scale(.95)}
 <input type="file" id="file-aud" accept="audio/*" hidden onchange="onFilePicked(event,'aud')">
 <input type="file" id="file-any" hidden onchange="onFilePicked(event,'file')">
 
-<!-- MODALS -->
 <div id="grp-modal" class="modal hide"><div class="m-card"><h3>নতুন গ্রুপ ➕</h3><input type="text" id="grp-name" placeholder="গ্রুপের নাম"><div style="display:flex;gap:8px"><button class="btn-main" onclick="createGroup()">তৈরি করো</button><button onclick="closeModals()" style="padding:12px;border-radius:14px;background:var(--bg);color:var(--txt);box-shadow:var(--neu-sm)">বাতিল</button></div></div></div>
 <div id="poll-modal" class="modal hide"><div class="m-card"><h3>লাইভ পোল 📊</h3><input type="text" id="p-q" placeholder="প্রশ্ন"><input type="text" id="p-o1" placeholder="অপশন ১"><input type="text" id="p-o2" placeholder="অপশন ২"><div style="display:flex;gap:8px"><button class="btn-main" onclick="sendPoll()">পাঠাও</button><button onclick="closeModals()" style="padding:12px;border-radius:14px;background:var(--bg);color:var(--txt);box-shadow:var(--neu-sm)">বাতিল</button></div></div></div>
 <div id="pin-modal" class="modal hide"><div class="m-card"><h3 id="pin-m-title">চ্যাট লক পিন 🔒</h3><input type="password" id="pin-in" maxlength="4" placeholder="৪ সংখ্যার পিন"><div style="display:flex;gap:8px"><button class="btn-main" onclick="confirmPin()">নিশ্চিত</button><button onclick="closeModals()" style="padding:12px;border-radius:14px;background:var(--bg);color:var(--txt);box-shadow:var(--neu-sm)">বাতিল</button></div></div></div>
@@ -415,18 +475,27 @@ button:active{transform:scale(.95)}
   </div>
 </div>
 
+<!-- CALL VIEW (REDESIGNED) -->
 <div id="call-view" class="hide">
-  <div><h3 id="c-peer">কল চলছে...</h3><p id="c-stat" style="font-size:13px;color:#34d399">সংযোগ হচ্ছে...</p></div>
-  <div class="vids"><video id="rem-vid" autoplay playsinline></video><video id="loc-vid" autoplay muted playsinline></video></div>
+  <div class="call-top">
+    <h3 id="c-peer">কল চলছে...</h3>
+    <p id="c-stat">সংযোগ হচ্ছে...</p>
+    <div id="c-timer">00:00</div>
+  </div>
+  <div class="vids">
+    <video id="rem-vid" autoplay playsinline></video>
+    <video id="loc-vid" autoplay muted playsinline></video>
+    <div id="screen-indicator" class="hide">🖥️ আপনার স্ক্রিন শেয়ার হচ্ছে</div>
+  </div>
   <div class="c-ctrls">
-    <button class="c-btn" id="m-mic" onclick="toggleCallMic()">🎤</button>
-    <button class="c-btn" id="m-cam" onclick="toggleCallCam()">📷</button>
-    <button class="c-btn" onclick="flipCamera()">🔄</button>
-    <button class="c-btn c-end" onclick="endCall()">📵</button>
+    <button class="c-btn" id="m-mic" onclick="toggleCallMic()" title="মাইক">🎤</button>
+    <button class="c-btn" id="m-cam" onclick="toggleCallCam()" title="ক্যামেরা">📷</button>
+    <button class="c-btn" id="m-screen" onclick="toggleScreenShare()" title="স্ক্রিন শেয়ার">🖥️</button>
+    <button class="c-btn" id="m-flip" onclick="flipCamera()" title="ক্যামেরা ফ্লিপ">🔄</button>
+    <button class="c-btn c-end" onclick="endCall()" title="কল কাটো">📵</button>
   </div>
 </div>
 
-<!-- BOTTOM SHEET (Chat Row Options) -->
 <div id="row-sheet-backdrop" class="sheet-backdrop hide" onclick="closeRowMenu()"></div>
 <div id="row-sheet" class="bottom-sheet hide">
   <div class="sheet-grip"></div>
@@ -478,6 +547,11 @@ let rowTarget=null;
 let lastMsgCount=0;
 let showArchived=false;
 let rowSuppressClickUntil = 0;
+let pinnedMsgText = '';
+
+/* call state */
+let callTimerInt=null, callStartAt=0;
+let screenStream=null, screenSender=null;
 
 window.el = id => document.getElementById(id);
 const esc = s => String(s||'').replace(/[&<>'"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
@@ -546,20 +620,36 @@ onAuthStateChanged(auth, async user => {
   if(user) {
     me=user; el('auth-view').classList.add('hide');
     const snap = await getDoc(doc(db,'users',user.uid));
-    if(snap.exists() && snap.data().username) { myProf=snap.data(); initApp(); }
+    if(snap.exists() && snap.data().name) { myProf=snap.data(); initApp(); }
     else el('setup-view').classList.remove('hide');
   } else { me=null; myProf=null; el('auth-view').classList.remove('hide'); el('setup-view').classList.add('hide'); }
 });
 
 window.saveProfileSetup = async () => {
-  const un=el('set-uname').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+  let un=el('set-uname').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
   const bio=el('set-bio').value.trim()||'BondhuAdda ব্যবহার করছি ✨';
-  if(un.length<3) return toast('কমপক্ষে ৩ অক্ষরের ইউজারনেম দাও!');
+  if(!un){
+    un = (me.displayName || me.email.split('@')[0]).toLowerCase().replace(/[^a-z0-9_]/g,'') + Math.floor(Math.random()*99);
+  }
   const check = await getDocs(query(collection(db,'users'), where('username','==',un)));
   if(!check.empty) return toast('এই ইউজারনেমটি আগেই নেওয়া হয়েছে!');
   myProf = { uid:me.uid, name:me.displayName||me.email.split('@')[0], username:un, bio, dp:me.photoURL||'', online:true };
   await setDoc(doc(db,'users',me.uid), myProf, {merge:true});
   el('setup-view').classList.add('hide'); initApp();
+};
+
+window.updateUsername = async () => {
+  let un=el('prof-uname-in').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+  if(un.length<3) return toast('কমপক্ষে ৩ অক্ষরের ইউজারনেম দাও!');
+  try{
+    const check = await getDocs(query(collection(db,'users'), where('username','==',un)));
+    if(!check.empty) return toast('এই ইউজারনেম আগেই নেওয়া');
+    await updateDoc(doc(db,'users',me.uid), {username:un});
+    myProf.username = un;
+    el('prof-uname').textContent = '@'+un;
+    el('prof-uname-in').value = '';
+    toast('✅ ইউজারনেম আপডেট হয়েছে!');
+  }catch(e){ toast('ইউজারনেম আপডেট ব্যর্থ'); }
 };
 
 function initApp() {
@@ -578,7 +668,8 @@ window.openModal = id => el(id).classList.remove('hide');
 window.closeModals = () => ['grp-modal','poll-modal','pin-modal','gif-panel','room-menu','nick-modal','attach-menu'].forEach(id=>{ const e=el(id); if(e)e.classList.add('hide'); });
 
 function renderProfile() {
-  el('prof-name').textContent=myProf.name; el('prof-uname').textContent='@'+myProf.username; el('prof-bio').value=myProf.bio||'';
+  el('prof-name').textContent=myProf.name; el('prof-uname').textContent='@'+(myProf.username||'no username'); el('prof-bio').value=myProf.bio||'';
+  if(el('prof-uname-in')) el('prof-uname-in').value = myProf.username||'';
   el('prof-av').innerHTML = myProf.dp ? `<img src="${myProf.dp}">` : esc(myProf.name[0].toUpperCase());
 }
 window.updateBio = async () => { const b=el('prof-bio').value.trim(); try{ await updateDoc(doc(db,'users',me.uid),{bio:b}); myProf.bio=b; toast('বায়ো আপডেট হয়েছে!'); }catch(e){ toast('আপডেট ব্যর্থ: '+e.message); } };
@@ -588,7 +679,15 @@ window.uploadDP = e => { const f=e.target.files[0]; if(!f)return; compressImg(f,
 function listenUsers() {
   onSnapshot(collection(db,'users'), snap => {
     allUsers=[]; const seen=new Set();
-    snap.forEach(d => { const u=d.data(); if(u.uid===me.uid||!u.username||seen.has(u.uid))return; seen.add(u.uid); allUsers.push(u); });
+    snap.forEach(d => {
+      const u=d.data();
+      if(!u || !u.uid || u.uid===me.uid || seen.has(u.uid)) return;
+      seen.add(u.uid);
+      if(!u.username){
+        u.username = (u.name||'user').toLowerCase().replace(/[^a-z0-9_]/g,'') + u.uid.slice(0,3);
+      }
+      allUsers.push(u);
+    });
     renderAllChatLists();
   }, err => console.error('users listen', err));
 }
@@ -689,10 +788,10 @@ function makeUserCard(u, archivedView=false) {
   const div=document.createElement('div'); div.className='chat-item';
   const rid = [me.uid,u.uid].sort().join('_');
   const nicks = getNicks();
-  const name = nicks[u.uid] || u.name;
+  const name = nicks[u.uid] || u.name || 'User';
   const locked = localStorage.getItem('lock_'+rid) ? ' 🔒' : '';
   const pinned = isPinnedRid(rid), muted = isMutedRid(rid), blocked = isBlocked(u.uid), nickSet = !!nicks[u.uid];
-  const av = u.dp ? `<img src="${u.dp}">` : esc(u.name[0].toUpperCase());
+  const av = u.dp ? `<img src="${u.dp}">` : esc((u.name||'U')[0].toUpperCase());
   div.classList.toggle('blocked', blocked);
   if(muted) div.style.opacity='0.65';
   const badges = [];
@@ -701,7 +800,7 @@ function makeUserCard(u, archivedView=false) {
   if(blocked) badges.push('🚫');
   if(nickSet) badges.push('✏️');
   div.innerHTML = `<div class="av">${av}${(!blocked && u.online)?'<div class="dot"></div>':''}</div>
-    <div class="ci-info"><div class="ci-name"><span>${esc(name)}${locked} ${badges.join(' ')}</span><span style="font-size:11px;color:var(--p)">@${esc(u.username)}</span></div>
+    <div class="ci-info"><div class="ci-name"><span>${esc(name)}${locked} ${badges.join(' ')}</span><span style="font-size:11px;color:var(--p)">@${esc(u.username||'no_username')}</span></div>
     <div class="ci-sub">${blocked ? '🚫 ব্লক করা হয়েছে' : esc(u.bio||'চ্যাট করতে ট্যাপ করো')}</div></div>
     <div class="row-actions">
       ${archivedView ? `<button class="restore-btn" title="Unarchive">♻️</button>` : ''}
@@ -791,7 +890,7 @@ window.searchUsers = () => {
 
   const matches = allUsers.filter(u=>{
     const n=displayNameOf(u).toLowerCase();
-    return n.includes(q)||u.username.toLowerCase().includes(q);
+    return n.includes(q)||(u.username||'').toLowerCase().includes(q);
   });
   if(matches.length===0){
     res.innerHTML='<div style="text-align:center;color:var(--sub);font-size:13px;padding:20px">কেউ পাওয়া যায়নি 😢</div>';
@@ -901,13 +1000,13 @@ window.saveNickname = () => {
 };
 
 /* ===== STATUS ===== */
-window.postStatus = async () => { const t=el('st-input').value.trim(); if(!t)return; try{ await addDoc(collection(db,'statuses'),{name:myProf.name,username:myProf.username,text:t,createdAt:serverTimestamp()}); el('st-input').value=''; toast('স্ট্যাটাস পোস্ট হয়েছে!'); }catch(e){ toast('স্ট্যাটাস পোস্ট ব্যর্থ'); } };
+window.postStatus = async () => { const t=el('st-input').value.trim(); if(!t)return; try{ await addDoc(collection(db,'statuses'),{name:myProf.name,username:myProf.username||'user',text:t,createdAt:serverTimestamp()}); el('st-input').value=''; toast('স্ট্যাটাস পোস্ট হয়েছে!'); }catch(e){ toast('স্ট্যাটাস পোস্ট ব্যর্থ'); } };
 function listenStatus() {
   onSnapshot(query(collection(db,'statuses'), orderBy('createdAt','desc')), snap => {
     el('status-list').innerHTML='';
     snap.forEach(d => {
       const s=d.data(), div=document.createElement('div'); div.className='chat-item';
-      div.innerHTML=`<div class="av" style="border:2.5px solid #3b82f6">${esc(s.name[0])}</div><div class="ci-info"><div class="ci-name"><span>${esc(s.name)}</span><span style="font-size:11px;color:var(--sub)">@${esc(s.username)}</span></div><div class="ci-sub" style="white-space:normal;color:var(--txt);margin-top:4px">${esc(s.text)}</div></div>`;
+      div.innerHTML=`<div class="av" style="border:2.5px solid #3b82f6">${esc((s.name||'U')[0])}</div><div class="ci-info"><div class="ci-name"><span>${esc(s.name)}</span><span style="font-size:11px;color:var(--sub)">@${esc(s.username||'user')}</span></div><div class="ci-sub" style="white-space:normal;color:var(--txt);margin-top:4px">${esc(s.text)}</div></div>`;
       el('status-list').appendChild(div);
     });
   }, err => console.error('status', err));
@@ -977,8 +1076,14 @@ window.openRoom = (rid, title, type, sub='গ্রুপ চ্যাট') => {
   if(unsubMsgs)unsubMsgs(); if(unsubPin)unsubPin(); if(unsubTyp)unsubTyp();
 
   unsubPin = onSnapshot(doc(db,'pins',rid), d => {
-    if(d.exists()&&d.data().text){ el('pin-txt').textContent='📌 '+d.data().text; el('pin-bar').classList.remove('hide'); }
-    else el('pin-bar').classList.add('hide');
+    if(d.exists()&&d.data().text){
+      pinnedMsgText = d.data().text;
+      el('pin-txt').textContent='📌 '+d.data().text;
+      el('pin-bar').classList.remove('hide');
+    } else {
+      pinnedMsgText = '';
+      el('pin-bar').classList.add('hide');
+    }
   });
   unsubTyp = onSnapshot(doc(db,'typing',rid), d => {
     if(d.exists() && d.data().uid && d.data().uid!==me.uid && (Date.now()-d.data().at < 4000)) {
@@ -1093,6 +1198,7 @@ let actId=null, actText='', actIsMe=false;
 window.openMsgActions = (id, text, isMe) => {
   closeMsgActions();
   actId=id; actText=text||'মিডিয়া'; actIsMe=!!isMe;
+  const isPinned = pinnedMsgText && pinnedMsgText===actText;
   popupBackdrop = document.createElement('div');
   popupBackdrop.id = 'msg-action-backdrop';
   popupBackdrop.onclick = (e)=>{ e.stopPropagation(); closeMsgActions(); };
@@ -1103,7 +1209,7 @@ window.openMsgActions = (id, text, isMe) => {
   popup.innerHTML = `
     <button onclick="doReact()"><span>❤️</span>React</button>
     <button onclick="doReply()"><span>↩️</span>Reply</button>
-    <button onclick="doPin()"><span>📌</span>Pin</button>
+    <button onclick="${isPinned?'doUnpin()':'doPin()'}"><span>📌</span>${isPinned?'Unpin':'Pin'}</button>
     ${actIsMe ? `<button onclick="doEdit()"><span>✏️</span>Edit</button>` : ''}
     ${actIsMe ? `<button onclick="doDelete()"><span>🗑️</span>Delete</button>` : ''}
   `;
@@ -1117,6 +1223,7 @@ function closeMsgActions(){
 window.doReact = () => { const id=actId; closeMsgActions(); if(!id || !curRoom) return; updateDoc(doc(db,'rooms',curRoom,'messages',id), {liked:true}).catch(e=>toast('রিঅ্যাক্ট ব্যর্থ')); };
 window.doReply = () => { const t=actText; closeMsgActions(); setReply(t); };
 window.doPin = () => { const t=actText; closeMsgActions(); if(!curRoom) return; setDoc(doc(db,'pins',curRoom), {text:t}).then(()=>toast('📌 পিন হয়েছে!')).catch(()=>toast('পিন ব্যর্থ')); };
+window.doUnpin = () => { closeMsgActions(); if(!curRoom) return; deleteDoc(doc(db,'pins',curRoom)).then(()=>toast('📌 আনপিন হয়েছে!')).catch(()=>toast('আনপিন ব্যর্থ')); };
 window.doEdit = () => {
   const id=actId, t=actText; closeMsgActions();
   editMsgId=id;
@@ -1160,6 +1267,7 @@ window.sendMsg = async () => {
 window.addEmoji = em => { const inp=el('msg-in'); inp.value+=em; inp.focus(); onMsgInput(); };
 window.setReply = t => { replyData=t; el('rep-txt').textContent='↩️ '+t; el('rep-bar').classList.remove('hide'); };
 window.cancelReply = () => { replyData=null; if(!editMsgId) el('rep-bar').classList.add('hide'); };
+window.unpinMsg = () => { if(!curRoom) return; deleteDoc(doc(db,'pins',curRoom)).then(()=>toast('📌 আনপিন হয়েছে!')).catch(()=>toast('আনপিন ব্যর্থ')); };
 
 window.sendPoll = async () => {
   const q=el('p-q').value.trim(), o1=el('p-o1').value.trim(), o2=el('p-o2').value.trim();
@@ -1276,13 +1384,7 @@ const GIFS = [
   svgGif('❤️','#fecdd3','#f43f5e'), svgGif('😂','#fef08a','#f59e0b'), svgGif('🎉','#c7d2fe','#6366f1'),
   svgGif('🥰','#fbcfe8','#ec4899'), svgGif('🔥','#fed7aa','#f97316'), svgGif('😎','#bae6fd','#0284c7'),
   svgGif('🌹','#fecdd3','#e11d48'), svgGif('🎂','#ddd6fe','#8b5cf6'), svgGif('🥺','#bfdbfe','#3b82f6'),
-  svgGif('🎁','#bbf7d0','#10b981'), svgGif('💖','#f5d0fe','#d946ef'), svgGif('🤩','#fde68a','#eab308'),
-  'https://media.tenor.com/On7vlh22QBoAAAAC/love-you-heart.gif',
-  'https://media.tenor.com/8f4g7x1gQ3AAAAAC/party-cat.gif',
-  'https://media.tenor.com/2q8Y1gQ7v4AAAAAC/happy.gif',
-  'https://media.tenor.com/4x8X5vQ3w2AAAAAC/rose.gif',
-  'https://media.tenor.com/6m7n8b9v1AAAAAC/confetti.gif',
-  'https://media.tenor.com/9k8j7h6g5AAAAAC/laugh.gif'
+  svgGif('🎁','#bbf7d0','#10b981'), svgGif('💖','#f5d0fe','#d946ef'), svgGif('🤩','#fde68a','#eab308')
 ];
 const STICKERS = ['😂','😍','🥰','😭','🔥','❤️','🤗','😎','🙈','👍','🎉','😜','🥺','💖','🤣','🌹','🎂','🎁','😘','🤩'];
 window.openGifPanel = () => { el('attach-menu').classList.add('hide'); el('gif-panel').classList.remove('hide'); showGifTab('gif'); };
@@ -1323,66 +1425,245 @@ window.rmAction = async type => {
   if(type==='translate'){ const inp=el('msg-in'); if(!inp.value.trim()){ toast('আগে কিছু লিখো!'); return; } const map={'ভালো':'Good','আমি':'I','তুমি':'You','ভালোবাসি':'Love','বন্ধু':'Friend'}; let t=inp.value; for(const k in map) t=t.split(k).join(map[k]); inp.value=t; onMsgInput(); }
 };
 
-/* ===== WEBRTC CALL ===== */
-const rtcCfg = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+/* ===== WEBRTC CALL WITH TIMER + SCREEN SHARE + UNMUTE DEFAULT ===== */
+const rtcCfg = {
+  iceServers: [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' }
+  ]
+};
+
+function startCallTimer(){
+  callStartAt = Date.now();
+  el('c-timer').textContent = '00:00';
+  clearInterval(callTimerInt);
+  callTimerInt = setInterval(()=>{
+    const s = Math.floor((Date.now()-callStartAt)/1000);
+    const m = String(Math.floor(s/60)).padStart(2,'0');
+    const ss = String(s%60).padStart(2,'0');
+    el('c-timer').textContent = m+':'+ss;
+  }, 500);
+}
+function stopCallTimer(){
+  clearInterval(callTimerInt);
+  callTimerInt = null;
+  callStartAt = 0;
+}
+
 window.startCall = async vid => {
   if(!peerUser){ toast('ইউজার সিলেক্ট করা নেই'); return; }
   try{
-    isVidCall=vid; useFront=true; el('c-peer').textContent=peerUser.name; el('c-stat').textContent='রিং হচ্ছে...'; el('call-view').classList.remove('hide');
+    isVidCall=vid; useFront=true;
+    el('c-peer').textContent=peerUser.name;
+    el('c-stat').textContent='রিং হচ্ছে...';
+    el('c-timer').textContent='00:00';
+    el('screen-indicator').classList.add('hide');
+    el('call-view').classList.remove('hide');
+
     locStream = await navigator.mediaDevices.getUserMedia({audio:true,video:vid?{facingMode:'user'}:false});
+    // ডিফল্ট আনমিউট: মাইক চালুই থাকবে, বাটনে সবুজ/নরমাল
+    el('m-mic').classList.remove('off');
+
     el('loc-vid').srcObject=locStream;
     pc = new RTCPeerConnection(rtcCfg);
     locStream.getTracks().forEach(t=>pc.addTrack(t,locStream));
-    pc.ontrack=e=>{ el('rem-vid').srcObject=e.streams[0]; el('c-stat').textContent='কানেক্টেড 🟢'; };
-    const cRef = await addDoc(collection(db,'calls'), {caller:me.uid,callerName:myProf.name,callee:peerUser.uid,video:vid,status:'ringing',createdAt:serverTimestamp()});
+    pc.ontrack=e=>{
+      el('rem-vid').srcObject=e.streams[0];
+      el('c-stat').textContent='কানেক্টেড 🟢';
+      if(!callStartAt) startCallTimer();
+    };
+    pc.onconnectionstatechange=()=>{
+      if(pc.connectionState==='connected'){
+        el('c-stat').textContent='কানেক্টেড 🟢';
+        if(!callStartAt) startCallTimer();
+      }
+      if(pc.connectionState==='failed') el('c-stat').textContent='কানেকশন ব্যর্থ ❌';
+    };
+
+    const cRef = await addDoc(collection(db,'calls'), {
+      caller:me.uid, callerName:myProf.name,
+      callee:peerUser.uid, video:vid, status:'ringing',
+      createdAt:serverTimestamp()
+    });
     curCallId=cRef.id;
-    pc.onicecandidate=e=>{ if(e.candidate)addDoc(collection(db,'calls',curCallId,'cCand'),e.candidate.toJSON()); };
-    const offer=await pc.createOffer(); await pc.setLocalDescription(offer);
+
+    pc.onicecandidate=e=>{ if(e.candidate) addDoc(collection(db,'calls',curCallId,'cCand'),e.candidate.toJSON()).catch(()=>{}); };
+
+    const offer=await pc.createOffer();
+    await pc.setLocalDescription(offer);
     await updateDoc(cRef,{offer:{type:offer.type,sdp:offer.sdp}});
-    onSnapshot(cRef, async d=>{ const data=d.data(); if(!data)return; if(data.answer&&!pc.currentRemoteDescription)await pc.setRemoteDescription(new RTCSessionDescription(data.answer)); if(data.status==='ended')cleanupCall(); });
-    onSnapshot(collection(db,'calls',curCallId,'aCand'), s=>s.docChanges().forEach(c=>{ if(c.type==='added')pc.addIceCandidate(new RTCIceCandidate(c.doc.data())); }));
-  }catch(e){ toast('কল শুরু ব্যর্থ: '+e.message); cleanupCall(); }
+
+    onSnapshot(cRef, async d=>{
+      const data=d.data(); if(!data)return;
+      if(data.answer && !pc.currentRemoteDescription){
+        await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
+      }
+      if(data.status==='ended') cleanupCall();
+    });
+    onSnapshot(collection(db,'calls',curCallId,'aCand'), s=>s.docChanges().forEach(c=>{
+      if(c.type==='added'){ try{ pc.addIceCandidate(new RTCIceCandidate(c.doc.data())); }catch(e){} }
+    }));
+  }catch(e){
+    toast('কল শুরু ব্যর্থ: '+e.message);
+    cleanupCall();
+  }
 };
+
 let incCallDoc=null;
 function listenIncomingCalls() {
   onSnapshot(query(collection(db,'calls'), where('callee','==',me.uid), where('status','==','ringing')), snap => {
     if(!snap.empty) {
       const doc0 = snap.docs[0]; const d=doc0.data();
       if(isBlocked(d.caller)) return;
-      incCallDoc=doc0; el('inc-name').textContent=d.callerName; el('inc-type').textContent=d.video?'📹 ভিডিও কল...':'📞 অডিও কল...'; el('inc-banner').classList.remove('hide'); playBeep();
-    } else el('inc-banner').classList.add('hide');
+      incCallDoc=doc0;
+      el('inc-name').textContent=d.callerName;
+      el('inc-type').textContent=d.video?'📹 ভিডিও কল...':'📞 অডিও কল...';
+      el('inc-banner').classList.remove('hide');
+      playBeep();
+    } else {
+      el('inc-banner').classList.add('hide');
+    }
   });
 }
+
 window.acceptCall = async () => {
   if(!incCallDoc)return;
   try{
-    const d=incCallDoc.data(); curCallId=incCallDoc.id; isVidCall=d.video;
-    el('inc-banner').classList.add('hide'); el('c-peer').textContent=d.callerName; el('c-stat').textContent='কানেক্টেড 🟢'; el('call-view').classList.remove('hide');
+    const d=incCallDoc.data();
+    curCallId=incCallDoc.id; isVidCall=d.video;
+    el('inc-banner').classList.add('hide');
+    el('c-peer').textContent=d.callerName;
+    el('c-stat').textContent='কানেক্টেড 🟢';
+    el('c-timer').textContent='00:00';
+    el('screen-indicator').classList.add('hide');
+    el('call-view').classList.remove('hide');
+
     locStream = await navigator.mediaDevices.getUserMedia({audio:true,video:isVidCall?{facingMode:'user'}:false});
+    el('m-mic').classList.remove('off');
+
     el('loc-vid').srcObject=locStream;
+
     pc = new RTCPeerConnection(rtcCfg);
     locStream.getTracks().forEach(t=>pc.addTrack(t,locStream));
-    pc.ontrack=e=>{ el('rem-vid').srcObject=e.streams[0]; };
+    pc.ontrack=e=>{ el('rem-vid').srcObject=e.streams[0]; startCallTimer(); };
+    pc.onconnectionstatechange=()=>{
+      if(pc.connectionState==='connected'){ el('c-stat').textContent='কানেক্টেড 🟢'; if(!callStartAt) startCallTimer(); }
+      if(pc.connectionState==='failed') el('c-stat').textContent='কানেকশন ব্যর্থ ❌';
+    };
+
     const cRef=doc(db,'calls',curCallId);
-    pc.onicecandidate=e=>{ if(e.candidate)addDoc(collection(db,'calls',curCallId,'aCand'),e.candidate.toJSON()); };
+    pc.onicecandidate=e=>{ if(e.candidate) addDoc(collection(db,'calls',curCallId,'aCand'),e.candidate.toJSON()).catch(()=>{}); };
+
     await pc.setRemoteDescription(new RTCSessionDescription(d.offer));
-    const ans=await pc.createAnswer(); await pc.setLocalDescription(ans);
+    const ans=await pc.createAnswer();
+    await pc.setLocalDescription(ans);
     await updateDoc(cRef,{answer:{type:ans.type,sdp:ans.sdp},status:'connected'});
+
     onSnapshot(cRef, snap=>{ if(snap.data()?.status==='ended')cleanupCall(); });
-    onSnapshot(collection(db,'calls',curCallId,'cCand'), s=>s.docChanges().forEach(c=>{ if(c.type==='added')pc.addIceCandidate(new RTCIceCandidate(c.doc.data())); }));
-  }catch(e){ toast('কল রিসিভ ব্যর্থ'); cleanupCall(); }
+    onSnapshot(collection(db,'calls',curCallId,'cCand'), s=>s.docChanges().forEach(c=>{
+      if(c.type==='added'){ try{ pc.addIceCandidate(new RTCIceCandidate(c.doc.data())); }catch(e){} }
+    }));
+  }catch(e){
+    toast('কল রিসিভ ব্যর্থ: '+e.message);
+    cleanupCall();
+  }
 };
-window.rejectCall = async () => { if(incCallDoc)try{ await updateDoc(doc(db,'calls',incCallDoc.id),{status:'ended'}); }catch(e){} el('inc-banner').classList.add('hide'); };
-window.endCall = async () => { if(curCallId)try{ await updateDoc(doc(db,'calls',curCallId),{status:'ended'}); }catch(e){} cleanupCall(); };
-function cleanupCall() { if(locStream)locStream.getTracks().forEach(t=>t.stop()); if(pc)pc.close(); locStream=null; pc=null; curCallId=null; el('call-view').classList.add('hide'); }
-window.toggleCallMic = () => { if(!locStream)return; const t=locStream.getAudioTracks()[0]; if(t){t.enabled=!t.enabled; el('m-mic').style.opacity=t.enabled?1:.4;} };
-window.toggleCallCam = () => { if(!locStream)return; const t=locStream.getVideoTracks()[0]; if(t){t.enabled=!t.enabled; el('m-cam').style.opacity=t.enabled?1:.4;} };
+
+window.rejectCall = async () => {
+  if(incCallDoc){ try{ await updateDoc(doc(db,'calls',incCallDoc.id),{status:'ended'}); }catch(e){} }
+  el('inc-banner').classList.add('hide');
+  incCallDoc=null;
+};
+
+window.endCall = async () => {
+  if(curCallId){ try{ await updateDoc(doc(db,'calls',curCallId),{status:'ended'}); }catch(e){} }
+  cleanupCall();
+};
+
+function cleanupCall() {
+  stopCallTimer();
+  if(screenStream){ try{ screenStream.getTracks().forEach(t=>t.stop()); }catch(e){} screenStream=null; }
+  screenSender=null;
+  el('screen-indicator').classList.add('hide');
+  if(locStream){ try{ locStream.getTracks().forEach(t=>t.stop()); }catch(e){} locStream=null; }
+  if(pc){ try{ pc.close(); }catch(e){} pc=null; }
+  curCallId=null;
+  el('call-view').classList.add('hide');
+  el('c-stat').textContent='সংযোগ হচ্ছে...';
+}
+
+window.toggleCallMic = () => {
+  if(!locStream)return;
+  const t=locStream.getAudioTracks()[0];
+  if(t){
+    t.enabled=!t.enabled;
+    const btn=el('m-mic');
+    btn.classList.toggle('off', !t.enabled);
+    btn.textContent = t.enabled ? '🎤' : '🔇';
+    toast(t.enabled ? '🎤 মাইক চালু' : '🔇 মাইক মিউট');
+  }
+};
+window.toggleCallCam = () => {
+  if(!locStream)return;
+  const t=locStream.getVideoTracks()[0];
+  if(t){
+    t.enabled=!t.enabled;
+    const btn=el('m-cam');
+    btn.classList.toggle('off', !t.enabled);
+    toast(t.enabled ? '📷 ক্যামেরা চালু' : '📷 ক্যামেরা বন্ধ');
+  }
+};
+
 window.flipCamera = async () => {
   if(!isVidCall||!locStream||!pc)return;
-  useFront=!useFront; const oldVid=locStream.getVideoTracks()[0]; if(oldVid)oldVid.stop();
+  useFront=!useFront;
+  const oldVid=locStream.getVideoTracks()[0]; if(oldVid)oldVid.stop();
   const newSt=await navigator.mediaDevices.getUserMedia({video:{facingMode:useFront?'user':'environment'}});
-  const newVid=newSt.getVideoTracks()[0], sender=pc.getSenders().find(s=>s.track&&s.track.kind==='video');
-  if(sender)sender.replaceTrack(newVid); locStream.removeTrack(oldVid); locStream.addTrack(newVid); el('loc-vid').srcObject=locStream;
+  const newVid=newSt.getVideoTracks()[0];
+  const sender=pc.getSenders().find(s=>s.track&&s.track.kind==='video');
+  if(sender)sender.replaceTrack(newVid);
+  locStream.removeTrack(oldVid);
+  locStream.addTrack(newVid);
+  el('loc-vid').srcObject=locStream;
+};
+
+/* ===== SCREEN SHARE ===== */
+window.toggleScreenShare = async () => {
+  if(!pc || !curCallId){ toast('কল চলছে না'); return; }
+  const btn=el('m-screen');
+
+  if(screenStream){
+    try{ screenStream.getTracks().forEach(t=>t.stop()); }catch(e){}
+    screenStream=null;
+    if(screenSender){ try{ await screenSender.replaceTrack(null); }catch(e){} screenSender=null; }
+    btn.classList.remove('active-blue');
+    el('screen-indicator').classList.add('hide');
+    toast('🖥️ স্ক্রিন শেয়ার বন্ধ');
+    return;
+  }
+
+  try{
+    screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+    const vidTrack = screenStream.getVideoTracks()[0];
+    vidTrack.onended = ()=>{ toggleScreenShare(); };
+
+    const sender = pc.getSenders().find(s=>s.track && s.track.kind==='video');
+    if(sender){
+      await sender.replaceTrack(vidTrack);
+      screenSender = sender;
+    } else {
+      screenSender = pc.addTrack(vidTrack, screenStream);
+    }
+
+    // প্রিভিউতে নিজের স্ক্রিন দেখাও
+    el('loc-vid').srcObject = screenStream;
+    btn.classList.add('active-blue');
+    el('screen-indicator').classList.remove('hide');
+    toast('🖥️ স্ক্রিন শেয়ার শুরু');
+  }catch(e){
+    toast('স্ক্রিন শেয়ার ব্যর্থ: '+e.message);
+  }
 };
 </script>
 </body>
