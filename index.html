@@ -97,6 +97,7 @@ button:active{transform:scale(.95)}
 .search-box input{width:100%;padding:12px 16px;border-radius:16px;border:none;background:var(--card);color:var(--txt);font-size:14px;outline:none;box-shadow:var(--neu-in);margin-bottom:12px}
 .chat-item{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:18px;cursor:pointer;background:var(--card);box-shadow:var(--neu-sm);margin-bottom:9px;position:relative;transition:.2s;animation:fadeUp .3s ease}
 .chat-item:hover{transform:translateY(-2px)}
+.chat-item.blocked{outline:1.5px solid rgba(239,68,68,.4)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;position:relative;flex-shrink:0;overflow:hidden;box-shadow:0 4px 10px rgba(59,130,246,.35)}
 .av img{width:100%;height:100%;object-fit:cover}
@@ -105,6 +106,7 @@ button:active{transform:scale(.95)}
 .ci-name{font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;gap:6px;align-items:center}
 .ci-sub{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
 .badge{background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;box-shadow:0 3px 8px rgba(16,185,129,.35)}
+.arch-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:var(--card);box-shadow:var(--neu-sm);margin-bottom:10px;cursor:pointer;font-size:13px;font-weight:700;color:var(--p)}
 
 /* ===== ROOM ===== */
 #room-view{position:absolute;inset:0;z-index:30;background:radial-gradient(circle at 15% 20%,rgba(59,130,246,.10),transparent 45%),radial-gradient(circle at 85% 80%,rgba(99,102,241,.10),transparent 45%),var(--bg2);display:flex;flex-direction:column}
@@ -168,9 +170,7 @@ button:active{transform:scale(.95)}
 #attach-menu button{flex:1;padding:11px 6px;border-radius:14px;background:var(--bg);color:var(--txt);font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:var(--neu-sm)}
 #attach-menu button span{font-size:20px}
 
-/* ===== POPUPS, TOAST & CONFETTI ===== */
-.confetti-piece{position:fixed;top:-20px;font-size:24px;animation:fall 2.8s linear forwards;z-index:2000;pointer-events:none}
-@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
+/* ===== POPUPS, TOAST ===== */
 #msg-action-backdrop{position:fixed;inset:0;z-index:89;background:rgba(15,23,42,.25);backdrop-filter:blur(2px);animation:fadeIn .15s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 #msg-action-popup{
@@ -190,7 +190,7 @@ button:active{transform:scale(.95)}
   min-width:58px;box-shadow:var(--neu-sm)
 }
 #msg-action-popup button span{font-size:17px}
-#toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,20px);z-index:200;background:rgba(15,23,42,.9);color:#fff;padding:9px 16px;border-radius:12px;font-size:12.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none}
+#toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,20px);z-index:200;background:rgba(15,23,42,.9);color:#fff;padding:9px 16px;border-radius:12px;font-size:12.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -275,7 +275,11 @@ button:active{transform:scale(.95)}
 <div id="tab-chats" class="content">
   <div class="search-box"><input type="text" id="search-in" placeholder="বন্ধুর নাম বা @username খুঁজো..." oninput="searchUsers()"></div>
   <div id="search-res"></div>
-  <div class="chat-item" onclick="tryOpenRoom('public_global','🌍 পাবলিক আড্ডা রুম','group')">
+  <div id="archived-bar" class="arch-bar hide" onclick="toggleArchivedView()">
+    <span>🗄️ Archived Chats (<span id="arch-count">0</span>)</span>
+    <span id="arch-toggle-txt">দেখো ▾</span>
+  </div>
+  <div id="public-room-card" class="chat-item" onclick="tryOpenRoom('public_global','🌍 পাবলিক আড্ডা রুম','group')">
     <div class="av" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">🌍</div>
     <div class="ci-info"><div class="ci-name"><span>পাবলিক আড্ডা রুম</span><span class="badge">Live</span></div><div class="ci-sub">সবার সাথে গ্রুপ আড্ডা</div></div>
   </div>
@@ -347,7 +351,6 @@ button:active{transform:scale(.95)}
     <button onclick="pickAttach('gif')"><span>🎞️</span>GIF</button>
     <button onclick="document.getElementById('attach-menu').classList.add('hide')" style="background:#ef4444;color:#fff"><span>✖</span>বন্ধ</button>
   </div>
-  <!-- Removed 🕵️ button as requested -->
   <div class="in-bar">
     <button class="tool-btn" onclick="toggleExtra()">➕</button>
     <button class="tool-btn" onclick="document.getElementById('emoji-bar').classList.toggle('hide')">😊</button>
@@ -368,6 +371,17 @@ button:active{transform:scale(.95)}
 <div id="poll-modal" class="modal hide"><div class="m-card"><h3>লাইভ পোল 📊</h3><input type="text" id="p-q" placeholder="প্রশ্ন"><input type="text" id="p-o1" placeholder="অপশন ১"><input type="text" id="p-o2" placeholder="অপশন ২"><div style="display:flex;gap:8px"><button class="btn-main" onclick="sendPoll()">পাঠাও</button><button onclick="closeModals()" style="padding:12px;border-radius:14px;background:var(--bg);color:var(--txt);box-shadow:var(--neu-sm)">বাতিল</button></div></div></div>
 <div id="pin-modal" class="modal hide"><div class="m-card"><h3 id="pin-m-title">চ্যাট লক পিন 🔒</h3><input type="password" id="pin-in" maxlength="4" placeholder="৪ সংখ্যার পিন"><div style="display:flex;gap:8px"><button class="btn-main" onclick="confirmPin()">নিশ্চিত</button><button onclick="closeModals()" style="padding:12px;border-radius:14px;background:var(--bg);color:var(--txt);box-shadow:var(--neu-sm)">বাতিল</button></div></div></div>
 
+<div id="nick-modal" class="modal hide">
+  <div class="m-card">
+    <h3>✏️ নিকনেম সেট করো</h3>
+    <input type="text" id="nick-in" placeholder="নতুন নাম লেখো...">
+    <div style="display:flex;gap:8px">
+      <button class="btn-main" onclick="saveNickname()">সেভ করো</button>
+      <button onclick="closeModals()" style="padding:12px;border-radius:14px;background:var(--bg);color:var(--txt);box-shadow:var(--neu-sm)">বাতিল</button>
+    </div>
+  </div>
+</div>
+
 <div id="room-menu" class="modal hide">
   <div class="m-card" style="text-align:left;padding:10px">
     <button class="rm-btn" onclick="rmAction('starred')">⭐ Starred</button>
@@ -376,7 +390,6 @@ button:active{transform:scale(.95)}
     <button class="rm-btn" onclick="rmAction('gif')">🎞️ GIF / Sticker</button>
     <button class="rm-btn" onclick="rmAction('slot')">🎰 স্লট</button>
     <button class="rm-btn" onclick="rmAction('dice')">🎲 Dice</button>
-    <button class="rm-btn" onclick="rmAction('confetti')">🎉 কনফেটি</button>
     <button class="rm-btn" onclick="rmAction('love')">💌 লাভ লেটার</button>
     <button class="rm-btn" onclick="rmAction('puzzle')">🧩 পাজল</button>
     <button class="rm-btn" onclick="rmAction('translate')">🌐 ট্রান্সলেট</button>
@@ -384,12 +397,16 @@ button:active{transform:scale(.95)}
   </div>
 </div>
 
+<!-- LONG PRESS CHAT ROW MENU -->
 <div id="chat-row-menu" class="modal hide">
   <div class="m-card" style="text-align:left;padding:10px">
+    <div style="padding:6px 12px 10px;font-weight:800;font-size:15px;border-bottom:1px solid var(--bdr);margin-bottom:6px" id="row-menu-title">Chat Options</div>
     <button class="rm-btn" onclick="rowAction('pin')">📌 Pin / Unpin Chat</button>
     <button class="rm-btn" onclick="rowAction('mute')">🔇 Mute / Unmute</button>
-    <button class="rm-btn" onclick="rowAction('archive')">🗄️ Archive</button>
-    <button class="rm-btn" onclick="rowAction('close')" style="color:#ef4444">✖ বন্ধ</button>
+    <button class="rm-btn" onclick="rowAction('archive')">🗄️ Archive / Unarchive</button>
+    <button class="rm-btn" onclick="rowAction('nick')">✏️ Set Nickname</button>
+    <button class="rm-btn" onclick="rowAction('block')" style="color:#ef4444">🚫 Block / Unblock</button>
+    <button class="rm-btn" onclick="rowAction('close')">✖ বন্ধ</button>
   </div>
 </div>
 
@@ -444,9 +461,10 @@ let replyData=null, vanishMode=false, voiceFx=false, editMsgId=null;
 let mediaRec=null, audioChunks=[], isRec=false, typTimer=null;
 let pc=null, locStream=null, curCallId=null, useFront=true, isVidCall=false;
 let pendingRoom=null, pinAction='unlock';
-let allUsers=[];
+let allUsers=[], allGroups=[];
 let rowTarget=null;
 let lastMsgCount=0;
+let showArchived=false;
 
 window.el = id => document.getElementById(id);
 const esc = s => String(s||'').replace(/[&<>'"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
@@ -454,8 +472,19 @@ const playBeep = () => { if(!soundOn)return; try{const ctx=new(window.AudioConte
 window.toast = m => {
   const t=el('toast'); if(!t) return;
   t.textContent=m; t.classList.add('show');
-  clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'),1800);
+  clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'),1900);
 };
+
+/* ===== LOCAL STORAGE HELPERS ===== */
+const getArr = k => { try{ return JSON.parse(localStorage.getItem(k)||'[]'); }catch{ return []; } };
+const setArr = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+const getNicks = () => { try{ return JSON.parse(localStorage.getItem('nicknames')||'{}'); }catch{ return {}; } };
+const saveNicks = o => localStorage.setItem('nicknames', JSON.stringify(o));
+const isBlocked = (uidOrRid) => getArr('blocked_users').includes(uidOrRid);
+const isMutedRid = (rid) => getArr('muted_chats').includes(rid);
+const isPinnedRid = (rid) => getArr('pinned_chats').includes(rid);
+const isArchivedRid = (rid) => getArr('archived_chats').includes(rid);
+const displayNameOf = (u) => { const n=getNicks(); return n[u.uid] || u.name || 'User'; };
 
 /* ===== AUTH ===== */
 window.togglePass = () => { const p=el('a-pass'); if(p) p.type=p.type==='password'?'text':'password'; };
@@ -533,7 +562,7 @@ window.switchTab = (t,btn) => {
 window.toggleDark = () => el('app').classList.toggle('dark');
 window.toggleSound = () => { soundOn=!soundOn; el('snd-btn').textContent=soundOn?'🔔':'🔕'; };
 window.openModal = id => el(id).classList.remove('hide');
-window.closeModals = () => ['grp-modal','poll-modal','pin-modal','gif-panel','room-menu','chat-row-menu'].forEach(id=>{ const e=el(id); if(e)e.classList.add('hide'); });
+window.closeModals = () => ['grp-modal','poll-modal','pin-modal','gif-panel','room-menu','chat-row-menu','nick-modal'].forEach(id=>{ const e=el(id); if(e)e.classList.add('hide'); });
 
 function renderProfile() {
   el('prof-name').textContent=myProf.name; el('prof-uname').textContent='@'+myProf.username; el('prof-bio').value=myProf.bio||'';
@@ -542,50 +571,149 @@ function renderProfile() {
 window.updateBio = async () => { const b=el('prof-bio').value.trim(); await updateDoc(doc(db,'users',me.uid),{bio:b}); myProf.bio=b; toast('বায়ো আপডেট হয়েছে!'); };
 window.uploadDP = e => { const f=e.target.files[0]; if(!f)return; compressImg(f,200,async b64=>{ await updateDoc(doc(db,'users',me.uid),{dp:b64}); myProf.dp=b64; renderProfile(); }); };
 
+/* ===== USERS & GROUPS & RENDERING ===== */
 function listenUsers() {
   onSnapshot(collection(db,'users'), snap => {
-    allUsers=[]; el('user-list').innerHTML='';
-    snap.forEach(d => { const u=d.data(); if(u.uid===me.uid||!u.username)return; allUsers.push(u); el('user-list').appendChild(makeUserCard(u)); });
+    allUsers=[]; const seen=new Set();
+    snap.forEach(d => { const u=d.data(); if(u.uid===me.uid||!u.username||seen.has(u.uid))return; seen.add(u.uid); allUsers.push(u); });
+    renderAllChatLists();
   });
 }
+function listenGroups() {
+  onSnapshot(query(collection(db,'groups'), orderBy('createdAt','desc')), snap => {
+    allGroups=[];
+    snap.forEach(d => allGroups.push({ id:d.id, ...d.data() }));
+    renderAllChatLists();
+  });
+}
+
+function renderAllChatLists(){
+  renderArchivedBar();
+
+  // Users
+  const ul = el('user-list'); ul.innerHTML='';
+  let users = allUsers.filter(u => {
+    const rid=[me.uid,u.uid].sort().join('_');
+    return showArchived ? isArchivedRid(rid) : !isArchivedRid(rid);
+  });
+  users.sort((a,b)=>{
+    const ra=[me.uid,a.uid].sort().join('_'), rb=[me.uid,b.uid].sort().join('_');
+    const pa=isPinnedRid(ra)?0:1, pb=isPinnedRid(rb)?0:1;
+    if(pa!==pb) return pa-pb;
+    if(a.online!==b.online) return a.online?-1:1;
+    return (a.name||'').localeCompare(b.name||'');
+  });
+  users.forEach(u => ul.appendChild(makeUserCard(u)));
+
+  // Groups
+  const gl = el('group-list'); gl.innerHTML='';
+  let groups = allGroups.filter(g => {
+    const rid='grp_'+g.id;
+    return showArchived ? isArchivedRid(rid) : !isArchivedRid(rid);
+  });
+  groups.sort((a,b)=>{
+    const ra='grp_'+a.id, rb='grp_'+b.id;
+    const pa=isPinnedRid(ra)?0:1, pb=isPinnedRid(rb)?0:1;
+    return pa-pb;
+  });
+  groups.forEach(g => gl.appendChild(makeGroupCard(g)));
+
+  el('public-room-card').classList.toggle('hide', showArchived);
+}
+
+function renderArchivedBar(){
+  const archRids = getArr('archived_chats');
+  const bar = el('archived-bar');
+  if(archRids.length>0 || showArchived){
+    bar.classList.remove('hide');
+    el('arch-count').textContent = archRids.length;
+    el('arch-toggle-txt').textContent = showArchived ? 'আসল চ্যাটে ফিরো ▴' : 'দেখো ▾';
+  } else {
+    bar.classList.add('hide');
+  }
+}
+
+window.toggleArchivedView = () => {
+  showArchived = !showArchived;
+  el('search-res').innerHTML='';
+  el('search-in').value='';
+  renderAllChatLists();
+  if(showArchived) toast('🗄️ Archived চ্যাটগুলো দেখানো হচ্ছে');
+  else toast('💬 সব চ্যাট');
+};
+
 function makeUserCard(u) {
   const div=document.createElement('div'); div.className='chat-item';
   const rid = [me.uid,u.uid].sort().join('_');
+  const nicks = getNicks();
+  const name = nicks[u.uid] || u.name;
   const locked = localStorage.getItem('lock_'+rid) ? ' 🔒' : '';
+  const pinned = isPinnedRid(rid);
+  const muted = isMutedRid(rid);
+  const blocked = isBlocked(u.uid);
+  const nickSet = !!nicks[u.uid];
   const av = u.dp ? `<img src="${u.dp}">` : esc(u.name[0].toUpperCase());
-  div.innerHTML = `<div class="av">${av}${u.online?'<div class="dot"></div>':''}</div>
-    <div class="ci-info"><div class="ci-name"><span>${esc(u.name)}${locked}</span><span style="font-size:11px;color:var(--p)">@${esc(u.username)}</span></div>
-    <div class="ci-sub">${esc(u.bio||'চ্যাট করতে ট্যাপ করো')}</div></div>`;
-  div.onclick = () => { peerUser=u; tryOpenRoom(rid, u.name, 'private', u.online?'অনলাইন 🟢':'অফলাইন'); };
-  attachRowMenu(div, rid);
+  div.classList.toggle('blocked', blocked);
+  if(muted) div.style.opacity='0.65';
+  const badges = [];
+  if(pinned) badges.push('📌');
+  if(muted) badges.push('🔇');
+  if(blocked) badges.push('🚫');
+  if(nickSet) badges.push('✏️');
+  div.innerHTML = `<div class="av">${av}${(!blocked && u.online)?'<div class="dot"></div>':''}</div>
+    <div class="ci-info"><div class="ci-name"><span>${esc(name)}${locked} ${badges.join(' ')}</span><span style="font-size:11px;color:var(--p)">@${esc(u.username)}</span></div>
+    <div class="ci-sub">${blocked ? '🚫 ব্লক করা হয়েছে (লং-প্রেস করে আনব্লক)' : esc(u.bio||'চ্যাট করতে ট্যাপ করো')}</div></div>`;
+  div.onclick = () => {
+    peerUser=u;
+    const title = name;
+    tryOpenRoom(rid, title, 'private', blocked?'🚫 ব্লকড':'অনলাইন 🟢');
+  };
+  attachRowMenu(div, rid, name, u.uid, 'private');
   return div;
 }
+
+function makeGroupCard(g) {
+  const rid = 'grp_'+g.id;
+  const nicks = getNicks();
+  const name = nicks[rid] || g.name;
+  const div=document.createElement('div'); div.className='chat-item';
+  const pinned = isPinnedRid(rid), muted = isMutedRid(rid);
+  if(muted) div.style.opacity='0.65';
+  const badges=[];
+  if(pinned) badges.push('📌');
+  if(muted) badges.push('🔇');
+  div.innerHTML=`<div class="av" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">👥</div><div class="ci-info"><div class="ci-name"><span>${esc(name)} ${badges.join(' ')}</span><span class="badge">গ্রুপ</span></div><div class="ci-sub">তৈরি: ${esc(g.createdBy)}</div></div>`;
+  div.onclick=()=>tryOpenRoom(rid, name, 'group', 'গ্রুপ চ্যাট');
+  attachRowMenu(div, rid, name, rid, 'group');
+  return div;
+}
+
 window.searchUsers = () => {
   const q=el('search-in').value.trim().toLowerCase().replace('@',''); el('search-res').innerHTML='';
   if(!q) return;
-  allUsers.filter(u=>u.username.includes(q)||u.name.toLowerCase().includes(q)).forEach(u=>el('search-res').appendChild(makeUserCard(u)));
+  allUsers.filter(u=>{
+    const n=displayNameOf(u).toLowerCase();
+    return n.includes(q)||u.username.toLowerCase().includes(q);
+  }).forEach(u=>el('search-res').appendChild(makeUserCard(u)));
 };
+
 window.createGroup = async () => {
   const gn=el('grp-name').value.trim(); if(!gn)return;
   await addDoc(collection(db,'groups'), { name:gn, createdBy:myProf.name, createdAt:serverTimestamp() });
   el('grp-name').value=''; closeModals();
 };
-function listenGroups() {
-  onSnapshot(query(collection(db,'groups'), orderBy('createdAt','desc')), snap => {
-    el('group-list').innerHTML='';
-    snap.forEach(d => {
-      const g=d.data(), div=document.createElement('div'); div.className='chat-item';
-      div.innerHTML=`<div class="av" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">👥</div><div class="ci-info"><div class="ci-name"><span>${esc(g.name)}</span><span class="badge">গ্রুপ</span></div><div class="ci-sub">তৈরি: ${esc(g.createdBy)}</div></div>`;
-      div.onclick=()=>tryOpenRoom('grp_'+d.id, g.name, 'group', 'গ্রুপ চ্যাট');
-      attachRowMenu(div, 'grp_'+d.id);
-      el('group-list').appendChild(div);
-    });
-  });
-}
 
+/* ===== LONG PRESS ON CHAT ROW ===== */
 let rowPressTimer=null;
-function attachRowMenu(el, rid){
-  const start=()=>{ rowPressTimer=setTimeout(()=>{ rowTarget={el, rid}; el('chat-row-menu').classList.remove('hide'); }, 500); };
+function attachRowMenu(el, rid, name, uidOrRid, type){
+  const start=()=>{
+    rowPressTimer=setTimeout(()=>{
+      rowTarget={el, rid, name, uidOrRid, type};
+      el('chat-row-menu').classList.remove('hide');
+      const menuTitle = el('row-menu-title');
+      if(menuTitle) menuTitle.textContent = '⚙️ ' + name;
+    }, 500);
+  };
   const end=()=>clearTimeout(rowPressTimer);
   el.addEventListener('touchstart',start,{passive:true});
   el.addEventListener('touchend',end);
@@ -594,27 +722,83 @@ function attachRowMenu(el, rid){
   el.addEventListener('mouseup',end);
   el.addEventListener('mouseleave',end);
 }
+
 window.rowAction = type => {
-  closeModals();
-  if(type==='close' || !rowTarget) { rowTarget=null; return; }
-  const {el:node, rid} = rowTarget;
+  const target = rowTarget;
+  if(type==='close' || !target){ closeModals(); rowTarget=null; return; }
+  const {rid, uidOrRid, name} = target;
+
   if(type==='pin'){
-    let pins=JSON.parse(localStorage.getItem('pinned_chats')||'[]');
+    closeModals();
+    let pins=getArr('pinned_chats');
     if(pins.includes(rid)){ pins=pins.filter(x=>x!==rid); toast('📌 Unpinned!'); }
-    else { pins.push(rid); toast('📌 Pinned to top!'); }
-    localStorage.setItem('pinned_chats', JSON.stringify(pins));
-    if(pins.includes(rid)) node.parentNode.prepend(node);
+    else { pins.push(rid); toast('📌 উপরে পিন হয়েছে!'); }
+    setArr('pinned_chats', pins);
+    renderAllChatLists();
+    rowTarget=null; return;
   }
+
   if(type==='mute'){
-    let m=JSON.parse(localStorage.getItem('muted_chats')||'[]');
-    if(m.includes(rid)){ m=m.filter(x=>x!==rid); node.style.opacity='1'; toast('🔔 Unmuted!'); }
-    else { m.push(rid); node.style.opacity='0.55'; toast('🔇 Muted!'); }
-    localStorage.setItem('muted_chats', JSON.stringify(m));
+    closeModals();
+    let m=getArr('muted_chats');
+    if(m.includes(rid)){ m=m.filter(x=>x!==rid); toast('🔔 Unmuted!'); }
+    else { m.push(rid); toast('🔇 Muted!'); }
+    setArr('muted_chats', m);
+    renderAllChatLists();
+    rowTarget=null; return;
   }
-  if(type==='archive'){ node.style.display='none'; toast('🗄️ Archived!'); }
+
+  if(type==='archive'){
+    closeModals();
+    let a=getArr('archived_chats');
+    if(a.includes(rid)){ a=a.filter(x=>x!==rid); toast('📂 Archive থেকে বের করা হয়েছে!'); }
+    else { a.push(rid); toast('🗄️ Archive করা হয়েছে!'); }
+    setArr('archived_chats', a);
+    renderAllChatLists();
+    rowTarget=null; return;
+  }
+
+  if(type==='block'){
+    closeModals();
+    if(target.type!=='private'){ toast('শুধু ইউজারকে ব্লক করা যায়, গ্রুপকে না'); rowTarget=null; return; }
+    let b=getArr('blocked_users');
+    if(b.includes(uidOrRid)){ b=b.filter(x=>x!==uidOrRid); toast('✅ Unblocked!'); }
+    else { b.push(uidOrRid); toast('🚫 Blocked! এই ইউজারকে আর মেসেজ পাঠাতে পারবে না'); }
+    setArr('blocked_users', b);
+    renderAllChatLists();
+    rowTarget=null; return;
+  }
+
+  if(type==='nick'){
+    // keep rowTarget for saveNickname
+    const nicks=getNicks();
+    const cur = nicks[uidOrRid] || name || '';
+    closeModals();
+    el('nick-in').value = cur;
+    el('nick-modal').classList.remove('hide');
+    setTimeout(()=>el('nick-in').focus(), 150);
+    return;
+  }
+};
+
+window.saveNickname = () => {
+  if(!rowTarget){ closeModals(); return; }
+  const val = el('nick-in').value.trim();
+  const key = rowTarget.uidOrRid;
+  const nicks = getNicks();
+  if(val){ nicks[key] = val; toast('✏️ নিকনেম সেভ হয়েছে!'); }
+  else { delete nicks[key]; toast('নিকনেম মুছে ফেলা হয়েছে'); }
+  saveNicks(nicks);
+  // Update open room title if currently chatting with this target
+  if(curRoom===rowTarget.rid){
+    el('r-title').textContent = val || rowTarget.name;
+  }
+  closeModals();
+  renderAllChatLists();
   rowTarget=null;
 };
 
+/* ===== STATUS ===== */
 window.postStatus = async () => { const t=el('st-input').value.trim(); if(!t)return; await addDoc(collection(db,'statuses'),{name:myProf.name,username:myProf.username,text:t,createdAt:serverTimestamp()}); el('st-input').value=''; };
 function listenStatus() {
   onSnapshot(query(collection(db,'statuses'), orderBy('createdAt','desc')), snap => {
@@ -627,6 +811,7 @@ function listenStatus() {
   });
 }
 
+/* ===== PIN LOCK ===== */
 window.tryOpenRoom = (rid, title, type, sub) => {
   const savedPin = localStorage.getItem('lock_'+rid);
   if(savedPin) {
@@ -661,16 +846,25 @@ window.cancelEdit = () => {
   const inp=el('msg-in'); if(inp) inp.value='';
   cancelReply();
   el('rep-bar').classList.add('hide');
-  const eb=el('edit-bar'); if(eb) eb.classList.add('hide');
 };
 
 window.openRoom = (rid, title, type, sub='গ্রুপ চ্যাট') => {
   curRoom=rid; curRoomType=type; lastMsgCount=0;
-  el('r-title').textContent=title; el('r-sub').textContent=sub;
+  let finalTitle = title;
+  const nicks=getNicks();
+  if(type==='private' && peerUser && nicks[peerUser.uid]) finalTitle = nicks[peerUser.uid];
+  else if(type==='group' && nicks[rid]) finalTitle = nicks[rid];
+  el('r-title').textContent=finalTitle;
+  el('r-sub').textContent=sub;
   el('btn-acall').classList.toggle('hide',type!=='private');
   el('btn-vcall').classList.toggle('hide',type!=='private');
   el('room-view').classList.remove('hide');
   cancelEdit(); closeMsgActions();
+
+  // Block check
+  const blocked = (type==='private' && peerUser && isBlocked(peerUser.uid));
+  el('msg-in').placeholder = blocked ? '🚫 ব্লক করা আছে — আনব্লক করো' : 'মেসেজ লিখো...';
+
   if(unsubMsgs)unsubMsgs(); if(unsubPin)unsubPin(); if(unsubTyp)unsubTyp();
 
   unsubPin = onSnapshot(doc(db,'pins',rid), d => {
@@ -699,11 +893,10 @@ window.openRoom = (rid, title, type, sub='গ্রুপ চ্যাট') => {
       if(m.expireAt) setTimeout(()=>deleteDoc(doc(db,'rooms',rid,'messages',d.id)).catch(()=>{}), Math.max(500, m.expireAt - Date.now()));
     });
 
-    // Only scroll to bottom on first load or if user was at bottom and a new message arrived
     if(first || (hasNew && wasBottom)){
       box.scrollTop = box.scrollHeight;
     }
-    if(!first && hasNew && soundOn) playBeep();
+    if(!first && hasNew && soundOn && !isMutedRid(rid)) playBeep();
     first=false;
   });
 };
@@ -726,6 +919,9 @@ function renderMsg(id, m) {
   const div = document.createElement('div');
   div.className = 'msg ' + (isMe?'me':'you');
   div.dataset.id = id;
+
+  const nicks=getNicks();
+  const senderName = nicks[m.uid] || m.sender;
 
   let body = '';
   if(m.replyTo) body += `<div class="rep-box">↩️ ${esc(m.replyTo)}</div>`;
@@ -752,7 +948,7 @@ function renderMsg(id, m) {
   }
 
   const showSender = (!isMe && curRoomType==='group');
-  const sndHtml = showSender ? `<div class="m-snd">${esc(m.sender)} ${m.expireAt?'⏳':''}</div>` : '';
+  const sndHtml = showSender ? `<div class="m-snd">${esc(senderName)} ${m.expireAt?'⏳':''}</div>` : '';
   const tm = m.createdAt ? m.createdAt.toDate().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) : '';
 
   div.innerHTML = `${sndHtml}${body}
@@ -767,7 +963,7 @@ function renderMsg(id, m) {
   el('msgs-box').appendChild(div);
 }
 
-/* ===== MESSAGE ACTION POPUP (safe, no inline string arg bugs, 1 row) ===== */
+/* ===== MESSAGE ACTION POPUP ===== */
 let activePopup=null, popupBackdrop=null;
 let actId=null, actText='', actIsMe=false;
 
@@ -804,10 +1000,7 @@ window.doReact = () => {
   if(!id || !curRoom) return;
   updateDoc(doc(db,'rooms',curRoom,'messages',id), {liked:true}).catch(()=>{});
 };
-window.doReply = () => {
-  const t=actText; closeMsgActions();
-  setReply(t);
-};
+window.doReply = () => { const t=actText; closeMsgActions(); setReply(t); };
 window.doPin = () => {
   const t=actText; closeMsgActions();
   if(!curRoom) return;
@@ -832,6 +1025,10 @@ window.doDelete = () => {
 
 window.sendMsg = async () => {
   const txt=el('msg-in').value.trim(); if(!txt||!curRoom)return;
+  if(curRoomType==='private' && peerUser && isBlocked(peerUser.uid)){
+    toast('🚫 তুমি এই ইউজারকে ব্লক করেছ! আগে আনব্লক করো');
+    return;
+  }
   el('msg-in').value='';
   if(editMsgId) {
     const eid=editMsgId; editMsgId=null;
@@ -976,7 +1173,6 @@ window.rmAction = async type => {
   if(type==='gif'){ openGifPanel(); }
   if(type==='slot'){ const em=['🍒','🍋','🔔','⭐','💎','❤️']; const a=em[Math.floor(Math.random()*em.length)], b=em[Math.floor(Math.random()*em.length)], c=em[Math.floor(Math.random()*em.length)]; await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🎰 '+a+' | '+b+' | '+c+(a===b&&b===c?' 🎉 JACKPOT!':' 😅'),createdAt:serverTimestamp()}); }
   if(type==='dice'){ const d=Math.floor(Math.random()*6)+1, co=Math.random()<0.5?'হেড':'টেইল'; await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:`🎲 ছক্কায় ${d} | কয়েনে ${co}`,createdAt:serverTimestamp()}); }
-  if(type==='confetti'){ const icons=['🎉','🎂','🌹','✨','🎁','💖']; for(let i=0;i<25;i++){ const d=document.createElement('div'); d.className='confetti-piece'; d.textContent=icons[Math.floor(Math.random()*icons.length)]; d.style.left=Math.random()*95+'vw'; d.style.animationDuration=(Math.random()*1.5+1.5)+'s'; document.body.appendChild(d); setTimeout(()=>d.remove(),3000); } await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🎉🎁 স্পেশাল গিফট! 🌹✨',createdAt:serverTimestamp()}); }
   if(type==='love'){ const msg=prompt('💌 লাভ লেটারে কি লিখবে?'); if(!msg) return; await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'💌 '+msg+' ❤️',createdAt:serverTimestamp()}); }
   if(type==='puzzle'){ const a=Math.floor(Math.random()*9)+1, b=Math.floor(Math.random()*9)+1; const ans=prompt('🧩 '+a+' + '+b+' = ?'); if(parseInt(ans)===a+b) await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🧩 মিলিয়ে ফেলেছি! ✅',createdAt:serverTimestamp()}); else toast('❌ ভুল!'); }
   if(type==='translate'){ const inp=el('msg-in'); if(!inp.value.trim()){ toast('আগে কিছু লিখো!'); return; } const map={'ভালো':'Good','আমি':'I','তুমি':'You','ভালোবাসি':'Love','বন্ধু':'Friend'}; let t=inp.value; for(const k in map) t=t.split(k).join(map[k]); inp.value=t; }
