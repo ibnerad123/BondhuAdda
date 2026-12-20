@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="google-site-verification" content="_WbKgwZJlL4HAaPFH_rYMtvlAcEKKE6tC-I5vpzWFq8" />
 <title>BondhuAdda Ultimate</title>
 <style>
 :root{
@@ -108,7 +109,7 @@ button:active{transform:scale(.95)}
 .badge{background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;box-shadow:0 3px 8px rgba(16,185,129,.35)}
 .arch-bar{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:16px;background:var(--card);box-shadow:var(--neu-sm);margin-bottom:10px;cursor:pointer;font-size:13px;font-weight:700;color:var(--p);border:1px solid var(--bdr)}
 .row-actions{display:flex;flex-direction:column;gap:4px;align-items:center}
-.row-menu-btn,.restore-btn{width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--txt);font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:var(--neu-sm);padding:0}
+.row-menu-btn,.restore-btn{width:32px;height:32px;border-radius:50%;background:var(--bg);color:var(--txt);font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:var(--neu-sm);padding:0;position:relative;z-index:2}
 .restore-btn{color:#10b981}
 
 /* ===== ROOM ===== */
@@ -155,7 +156,7 @@ button:active{transform:scale(.95)}
 .modal{position:absolute;inset:0;z-index:60;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:center;padding:20px}
 .m-card{background:var(--card);color:var(--txt);width:100%;max-width:360px;border-radius:24px;padding:22px;text-align:center;box-shadow:var(--neu)}
 .m-card input{width:100%;padding:12px 14px;margin:10px 0;border-radius:14px;border:none;background:var(--bg);color:var(--txt);font-size:14px;box-shadow:var(--neu-in);outline:none}
-.rm-btn{width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:transparent;color:var(--txt);font-size:14.5px;font-weight:600;margin-bottom:2px}
+.rm-btn{width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:transparent;color:var(--txt);font-size:14.5px;font-weight:600;margin-bottom:2px;display:flex;align-items:center;gap:10px}
 .rm-btn:hover{background:rgba(59,130,246,.10)}
 
 /* ===== ATTACH ===== */
@@ -183,6 +184,14 @@ button:active{transform:scale(.95)}
 #msg-action-popup button span{font-size:17px}
 #toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,20px);z-index:200;background:rgba(15,23,42,.9);color:#fff;padding:9px 16px;border-radius:12px;font-size:12.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== BOTTOM SHEET (Chat Row Menu) ===== */
+.sheet-backdrop{position:fixed;inset:0;z-index:95;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);animation:fadeIn .15s ease}
+.bottom-sheet{position:fixed;left:0;right:0;bottom:0;z-index:96;background:var(--card);color:var(--txt);border-radius:26px 26px 0 0;padding:14px 14px 22px;box-shadow:0 -12px 40px rgba(0,0,0,.3);border-top:1px solid var(--bdr);animation:slideUp .22s cubic-bezier(.2,.9,.3,1.1);max-width:480px;margin:0 auto}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.bottom-sheet .sheet-grip{width:44px;height:5px;border-radius:99px;background:var(--bdr);margin:0 auto 12px}
+.bottom-sheet .sheet-title{font-size:14px;font-weight:800;padding:0 6px 10px;border-bottom:1px solid var(--bdr);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.bottom-sheet .rm-btn{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -395,18 +404,6 @@ button:active{transform:scale(.95)}
   </div>
 </div>
 
-<div id="chat-row-menu" class="modal hide">
-  <div class="m-card" style="text-align:left;padding:10px">
-    <div style="padding:6px 12px 10px;font-weight:800;font-size:15px;border-bottom:1px solid var(--bdr);margin-bottom:6px" id="row-menu-title">Chat Options</div>
-    <button class="rm-btn" onclick="rowAction('pin')">📌 Pin / Unpin Chat</button>
-    <button class="rm-btn" onclick="rowAction('mute')">🔇 Mute / Unmute</button>
-    <button class="rm-btn" onclick="rowAction('archive')">🗄️ Archive / Unarchive</button>
-    <button class="rm-btn" onclick="rowAction('nick')">✏️ Set Nickname</button>
-    <button class="rm-btn" onclick="rowAction('block')" style="color:#ef4444">🚫 Block / Unblock</button>
-    <button class="rm-btn" onclick="rowAction('close')">✖ বন্ধ</button>
-  </div>
-</div>
-
 <div id="gif-panel" class="modal hide">
   <div class="m-card" style="padding:14px">
     <div style="display:flex;gap:6px;margin-bottom:10px">
@@ -427,6 +424,19 @@ button:active{transform:scale(.95)}
     <button class="c-btn" onclick="flipCamera()">🔄</button>
     <button class="c-btn c-end" onclick="endCall()">📵</button>
   </div>
+</div>
+
+<!-- BOTTOM SHEET (Chat Row Options) -->
+<div id="row-sheet-backdrop" class="sheet-backdrop hide" onclick="closeRowMenu()"></div>
+<div id="row-sheet" class="bottom-sheet hide">
+  <div class="sheet-grip"></div>
+  <div class="sheet-title" id="row-menu-title">⚙️ Chat Options</div>
+  <button class="rm-btn" onclick="rowAction('pin')">📌 Pin / Unpin Chat</button>
+  <button class="rm-btn" onclick="rowAction('mute')">🔇 Mute / Unmute</button>
+  <button class="rm-btn" onclick="rowAction('archive')">🗄️ Archive / Unarchive</button>
+  <button class="rm-btn" onclick="rowAction('nick')">✏️ Set Nickname</button>
+  <button class="rm-btn" onclick="rowAction('block')" style="color:#ef4444">🚫 Block / Unblock</button>
+  <button class="rm-btn" onclick="rowAction('close')" style="color:#ef4444">✖ বন্ধ</button>
 </div>
 
 <div id="toast"></div>
@@ -452,7 +462,6 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const gProv = new GoogleAuthProvider();
 
-/* ===== SVG GIF FALLBACK (top, safe) ===== */
 const ANIM_SVG_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='200' height='150' viewBox='0 0 200 150'><rect width='200' height='150' rx='16' fill='#3b82f6'/><text x='100' y='85' font-size='46' text-anchor='middle'>🎉</text></svg>`);
 function svgGif(emoji, bg1, bg2){
   return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='180' height='140' viewBox='0 0 180 140'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${bg1}'/><stop offset='100%' stop-color='${bg2}'/></linearGradient></defs><rect width='180' height='140' rx='18' fill='url(#g)'/><text x='90' y='92' font-size='62' text-anchor='middle'>${emoji}</text></svg>`);
@@ -566,7 +575,7 @@ window.switchTab = (t,btn) => {
 window.toggleDark = () => el('app').classList.toggle('dark');
 window.toggleSound = () => { soundOn=!soundOn; el('snd-btn').textContent=soundOn?'🔔':'🔕'; };
 window.openModal = id => el(id).classList.remove('hide');
-window.closeModals = () => ['grp-modal','poll-modal','pin-modal','gif-panel','room-menu','chat-row-menu','nick-modal','attach-menu'].forEach(id=>{ const e=el(id); if(e)e.classList.add('hide'); });
+window.closeModals = () => ['grp-modal','poll-modal','pin-modal','gif-panel','room-menu','nick-modal','attach-menu'].forEach(id=>{ const e=el(id); if(e)e.classList.add('hide'); });
 
 function renderProfile() {
   el('prof-name').textContent=myProf.name; el('prof-uname').textContent='@'+myProf.username; el('prof-bio').value=myProf.bio||'';
@@ -603,22 +612,12 @@ function buildChatItems(onlyArchived){
   for(const u of allUsers){
     const rid=[me.uid,u.uid].sort().join('_');
     if(onlyArchived !== isArchivedRid(rid)) continue;
-    items.push({
-      type:'user', rid, uid:u.uid,
-      name: nicks[u.uid] || u.name || 'User',
-      online: !!u.online,
-      data: u
-    });
+    items.push({ type:'user', rid, uid:u.uid, name: nicks[u.uid] || u.name || 'User', online: !!u.online, data: u });
   }
   for(const g of allGroups){
     const rid='grp_'+g.id;
     if(onlyArchived !== isArchivedRid(rid)) continue;
-    items.push({
-      type:'group', rid, uid:rid,
-      name: nicks[rid] || g.name || 'Group',
-      online: true,
-      data: g
-    });
+    items.push({ type:'group', rid, uid:rid, name: nicks[rid] || g.name || 'Group', online: true, data: g });
   }
   items.sort((a,b)=>{
     const pa=isPinnedRid(a.rid)?0:1, pb=isPinnedRid(b.rid)?0:1;
@@ -632,27 +631,23 @@ function buildChatItems(onlyArchived){
 function renderAllChatLists(){
   const archivedRids = getArr('archived_chats');
 
-  // auto exit archived view if empty
   if(showArchived && archivedRids.length===0){
     showArchived=false;
     toast('Archived লিস্ট খালি — মেইন চ্যাটে ফিরে এসেছি');
   }
 
-  // Archived bar
   const bar = el('archived-bar');
   if(archivedRids.length>0 || showArchived){
     bar.classList.remove('hide');
-    el('arch-count').textContent = archivedRids.length;
     if(showArchived){
       el('arch-left').innerHTML = '⬅️ মেইন চ্যাটে ফিরে যাও';
       el('arch-toggle-txt').textContent = 'ফিরে যাও ▴';
     } else {
-      el('arch-left').innerHTML = '🗄️ Archived Chats (<span id="arch-count">'+archivedRids.length+'</span>) — দেখতে ট্যাপ করো';
+      el('arch-left').innerHTML = '🗄️ Archived Chats (<span id="arch-count">'+archivedRids.length+'</span>)';
       el('arch-toggle-txt').textContent = 'দেখো ▾';
     }
   } else bar.classList.add('hide');
 
-  // hide search results & show main list
   el('search-res').classList.add('hide');
   el('main-chat-list').classList.remove('hide');
   el('public-room-card').classList.toggle('hide', showArchived);
@@ -665,11 +660,8 @@ function renderAllChatLists(){
     listEl.innerHTML = `<div style="text-align:center;color:var(--sub);font-size:13px;padding:28px 12px">${showArchived?'কোনো Archived চ্যাট নেই':'এখনো কেউ নেই 😴<br>অন্য কেউ সাইনআপ করলে এখানে দেখাবে'}</div>`;
     return;
   }
-
   for(const it of items){
-    let card;
-    if(it.type==='user') card = makeUserCard(it.data, showArchived);
-    else card = makeGroupCard(it.data, showArchived);
+    const card = (it.type==='user') ? makeUserCard(it.data, showArchived) : makeGroupCard(it.data, showArchived);
     listEl.appendChild(card);
   }
 }
@@ -689,7 +681,7 @@ window.unarchiveRid = (rid) => {
   let a=getArr('archived_chats');
   a=a.filter(x=>x!==rid);
   setArr('archived_chats', a);
-  toast('♻️ আনআর্কাইভ হয়েছে!');
+  toast('♻️ আনআর্কাইভ হয়েছে! মেইন চ্যাটে ফিরে এসেছে');
   renderAllChatLists();
 };
 
@@ -712,7 +704,7 @@ function makeUserCard(u, archivedView=false) {
     <div class="ci-info"><div class="ci-name"><span>${esc(name)}${locked} ${badges.join(' ')}</span><span style="font-size:11px;color:var(--p)">@${esc(u.username)}</span></div>
     <div class="ci-sub">${blocked ? '🚫 ব্লক করা হয়েছে' : esc(u.bio||'চ্যাট করতে ট্যাপ করো')}</div></div>
     <div class="row-actions">
-      ${archivedView ? `<button class="restore-btn" title="Unarchive" onclick="event.stopPropagation();unarchiveRid('${rid}')">♻️</button>` : ''}
+      ${archivedView ? `<button class="restore-btn" title="Unarchive">♻️</button>` : ''}
       <button class="row-menu-btn" title="Options">⋮</button>
     </div>`;
 
@@ -731,7 +723,12 @@ function makeUserCard(u, archivedView=false) {
   if(menuBtn) menuBtn.onclick = (e) => {
     e.preventDefault(); e.stopPropagation();
     rowSuppressClickUntil = Date.now()+400;
-    openRowMenuFor(div, rid, name, u.uid, 'private');
+    openRowMenuFor(rid, name, u.uid, 'private');
+  };
+  const restoreBtn = div.querySelector('.restore-btn');
+  if(restoreBtn) restoreBtn.onclick = (e) => {
+    e.preventDefault(); e.stopPropagation();
+    unarchiveRid(rid);
   };
 
   attachRowMenu(div, rid, name, u.uid, 'private');
@@ -751,7 +748,7 @@ function makeGroupCard(g, archivedView=false) {
   div.innerHTML=`<div class="av" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">👥</div>
     <div class="ci-info"><div class="ci-name"><span>${esc(name)} ${badges.join(' ')}</span><span class="badge">গ্রুপ</span></div><div class="ci-sub">তৈরি: ${esc(g.createdBy)}</div></div>
     <div class="row-actions">
-      ${archivedView ? `<button class="restore-btn" title="Unarchive" onclick="event.stopPropagation();unarchiveRid('${rid}')">♻️</button>` : ''}
+      ${archivedView ? `<button class="restore-btn" title="Unarchive">♻️</button>` : ''}
       <button class="row-menu-btn" title="Options">⋮</button>
     </div>`;
 
@@ -766,7 +763,12 @@ function makeGroupCard(g, archivedView=false) {
   if(menuBtn) menuBtn.onclick = (e) => {
     e.preventDefault(); e.stopPropagation();
     rowSuppressClickUntil = Date.now()+400;
-    openRowMenuFor(div, rid, name, rid, 'group');
+    openRowMenuFor(rid, name, rid, 'group');
+  };
+  const restoreBtn = div.querySelector('.restore-btn');
+  if(restoreBtn) restoreBtn.onclick = (e) => {
+    e.preventDefault(); e.stopPropagation();
+    unarchiveRid(rid);
   };
 
   attachRowMenu(div, rid, name, rid, 'group');
@@ -806,12 +808,17 @@ window.createGroup = async () => {
   }catch(e){ toast('গ্রুপ তৈরি ব্যর্থ: '+e.message); }
 };
 
-/* ===== LONG PRESS & ROW MENU ===== */
-function openRowMenuFor(el, rid, name, uidOrRid, type){
-  rowTarget={el, rid, name, uidOrRid, type};
-  el('chat-row-menu').classList.remove('hide');
-  const t=el('row-menu-title'); if(t) t.textContent='⚙️ '+name;
-}
+/* ===== BOTTOM SHEET MENU ===== */
+window.openRowMenuFor = (rid, name, uidOrRid, type) => {
+  rowTarget={rid, name, uidOrRid, type};
+  el('row-menu-title').textContent = '⚙️ ' + (name||'Chat');
+  el('row-sheet-backdrop').classList.remove('hide');
+  el('row-sheet').classList.remove('hide');
+};
+window.closeRowMenu = () => {
+  el('row-sheet-backdrop').classList.add('hide');
+  el('row-sheet').classList.add('hide');
+};
 
 function attachRowMenu(el, rid, name, uidOrRid, type){
   let pressTimer=null;
@@ -820,7 +827,7 @@ function attachRowMenu(el, rid, name, uidOrRid, type){
     clearTimeout(pressTimer);
     pressTimer=setTimeout(()=>{
       rowSuppressClickUntil = Date.now()+700;
-      openRowMenuFor(el, rid, name, uidOrRid, type);
+      openRowMenuFor(rid, name, uidOrRid, type);
     }, 480);
   };
   const cancel=()=>clearTimeout(pressTimer);
@@ -836,11 +843,11 @@ function attachRowMenu(el, rid, name, uidOrRid, type){
 
 window.rowAction = type => {
   const target = rowTarget;
-  if(type==='close' || !target){ closeModals(); rowTarget=null; return; }
+  closeRowMenu();
+  if(type==='close' || !target){ rowTarget=null; return; }
   const {rid, uidOrRid, name} = target;
 
   if(type==='pin'){
-    closeModals();
     let pins=getArr('pinned_chats');
     if(pins.includes(rid)){ pins=pins.filter(x=>x!==rid); toast('📌 Unpinned!'); }
     else { pins.push(rid); toast('📌 উপরে পিন হয়েছে!'); }
@@ -848,7 +855,6 @@ window.rowAction = type => {
     clearSearch(); rowTarget=null; return;
   }
   if(type==='mute'){
-    closeModals();
     let m=getArr('muted_chats');
     if(m.includes(rid)){ m=m.filter(x=>x!==rid); toast('🔔 Unmuted!'); }
     else { m.push(rid); toast('🔇 Muted!'); }
@@ -856,15 +862,13 @@ window.rowAction = type => {
     clearSearch(); rowTarget=null; return;
   }
   if(type==='archive'){
-    closeModals();
     let a=getArr('archived_chats');
     if(a.includes(rid)){ a=a.filter(x=>x!==rid); toast('♻️ আনআর্কাইভ হয়েছে!'); }
-    else { a.push(rid); toast('🗄️ Archive করা হয়েছে! উপরে Archived Chats থেকে ফেরত আনতে পারবে'); }
+    else { a.push(rid); toast('🗄️ Archive হয়েছে! উপরে Archived Chats থেকে ফেরত আনবে'); }
     setArr('archived_chats', a);
     clearSearch(); rowTarget=null; return;
   }
   if(type==='block'){
-    closeModals();
     if(target.type!=='private'){ toast('শুধু ইউজারকে ব্লক করা যায়'); rowTarget=null; return; }
     let b=getArr('blocked_users');
     if(b.includes(uidOrRid)){ b=b.filter(x=>x!==uidOrRid); toast('✅ Unblocked!'); }
@@ -875,7 +879,6 @@ window.rowAction = type => {
   if(type==='nick'){
     const nicks=getNicks();
     const cur = nicks[uidOrRid] || name || '';
-    closeModals();
     el('nick-in').value = cur;
     el('nick-modal').classList.remove('hide');
     setTimeout(()=>el('nick-in').focus(), 150);
@@ -1019,7 +1022,7 @@ window.handleTyping = () => {
 };
 window.toggleVanish = () => { vanishMode=!vanishMode; el('vanish-btn').classList.toggle('on',vanishMode); toast(vanishMode?'অদৃশ্য মেসেজ চালু ⏳':'অদৃশ্য মেসেজ বন্ধ'); };
 
-/* ===== INPUT BAR LOGIC ===== */
+/* ===== INPUT BAR ===== */
 window.onMsgInput = () => {
   handleTyping();
   const inp = el('msg-in');
@@ -1029,7 +1032,6 @@ window.onMsgInput = () => {
   btn.textContent = hasText ? '➤' : '🎤';
   btn.classList.toggle('has-text', hasText);
 };
-
 window.handleMainSendOrMic = () => {
   const inp = el('msg-in');
   if(inp && inp.value.trim().length > 0) sendMsg();
@@ -1082,23 +1084,19 @@ function renderMsg(id, m) {
     if(e.target.closest('.poll-opt') || e.target.closest('.ttt-cell') || e.target.closest('audio') || e.target.closest('video') || e.target.closest('a')) return;
     openMsgActions(id, m.text||'মিডিয়া', isMe);
   };
-
   el('msgs-box').appendChild(div);
 }
 
 /* ===== MESSAGE ACTION POPUP ===== */
 let activePopup=null, popupBackdrop=null;
 let actId=null, actText='', actIsMe=false;
-
 window.openMsgActions = (id, text, isMe) => {
   closeMsgActions();
   actId=id; actText=text||'মিডিয়া'; actIsMe=!!isMe;
-
   popupBackdrop = document.createElement('div');
   popupBackdrop.id = 'msg-action-backdrop';
   popupBackdrop.onclick = (e)=>{ e.stopPropagation(); closeMsgActions(); };
   document.body.appendChild(popupBackdrop);
-
   const popup = document.createElement('div');
   popup.id = 'msg-action-popup';
   popup.onclick = (e)=> e.stopPropagation();
@@ -1112,12 +1110,10 @@ window.openMsgActions = (id, text, isMe) => {
   document.body.appendChild(popup);
   activePopup = popup;
 };
-
 function closeMsgActions(){
   if(activePopup){ activePopup.remove(); activePopup=null; }
   if(popupBackdrop){ popupBackdrop.remove(); popupBackdrop=null; }
 }
-
 window.doReact = () => { const id=actId; closeMsgActions(); if(!id || !curRoom) return; updateDoc(doc(db,'rooms',curRoom,'messages',id), {liked:true}).catch(e=>toast('রিঅ্যাক্ট ব্যর্থ')); };
 window.doReply = () => { const t=actText; closeMsgActions(); setReply(t); };
 window.doPin = () => { const t=actText; closeMsgActions(); if(!curRoom) return; setDoc(doc(db,'pins',curRoom), {text:t}).then(()=>toast('📌 পিন হয়েছে!')).catch(()=>toast('পিন ব্যর্থ')); };
@@ -1141,54 +1137,35 @@ window.sendMsg = async () => {
   const inp = el('msg-in');
   const txt = inp.value.trim();
   if(!txt || !curRoom) return;
-
   if(curRoomType==='private' && peerUser && isBlocked(peerUser.uid)){
     toast('🚫 তুমি এই ইউজারকে ব্লক করেছ! আগে আনব্লক করো');
     return;
   }
-
   inp.value='';
   onMsgInput();
-
   if(editMsgId) {
     const eid=editMsgId; editMsgId=null;
     replyData=null;
     el('rep-bar').classList.add('hide');
-    try{
-      await updateDoc(doc(db,'rooms',curRoom,'messages',eid),{text:txt,edited:true});
-      toast('✅ এডিট হয়েছে!');
-    }catch(e){ toast('এডিট ব্যর্থ: '+(e.code||e.message)); }
+    try{ await updateDoc(doc(db,'rooms',curRoom,'messages',eid),{text:txt,edited:true}); toast('✅ এডিট হয়েছে!'); }
+    catch(e){ toast('এডিট ব্যর্থ: '+(e.code||e.message)); }
     return;
   }
-
   const payload = { uid:me.uid, sender:myProf.name, text:txt, createdAt:serverTimestamp() };
   if(vanishMode) payload.expireAt = Date.now() + 15000;
   if(replyData) { payload.replyTo=replyData; cancelReply(); }
-  try{
-    await addDoc(collection(db,'rooms',curRoom,'messages'), payload);
-  }catch(e){
-    toast('মেসেজ পাঠানো যায়নি: '+(e.code||e.message));
-    // restore text
-    inp.value = txt; onMsgInput();
-  }
+  try{ await addDoc(collection(db,'rooms',curRoom,'messages'), payload); }
+  catch(e){ toast('মেসেজ পাঠানো যায়নি: '+(e.code||e.message)); inp.value=txt; onMsgInput(); }
 };
-
-window.addEmoji = em => {
-  const inp=el('msg-in');
-  inp.value+=em;
-  inp.focus();
-  onMsgInput();
-};
+window.addEmoji = em => { const inp=el('msg-in'); inp.value+=em; inp.focus(); onMsgInput(); };
 window.setReply = t => { replyData=t; el('rep-txt').textContent='↩️ '+t; el('rep-bar').classList.remove('hide'); };
 window.cancelReply = () => { replyData=null; if(!editMsgId) el('rep-bar').classList.add('hide'); };
 
 window.sendPoll = async () => {
   const q=el('p-q').value.trim(), o1=el('p-o1').value.trim(), o2=el('p-o2').value.trim();
   if(!q||!o1||!o2)return;
-  try{
-    await addDoc(collection(db,'rooms',curRoom,'messages'), {uid:me.uid,sender:myProf.name,type:'poll',q,o1,o2,v1:[],v2:[],createdAt:serverTimestamp()});
-    el('p-q').value=''; el('p-o1').value=''; el('p-o2').value=''; closeModals();
-  }catch(e){ toast('পোল পাঠানো ব্যর্থ'); closeModals(); }
+  try{ await addDoc(collection(db,'rooms',curRoom,'messages'), {uid:me.uid,sender:myProf.name,type:'poll',q,o1,o2,v1:[],v2:[],createdAt:serverTimestamp()}); el('p-q').value=''; el('p-o1').value=''; el('p-o2').value=''; closeModals(); }
+  catch(e){ toast('পোল পাঠানো ব্যর্থ'); closeModals(); }
 };
 window.votePoll = async (id,opt) => {
   const ref=doc(db,'rooms',curRoom,'messages',id), s=await getDoc(ref); if(!s.exists())return;
@@ -1199,9 +1176,8 @@ window.votePoll = async (id,opt) => {
 window.sendLocation = () => {
   el('attach-menu').classList.add('hide');
   navigator.geolocation.getCurrentPosition(async pos => {
-    try{
-      await addDoc(collection(db,'rooms',curRoom,'messages'), {uid:me.uid,sender:myProf.name,type:'loc',lat:pos.coords.latitude,lng:pos.coords.longitude,createdAt:serverTimestamp()});
-    }catch(e){ toast('লোকেশন পাঠানো ব্যর্থ'); }
+    try{ await addDoc(collection(db,'rooms',curRoom,'messages'), {uid:me.uid,sender:myProf.name,type:'loc',lat:pos.coords.latitude,lng:pos.coords.longitude,createdAt:serverTimestamp()}); }
+    catch(e){ toast('লোকেশন পাঠানো ব্যর্থ'); }
   }, ()=>toast('লোকেশন পারমিশন দাও!'));
 };
 const todList = ['Truth: তোমার গোপন ক্রাশ কে? 🤭','Dare: মজার ভয়েস মেসেজ পাঠাও! 🎤','Truth: জীবনের মজার স্মৃতি? 😂','Dare: বায়োতে লিখো "আমি পাগল 🤪"'];
@@ -1225,10 +1201,7 @@ function compressImg(file, maxW, cb) {
   r.onload=e=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'), sc=Math.min(1,maxW/img.width); c.width=img.width*sc; c.height=img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.65)); }; img.src=e.target.result; };
   r.readAsDataURL(file);
 }
-window.openAttach = () => {
-  el('emoji-bar').classList.add('hide');
-  el('attach-menu').classList.toggle('hide');
-};
+window.openAttach = () => { el('emoji-bar').classList.add('hide'); el('attach-menu').classList.toggle('hide'); };
 window.pickAttach = kind => {
   el('attach-menu').classList.add('hide');
   if(kind==='img') el('file-img').click();
@@ -1240,7 +1213,7 @@ window.pickAttach = kind => {
 window.onFilePicked = (e, kind) => {
   const f=e.target.files[0]; if(!f) return;
   e.target.value='';
-  const MAX_RAW = 650 * 1024; // safe under Firestore 1MB doc limit after base64
+  const MAX_RAW = 650 * 1024;
   if(kind==='img'){
     compressImg(f,600, async b64=>{
       try{ await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'img',img:b64,createdAt:serverTimestamp()}); }
@@ -1248,10 +1221,7 @@ window.onFilePicked = (e, kind) => {
     });
     return;
   }
-  if(f.size > MAX_RAW){
-    toast('ফাইলটা বড় হয়ে গেছে! সর্বোচ্চ ~৬৫০KB দেওয়া যাবে');
-    return;
-  }
+  if(f.size > MAX_RAW){ toast('ফাইলটা বড়! সর্বোচ্চ ~৬৫০KB দেওয়া যাবে'); return; }
   const r=new FileReader();
   r.onload=async()=>{
     try{
@@ -1283,10 +1253,8 @@ window.toggleVoice = async () => {
         const blob = new Blob(audioChunks,{type:'audio/webm'});
         const r=new FileReader();
         r.onload=async()=>{
-          try{
-            await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'audio',audio:r.result,createdAt:serverTimestamp()});
-            toast('🎙️ ভয়েস পাঠানো হয়েছে!');
-          }catch(err){ toast('ভয়েস পাঠানো ব্যর্থ: '+(err.code||err.message)); }
+          try{ await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'audio',audio:r.result,createdAt:serverTimestamp()}); toast('🎙️ ভয়েস পাঠানো হয়েছে!'); }
+          catch(err){ toast('ভয়েস পাঠানো ব্যর্থ: '+(err.code||err.message)); }
         };
         r.readAsDataURL(blob);
       };
@@ -1382,8 +1350,7 @@ function listenIncomingCalls() {
       const doc0 = snap.docs[0]; const d=doc0.data();
       if(isBlocked(d.caller)) return;
       incCallDoc=doc0; el('inc-name').textContent=d.callerName; el('inc-type').textContent=d.video?'📹 ভিডিও কল...':'📞 অডিও কল...'; el('inc-banner').classList.remove('hide'); playBeep();
-    }
-    else el('inc-banner').classList.add('hide');
+    } else el('inc-banner').classList.add('hide');
   });
 }
 window.acceptCall = async () => {
