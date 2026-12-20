@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>BondhuAdda Ultimate - Chat, Call & Games</title>
+<title>BondhuAdda Ultimate — Chat, Call & Games</title>
 <style>
 :root{--p:#00a884;--pd:#005c4b;--bg:#efeae2;--card:#fff;--txt:#111b21;--sub:#667781;--me:#d9fdd3;--you:#fff;--hdr:#008069;--bdr:#e9edef}
 .dark{--bg:#0b141a;--card:#111b21;--txt:#e9edef;--sub:#8696a0;--me:#005c4b;--you:#202c33;--hdr:#202c33;--bdr:#222d34}
@@ -14,7 +14,7 @@ body{background:#111b21;display:flex;justify-content:center;align-items:center;h
 button{cursor:pointer;border:none;outline:none;transition:.2s}
 button:active{transform:scale(.95)}
 
-/* Glassmorphism Animated Auth */
+/* ===== Auth ===== */
 #auth-view{position:absolute;inset:0;z-index:50;background:linear-gradient(-45deg,#005c4b,#00a884,#0f766e,#064e3b);background-size:400% 400%;animation:grad 10s ease infinite;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;overflow-y:auto}
 @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .glass{width:100%;background:rgba(255,255,255,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.28);border-radius:24px;padding:24px 20px;color:#fff;box-shadow:0 8px 32px rgba(0,0,0,.25)}
@@ -34,7 +34,7 @@ button:active{transform:scale(.95)}
 #setup-view{position:absolute;inset:0;z-index:45;background:var(--hdr);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px}
 #setup-view input{width:100%;padding:14px;border-radius:12px;border:none;font-size:15px;margin:12px 0}
 
-/* Topbar & Tabs */
+/* ===== Topbar & Tabs ===== */
 .topbar{background:var(--hdr);color:#fff;padding:11px 14px;display:flex;justify-content:space-between;align-items:center}
 .topbar h2{font-size:19px;font-weight:700}
 .top-icons{display:flex;gap:7px}
@@ -46,17 +46,17 @@ button:active{transform:scale(.95)}
 
 .content{flex:1;overflow-y:auto;padding:10px}
 .search-box input{width:100%;padding:10px 14px;border-radius:20px;border:1px solid var(--bdr);background:var(--bg);color:var(--txt);font-size:14px;outline:none;margin-bottom:10px}
-.chat-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;border-bottom:1px solid var(--bdr)}
+.chat-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;border-bottom:1px solid var(--bdr);position:relative}
 .chat-item:hover{background:rgba(0,168,132,.08)}
 .av{width:45px;height:45px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;position:relative;flex-shrink:0;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
 .dot{width:11px;height:11px;border-radius:50%;background:#25d366;border:2px solid var(--card);position:absolute;bottom:0;right:0}
 .ci-info{flex:1;min-width:0}
-.ci-name{font-weight:700;font-size:15px;display:flex;justify-content:space-between}
+.ci-name{font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:6px}
 .ci-sub{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .badge{background:#25d366;color:#fff;font-size:10px;padding:2px 7px;border-radius:10px}
 
-/* Room & Messages */
+/* ===== Room ===== */
 #room-view{position:absolute;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column}
 .wp-1{background:linear-gradient(135deg,#e0f2fe,#dcfce7)}
 .wp-2{background:linear-gradient(135deg,#fce7f3,#ede9fe)}
@@ -73,15 +73,15 @@ button:active{transform:scale(.95)}
 .blur-txt.open{filter:none}
 .m-img{max-width:100%;border-radius:10px;margin-top:4px;max-height:210px;object-fit:cover}
 .m-meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:10px;color:var(--sub);margin-top:3px}
-.m-acts{display:flex;gap:5px;margin-top:4px;opacity:.75;font-size:11px}
-.m-acts span{cursor:pointer;padding:2px 5px;border-radius:4px;background:rgba(0,0,0,.05)}
+.m-acts{display:flex;gap:5px;margin-top:4px;opacity:.75;font-size:11px;flex-wrap:wrap}
+.m-acts span{cursor:pointer;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.05)}
 .react-pill{position:absolute;bottom:-9px;right:8px;background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:1px 6px;font-size:11px}
 .poll-card,.game-card{background:rgba(0,0,0,.05);padding:9px;border-radius:10px;margin-top:4px}
 .poll-opt{background:var(--card);padding:6px 10px;border-radius:8px;margin-top:5px;font-size:13px;display:flex;justify-content:space-between;cursor:pointer;border:1px solid var(--bdr)}
 .ttt-grid{display:grid;grid-template-columns:repeat(3,46px);gap:4px;margin-top:6px}
 .ttt-cell{width:46px;height:46px;background:var(--card);border:1px solid var(--bdr);border-radius:8px;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
 
-/* Tools & Input */
+/* ===== Tools ===== */
 .extra-drawer{background:var(--card);padding:8px;display:flex;justify-content:space-around;border-top:1px solid var(--bdr);font-size:12px}
 .ex-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--txt);font-size:11px}
 .ex-btn span{font-size:20px}
@@ -89,15 +89,17 @@ button:active{transform:scale(.95)}
 .emoji-bar{background:var(--card);padding:8px;display:flex;gap:8px;overflow-x:auto;border-top:1px solid var(--bdr);font-size:20px}
 .emoji-bar span{cursor:pointer}
 .in-bar{background:var(--card);padding:7px;display:flex;align-items:center;gap:5px;border-top:1px solid var(--bdr)}
-.in-bar input[type=text]{flex:1;padding:9px 13px;border-radius:20px;border:1px solid var(--bdr);background:var(--bg);color:var(--txt);font-size:14px;outline:none}
-.tool-btn{background:none;color:var(--sub);font-size:18px;padding:4px}
+.in-bar input[type=text]{flex:1;min-width:0;padding:9px 13px;border-radius:20px;border:1px solid var(--bdr);background:var(--bg);color:var(--txt);font-size:14px;outline:none}
+.tool-btn{background:none;color:var(--sub);font-size:18px;padding:4px;flex-shrink:0}
 .tool-btn.active{color:#ef4444;transform:scale(1.15)}
 .send-btn{background:var(--p);color:#fff;width:38px;height:38px;border-radius:50%;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
-/* Modals & Call */
+/* ===== Modals ===== */
 .modal{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.7);display:flex;justify-content:center;align-items:center;padding:20px}
 .m-card{background:var(--card);color:var(--txt);width:100%;border-radius:20px;padding:20px;text-align:center}
 .m-card input{width:100%;padding:11px;margin:10px 0;border-radius:10px;border:1px solid var(--bdr);background:var(--bg);color:var(--txt);font-size:15px}
+
+/* ===== Call ===== */
 #call-view{position:absolute;inset:0;z-index:70;background:#0b141a;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22px;text-align:center}
 .vids{position:relative;flex:1;margin:14px 0;border-radius:20px;overflow:hidden;background:#1f2c34}
 #rem-vid{width:100%;height:100%;object-fit:cover}
@@ -106,11 +108,27 @@ button:active{transform:scale(.95)}
 .c-btn{width:50px;height:50px;border-radius:50%;font-size:19px;color:#fff;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
 .c-end{background:#ef4444}
 #inc-banner{position:absolute;top:12px;left:12px;right:12px;z-index:80;background:#111b21;color:#fff;padding:13px;border-radius:16px;border:1px solid #25d366;display:flex;justify-content:space-between;align-items:center}
+
+/* ===== Attach menu ===== */
+#attach-menu{position:absolute;bottom:60px;left:10px;right:10px;background:var(--card);border-radius:18px;padding:10px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:6px;justify-content:space-around;border:1px solid var(--bdr)}
+#attach-menu button{flex:1;padding:10px 6px;border-radius:12px;background:var(--bg);color:var(--txt);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+#attach-menu button span{font-size:20px}
+
+/* ===== Chat row menu ===== */
+#chat-menu{position:absolute;inset:0;z-index:85;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#chat-menu .cm{background:var(--card);color:var(--txt);width:100%;max-width:420px;border-radius:20px;padding:10px}
+#chat-menu button{width:100%;text-align:left;padding:13px;border-radius:12px;background:transparent;color:var(--txt);font-size:15px}
+#chat-menu button:hover{background:rgba(0,0,0,.05)}
+
+/* ===== Confetti ===== */
+.confetti-piece{position:fixed;top:-20px;font-size:24px;animation:fall 2.8s linear forwards;z-index:2000;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
-  <!-- Incoming Call -->
+
+  <!-- Incoming call -->
   <div id="inc-banner" class="hide">
     <div><b id="inc-name">বন্ধু</b><div style="font-size:12px;color:#25d366" id="inc-type">কল আসছে...</div></div>
     <div style="display:flex;gap:8px">
@@ -119,7 +137,7 @@ button:active{transform:scale(.95)}
     </div>
   </div>
 
-  <!-- Auth View -->
+  <!-- Auth -->
   <div id="auth-view">
     <div class="glass">
       <div class="logo-circle">💬</div>
@@ -129,28 +147,28 @@ button:active{transform:scale(.95)}
       <div id="name-wrap" class="inp-grp hide"><input type="text" id="a-name" placeholder="তোমার পুরো নাম"></div>
       <div class="inp-grp"><input type="email" id="a-email" placeholder="ইমেইল ঠিকানা"></div>
       <div class="inp-grp">
-        <input type="password" id="a-pass" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+        <input type="password" id="a-pass" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
         <button type="button" class="eye-btn" onclick="togglePass()">👁️</button>
       </div>
       <button class="btn-main" id="a-btn" onclick="handleEmailAuth()">লগইন করো</button>
       <div class="or-line">─── অথবা ১-ক্লিকে ───</div>
       <button class="btn-g" onclick="handleGoogle()">
-        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt="G"> Google দিয়ে প্রবেশ করো
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" alt="G"> Google দিয়ে প্রবেশ করো
       </button>
       <div class="sw-auth"><span id="a-sw" onclick="switchAuthMode()">নতুন একাউন্ট খুলতে চাও? Sign Up করো</span></div>
     </div>
   </div>
 
-  <!-- Username Setup -->
+  <!-- Username setup -->
   <div id="setup-view" class="hide">
     <h2>ইউনিক ইউজারনেম সেট করো 🚀</h2>
-    <p style="font-size:13px;opacity:.9;margin-top:6px">যাতে বন্ধুরা সার্চ করে সহজেই তোমাকে খুঁজে পায়</p>
-    <input type="text" id="set-uname" placeholder="যেমন: nafi123 (স্পেস ছাড়া)">
-    <input type="text" id="set-bio" placeholder="তোমার বায়ো (যেমন: জীবন সুন্দর ✨)">
+    <p style="font-size:13px;opacity:.9;margin-top:6px">যাতে বন্ধুরা সার্চ করে সহজেই তোমাকে খুঁজে পায়</p>
+    <input type="text" id="set-uname" placeholder="যেমন: nafi123 (স্পেস ছাড়া)">
+    <input type="text" id="set-bio" placeholder="তোমার বায়ো (যেমন: জীবন সুন্দর ✨)">
     <button class="btn-main" onclick="saveProfileSetup()">সেভ করে শুরু করো</button>
   </div>
 
-  <!-- Home View -->
+  <!-- Home -->
   <div class="topbar">
     <h2>BondhuAdda ✨</h2>
     <div class="top-icons">
@@ -192,14 +210,14 @@ button:active{transform:scale(.95)}
     <h3 id="prof-name" style="margin-top:10px">নাম</h3>
     <p id="prof-uname" style="color:var(--p);font-size:13px;font-weight:700">@username</p>
     <div style="margin:14px 0;text-align:left">
-      <label style="font-size:12px;color:var(--sub)">তোমার বায়ো:</label>
+      <label style="font-size:12px;color:var(--sub)">তোমার বায়ো:</label>
       <input type="text" id="prof-bio" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--bdr);background:var(--bg);color:var(--txt);margin-top:4px">
-      <button class="btn-main" style="margin-top:8px" onclick="updateBio()">বায়ো আপডেট করো</button>
+      <button class="btn-main" style="margin-top:8px" onclick="updateBio()">বায়ো আপডেট করো</button>
     </div>
     <button onclick="doLogout()" style="width:100%;padding:11px;border-radius:12px;background:#ef4444;color:#fff;font-weight:700;margin-top:8px">লগআউট করো</button>
   </div>
 
-  <!-- Chat Room -->
+  <!-- Chat room -->
   <div id="room-view" class="hide">
     <div class="topbar">
       <div style="display:flex;align-items:center;gap:8px">
@@ -214,39 +232,101 @@ button:active{transform:scale(.95)}
         <button class="icon-btn" id="vanish-btn" onclick="toggleVanish()" title="অদৃশ্য মেসেজ (১৫ সেকেন্ড)">⏳</button>
         <button class="icon-btn" id="btn-acall" onclick="startCall(false)" title="অডিও কল">📞</button>
         <button class="icon-btn" id="btn-vcall" onclick="startCall(true)" title="ভিডিও কল">📹</button>
+        <button class="icon-btn" onclick="openRoomMenu()" title="মেনু">⋮</button>
       </div>
     </div>
+
     <div id="pin-bar" class="pin-bar hide"><span id="pin-txt">📌 পিন</span><span style="cursor:pointer" onclick="unpinMsg()">✖</span></div>
     <div class="msgs" id="msgs-box"></div>
     <div id="rep-bar" class="rep-preview hide"><span id="rep-txt">রিপ্লাই...</span><span style="cursor:pointer" onclick="cancelReply()">✖</span></div>
     <div id="emoji-bar" class="emoji-bar hide">
       <span onclick="addEmoji('😀')">😀</span><span onclick="addEmoji('😂')">😂</span><span onclick="addEmoji('😍')">😍</span><span onclick="addEmoji('🥰')">🥰</span><span onclick="addEmoji('😎')">😎</span><span onclick="addEmoji('😭')">😭</span><span onclick="addEmoji('❤️')">❤️</span><span onclick="addEmoji('🔥')">🔥</span><span onclick="addEmoji('👍')">👍</span><span onclick="addEmoji('🎉')">🎉</span>
     </div>
-    <!-- Extra Features Drawer -->
+
     <div id="extra-bar" class="extra-drawer hide">
       <button class="ex-btn" onclick="openModal('poll-modal')"><span>📊</span>পোল</button>
       <button class="ex-btn" onclick="sendLocation()"><span>📍</span>লোকেশন</button>
       <button class="ex-btn" onclick="sendGame('ttt')"><span>❌⭕</span>গেম</button>
       <button class="ex-btn" onclick="sendGame('tod')"><span>🎲</span>Truth/Dare</button>
-      <button class="ex-btn" id="vfx-btn" onclick="toggleVoiceFx()"><span>🤖</span>ভয়েস FX</button>
+      <button class="ex-btn" id="vfx-btn" onclick="toggleVoiceFx()"><span>🤖</span>ভয়েস FX</button>
+      <button class="ex-btn" onclick="openGifPanel()"><span>🎞️</span>GIF</button>
     </div>
+
+    <div id="attach-menu" class="hide">
+      <button onclick="pickAttach('img')"><span>📷</span>Photo</button>
+      <button onclick="pickAttach('vid')"><span>🎥</span>Video</button>
+      <button onclick="pickAttach('aud')"><span>🎤</span>Audio</button>
+      <button onclick="pickAttach('file')"><span>📄</span>File</button>
+      <button onclick="pickAttach('gif')"><span>🎞️</span>GIF</button>
+      <button onclick="document.getElementById('attach-menu').classList.add('hide')" style="background:#ef4444;color:#fff"><span>✖</span>বন্ধ</button>
+    </div>
+
     <div class="in-bar">
-      <button class="tool-btn" onclick="el('extra-bar').classList.toggle('hide')">➕</button>
-      <button class="tool-btn" onclick="el('emoji-bar').classList.toggle('hide')">😊</button>
-      <label class="tool-btn" style="cursor:pointer">🖼️<input type="file" accept="image/*" class="hide" onchange="sendImage(event)"></label>
+      <button class="tool-btn" onclick="toggleExtra()">➕</button>
+      <button class="tool-btn" onclick="document.getElementById('emoji-bar').classList.toggle('hide')">😊</button>
+      <button class="tool-btn" onclick="openAttach()">📎</button>
       <button class="tool-btn" id="sec-btn" onclick="toggleSecret()" title="সিক্রেট মেসেজ">🕵️</button>
       <input type="text" id="msg-in" placeholder="মেসেজ লিখো..." oninput="handleTyping()" onkeypress="if(event.key==='Enter')sendMsg()">
-      <button class="tool-btn" id="mic-btn" onclick="toggleVoice()" title="ভয়েস মেসেজ">🎙️</button>
-      <button class="send-btn" onclick="sendMsg()">➤</button>
+      <button class="tool-btn" id="mic-btn" onclick="toggleVoice()" title="ভয়েস মেসেজ">🎙️</button>
+      <button class="send-btn" id="send-btn-main" onclick="sendMsg()">➤</button>
     </div>
   </div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="file-img" accept="image/*" hidden onchange="onFilePicked(event,'img')">
+  <input type="file" id="file-vid" accept="video/*" hidden onchange="onFilePicked(event,'vid')">
+  <input type="file" id="file-aud" accept="audio/*" hidden onchange="onFilePicked(event,'aud')">
+  <input type="file" id="file-any" hidden onchange="onFilePicked(event,'file')">
 
   <!-- Modals -->
   <div id="grp-modal" class="modal hide"><div class="m-card"><h3>নতুন গ্রুপ তৈরি ➕</h3><input type="text" id="grp-name" placeholder="গ্রুপের নাম"><div style="display:flex;gap:8px"><button class="btn-main" onclick="createGroup()">তৈরি করো</button><button onclick="closeModals()" style="padding:12px;border-radius:12px;background:#ccc">বাতিল</button></div></div></div>
   <div id="poll-modal" class="modal hide"><div class="m-card"><h3>লাইভ পোল 📊</h3><input type="text" id="p-q" placeholder="প্রশ্ন"><input type="text" id="p-o1" placeholder="অপশন ১"><input type="text" id="p-o2" placeholder="অপশন ২"><div style="display:flex;gap:8px"><button class="btn-main" onclick="sendPoll()">পাঠাও</button><button onclick="closeModals()" style="padding:12px;border-radius:12px;background:#ccc">বাতিল</button></div></div></div>
   <div id="pin-modal" class="modal hide"><div class="m-card"><h3 id="pin-m-title">চ্যাট লক পিন 🔒</h3><input type="password" id="pin-in" maxlength="4" placeholder="৪ সংখ্যার পিন দাও"><div style="display:flex;gap:8px"><button class="btn-main" onclick="confirmPin()">নিশ্চিত করো</button><button onclick="closeModals()" style="padding:12px;border-radius:12px;background:#ccc">বাতিল</button></div></div></div>
 
-  <!-- Call View -->
+  <!-- Room menu -->
+  <div id="room-menu" class="modal hide">
+    <div class="m-card" style="text-align:left;padding:10px">
+      <button class="rm-btn" onclick="rmAction('pin')">📌 Pin Chat</button>
+      <button class="rm-btn" onclick="rmAction('mute')">🔇 Mute / Unmute</button>
+      <button class="rm-btn" onclick="rmAction('archive')">🗄️ Archive</button>
+      <button class="rm-btn" onclick="rmAction('starred')">⭐ Starred Messages</button>
+      <button class="rm-btn" onclick="rmAction('search')">🔍 Search in Chat</button>
+      <button class="rm-btn" onclick="rmAction('wall')">🎨 Wallpaper বদলাও</button>
+      <button class="rm-btn" onclick="rmAction('gif')">🎞️ GIF / Sticker</button>
+      <button class="rm-btn" onclick="rmAction('slot')">🎰 স্লট গেম</button>
+      <button class="rm-btn" onclick="rmAction('dice')">🎲 Dice / Toss</button>
+      <button class="rm-btn" onclick="rmAction('confetti')">🎉 কনফেটি গিফট</button>
+      <button class="rm-btn" onclick="rmAction('love')">💌 লাভ লেটার</button>
+      <button class="rm-btn" onclick="rmAction('puzzle')">🧩 পাজল লক</button>
+      <button class="rm-btn" onclick="rmAction('translate')">🌐 ট্রান্সলেট</button>
+      <button class="rm-btn" onclick="rmAction('close')" style="color:#ef4444">✖ বন্ধ করো</button>
+    </div>
+  </div>
+
+  <!-- Chat row menu (long press) -->
+  <div id="chat-menu" class="hide">
+    <div class="cm">
+      <div style="padding:8px 12px;font-weight:700;border-bottom:1px solid var(--bdr)">Chat Options</div>
+      <button onclick="rowAction('pin')">📌 Pin Chat</button>
+      <button onclick="rowAction('mute')">🔇 Mute / Unmute</button>
+      <button onclick="rowAction('archive')">🗄️ Archive</button>
+      <button onclick="rowAction('close')" style="color:#ef4444">✖ বাদ দাও</button>
+    </div>
+  </div>
+
+  <!-- GIF panel -->
+  <div id="gif-panel" class="modal hide">
+    <div class="m-card" style="padding:12px">
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <button onclick="showGifTab('gif')" style="flex:1;padding:8px;border:none;border-radius:8px;background:#00a884;color:#fff;font-weight:bold">GIF 🎞️</button>
+        <button onclick="showGifTab('sticker')" style="flex:1;padding:8px;border:none;border-radius:8px;background:#eee;color:#111">Sticker 😜</button>
+        <button onclick="closeModals()" style="padding:8px 12px;border:none;border-radius:8px;background:#ef4444;color:#fff">✖</button>
+      </div>
+      <div id="gif-box" style="display:flex;gap:8px;overflow-x:auto;padding:4px"></div>
+    </div>
+  </div>
+
+  <!-- Call view -->
   <div id="call-view" class="hide">
     <div><h3 id="c-peer">কল চলছে...</h3><p id="c-stat" style="font-size:13px;color:#25d366">সংযোগ হচ্ছে...</p></div>
     <div class="vids"><video id="rem-vid" autoplay playsinline></video><video id="loc-vid" autoplay muted playsinline></video></div>
@@ -258,6 +338,11 @@ button:active{transform:scale(.95)}
     </div>
   </div>
 </div>
+
+<style>
+.rm-btn{width:100%;text-align:left;padding:13px;border-radius:12px;background:transparent;color:var(--txt);font-size:15px}
+.rm-btn:hover{background:rgba(0,0,0,.05)}
+</style>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -285,12 +370,14 @@ let replyData=null, secretMode=false, vanishMode=false, voiceFx=false, editMsgId
 let mediaRec=null, audioChunks=[], isRec=false, typTimer=null;
 let pc=null, locStream=null, curCallId=null, useFront=true, isVidCall=false;
 let pendingRoom=null, pinAction='unlock';
+let allUsers=[];
+let rowTarget=null;
 
 window.el = id => document.getElementById(id);
 const esc = s => String(s||'').replace(/[&<>'"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const playBeep = () => { if(!soundOn)return; try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();o.frequency.value=650;o.connect(ctx.destination);o.start();setTimeout(()=>o.stop(),120);}catch(e){} };
 
-// Auth
+/* ===== Auth ===== */
 window.togglePass = () => { const p=el('a-pass'); p.type=p.type==='password'?'text':'password'; };
 window.switchAuthMode = () => {
   isSignUp=!isSignUp; el('a-err').classList.add('hide'); el('name-wrap').classList.toggle('hide',!isSignUp);
@@ -301,7 +388,7 @@ window.switchAuthMode = () => {
 window.handleGoogle = async () => { try { await signInWithPopup(auth, gProv); } catch(e) { showErr(e.message); } };
 window.handleEmailAuth = async () => {
   const em=el('a-email').value.trim(), pw=el('a-pass').value.trim(), nm=el('a-name').value.trim();
-  if(!em||!pw) return showErr('ইমেইল এবং পাসওয়ার্ড দাও!');
+  if(!em||!pw) return showErr('ইমেইল এবং পাসওয়ার্ড দাও!');
   try {
     if(isSignUp) {
       if(!nm) return showErr('তোমার নাম লেখো!');
@@ -327,7 +414,7 @@ window.saveProfileSetup = async () => {
   const bio=el('set-bio').value.trim()||'BondhuAdda ব্যবহার করছি ✨';
   if(un.length<3) return alert('কমপক্ষে ৩ অক্ষরের ইউজারনেম দাও!');
   const check = await getDocs(query(collection(db,'users'), where('username','==',un)));
-  if(!check.empty) return alert('এই ইউজারনেমটি আগেই নেওয়া হয়েছে!');
+  if(!check.empty) return alert('এই ইউজারনেমটি আগেই নেওয়া হয়েছে!');
   myProf = { uid:me.uid, name:me.displayName||me.email.split('@')[0], username:un, bio, dp:me.photoURL||'', online:true };
   await setDoc(doc(db,'users',me.uid), myProf, {merge:true});
   el('setup-view').classList.add('hide'); initApp();
@@ -346,17 +433,16 @@ window.switchTab = (t,btn) => {
 window.toggleDark = () => el('app').classList.toggle('dark');
 window.toggleSound = () => { soundOn=!soundOn; el('snd-btn').textContent=soundOn?'🔔':'🔕'; };
 window.openModal = id => el(id).classList.remove('hide');
-window.closeModals = () => ['grp-modal','poll-modal','pin-modal'].forEach(id=>el(id).classList.add('hide'));
+window.closeModals = () => ['grp-modal','poll-modal','pin-modal','gif-panel','room-menu'].forEach(id=>{ const e=el(id); if(e)e.classList.add('hide'); });
 
 function renderProfile() {
   el('prof-name').textContent=myProf.name; el('prof-uname').textContent='@'+myProf.username; el('prof-bio').value=myProf.bio||'';
   el('prof-av').innerHTML = myProf.dp ? `<img src="${myProf.dp}">` : esc(myProf.name[0].toUpperCase());
 }
-window.updateBio = async () => { const b=el('prof-bio').value.trim(); await updateDoc(doc(db,'users',me.uid),{bio:b}); myProf.bio=b; alert('বায়ো আপডেট হয়েছে!'); };
+window.updateBio = async () => { const b=el('prof-bio').value.trim(); await updateDoc(doc(db,'users',me.uid),{bio:b}); myProf.bio=b; alert('বায়ো আপডেট হয়েছে!'); };
 window.uploadDP = e => { const f=e.target.files[0]; if(!f)return; compressImg(f,200,async b64=>{ await updateDoc(doc(db,'users',me.uid),{dp:b64}); myProf.dp=b64; renderProfile(); }); };
 
-// Users, Search & Groups
-let allUsers = [];
+/* ===== Users & Groups ===== */
 function listenUsers() {
   onSnapshot(collection(db,'users'), snap => {
     allUsers=[]; el('user-list').innerHTML='';
@@ -371,6 +457,7 @@ function makeUserCard(u) {
     <div class="ci-info"><div class="ci-name"><span>${esc(u.name)}${locked}</span><span style="font-size:11px;color:var(--p)">@${esc(u.username)}</span></div>
     <div class="ci-sub">${esc(u.bio||'চ্যাট করতে ট্যাপ করো')}</div></div>`;
   div.onclick = () => { peerUser=u; tryOpenRoom([me.uid,u.uid].sort().join('_'), u.name, 'private', u.online?'অনলাইন 🟢':'অফলাইন'); };
+  attachRowMenu(div);
   return div;
 }
 window.searchUsers = () => {
@@ -390,12 +477,34 @@ function listenGroups() {
       const g=d.data(), div=document.createElement('div'); div.className='chat-item';
       div.innerHTML=`<div class="av" style="background:#0f766e">👥</div><div class="ci-info"><div class="ci-name"><span>${esc(g.name)}</span><span class="badge">গ্রুপ</span></div><div class="ci-sub">তৈরি: ${esc(g.createdBy)}</div></div>`;
       div.onclick=()=>tryOpenRoom('grp_'+d.id, g.name, 'group', 'গ্রুপ চ্যাট');
+      attachRowMenu(div);
       el('group-list').appendChild(div);
     });
   });
 }
 
-// Status
+/* ===== Long press on chat row ===== */
+function attachRowMenu(el){
+  let t=null;
+  const start=()=>{ t=setTimeout(()=>{ rowTarget=el; el('chat-menu').classList.remove('hide'); },500); };
+  const end=()=>clearTimeout(t);
+  el.addEventListener('touchstart',start,{passive:true});
+  el.addEventListener('touchend',end);
+  el.addEventListener('touchmove',end);
+  el.addEventListener('mousedown',start);
+  el.addEventListener('mouseup',end);
+  el.addEventListener('mouseleave',end);
+}
+window.rowAction = type => {
+  el('chat-menu').classList.add('hide');
+  if(!rowTarget) return;
+  if(type==='pin'){ rowTarget.style.background='rgba(0,168,132,.15)'; rowTarget.style.borderLeft='3px solid #00a884'; alert('📌 Pin হয়েছে!'); }
+  if(type==='mute'){ rowTarget.style.opacity='0.6'; alert('🔇 Mute হয়েছে!'); }
+  if(type==='archive'){ rowTarget.style.display='none'; alert('🗄️ Archive হয়েছে!'); }
+  rowTarget=null;
+};
+
+/* ===== Status ===== */
 window.postStatus = async () => { const t=el('st-input').value.trim(); if(!t)return; await addDoc(collection(db,'statuses'),{name:myProf.name,username:myProf.username,text:t,createdAt:serverTimestamp()}); el('st-input').value=''; };
 function listenStatus() {
   onSnapshot(query(collection(db,'statuses'), orderBy('createdAt','desc')), snap => {
@@ -408,7 +517,7 @@ function listenStatus() {
   });
 }
 
-// Chat Lock PIN
+/* ===== Chat lock ===== */
 window.tryOpenRoom = (rid, title, type, sub) => {
   const savedPin = localStorage.getItem('lock_'+rid);
   if(savedPin) {
@@ -421,7 +530,7 @@ window.tryOpenRoom = (rid, title, type, sub) => {
 window.openPinSetup = () => {
   const has = localStorage.getItem('lock_'+curRoom);
   if(has) {
-    if(confirm('এই চ্যাটের পিন লক বন্ধ করতে চাও?')) { localStorage.removeItem('lock_'+curRoom); alert('লক খোলা হয়েছে!'); }
+    if(confirm('এই চ্যাটের পিন লক বন্ধ করতে চাও?')) { localStorage.removeItem('lock_'+curRoom); alert('লক খোলা হয়েছে!'); }
     return;
   }
   pinAction = 'set';
@@ -432,14 +541,14 @@ window.confirmPin = () => {
   const val = el('pin-in').value.trim();
   if(val.length !== 4) return alert('৪ সংখ্যার পিন দাও!');
   if(pinAction === 'set') {
-    localStorage.setItem('lock_'+curRoom, val); closeModals(); alert('চ্যাট লক চালু হয়েছে 🔒');
+    localStorage.setItem('lock_'+curRoom, val); closeModals(); alert('চ্যাট লক চালু হয়েছে 🔒');
   } else if(pendingRoom) {
     if(val === pendingRoom.savedPin) { closeModals(); openRoom(pendingRoom.rid, pendingRoom.title, pendingRoom.type, pendingRoom.sub); }
     else alert('ভুল পিন!');
   }
 };
 
-// Room & Typing & Disappearing
+/* ===== Room ===== */
 window.openRoom = (rid, title, type, sub='গ্রুপ চ্যাট') => {
   curRoom=rid; curRoomType=type;
   el('r-title').textContent=title; el('r-sub').textContent=sub;
@@ -482,7 +591,6 @@ window.handleTyping = () => {
   typTimer = setTimeout(()=>setDoc(doc(db,'typing',curRoom), { uid:'', at:0 }).catch(()=>{}), 3000);
 };
 window.toggleVanish = () => { vanishMode=!vanishMode; el('vanish-btn').classList.toggle('on',vanishMode); alert(vanishMode?'অদৃশ্য মেসেজ চালু: মেসেজ ১৫ সেকেন্ড পর মুছে যাবে ⏳':'অদৃশ্য মেসেজ বন্ধ'); };
-window.changeWallpaper = () => { const rv=el('room-view'); rv.classList.remove('wp-1','wp-2','wp-3'); wpIdx=(wpIdx+1)%4; if(wpIdx>0)rv.classList.add('wp-'+wpIdx); };
 
 function renderMsg(id, m) {
   const isMe = m.uid === me.uid;
@@ -491,7 +599,9 @@ function renderMsg(id, m) {
   let body = '';
   if(m.replyTo) body += `<div class="rep-box">↩️ ${esc(m.replyTo)}</div>`;
   if(m.type==='img') body += `<img src="${m.img}" class="m-img">`;
-  else if(m.type==='audio') body += `<audio controls src="${m.audio}" style="max-width:210px;height:36px" ${m.fx?'onplay="this.playbackRate=1.45"':''}></audio>${m.fx?'<div style="font-size:10px;color:var(--p)">🤖 রোবট ভয়েস</div>':''}`;
+  else if(m.type==='vid') body += `<video src="${m.video}" controls class="m-img"></video>`;
+  else if(m.type==='file') body += `<a href="${m.file}" download="${esc(m.fname||'file')}" style="color:#0284c7;font-weight:700">📄 ${esc(m.fname||'File')}</a>`;
+  else if(m.type==='audio') body += `<audio controls src="${m.audio}" style="max-width:210px;height:36px"></audio>${m.fx?'<div style="font-size:10px;color:var(--p)">🤖 রোবট ভয়েস</div>':''}`;
   else if(m.type==='loc') body += `<a href="https://maps.google.com/?q=${m.lat},${m.lng}" target="_blank" style="color:#0284c7;font-weight:700;text-decoration:none">📍 আমার লাইভ লোকেশন দেখো (Google Maps)</a>`;
   else if(m.type==='poll') {
     const v1=(m.v1||[]).length, v2=(m.v2||[]).length;
@@ -504,6 +614,8 @@ function renderMsg(id, m) {
       b.map((c,i)=>`<div class="ttt-cell" onclick="playTTT('${id}',${i})">${esc(c)}</div>`).join('') + `</div></div>`;
   } else if(m.type==='tod') {
     body += `<div class="game-card"><b>🎲 Truth or Dare</b><p style="margin-top:4px">${esc(m.text)}</p></div>`;
+  } else if(m.type==='gif') {
+    body += `<img src="${m.gif}" class="m-img" alt="gif">`;
   } else {
     const cls = m.secret ? 'blur-txt' : '';
     body += `<div class="${cls}" onclick="this.classList.toggle('open')">${esc(m.text)} ${m.edited?'<small>(edited)</small>':''}</div>`;
@@ -513,8 +625,8 @@ function renderMsg(id, m) {
     <div class="m-meta"><span>${tm}</span>${isMe?'<span style="color:#0284c7">✓✓</span>':''}</div>
     <div class="m-acts">
       <span onclick="reactMsg('${id}')">❤️</span>
-      <span onclick="setReply('${esc(m.text||'মিডিয়া')}')">↩️</span>
-      <span onclick="pinMsg('${esc(m.text||'মিডিয়া')}')">📌</span>
+      <span onclick="setReply('${esc(m.text||'মিডিয়া')}')">↩️</span>
+      <span onclick="pinMsg('${esc(m.text||'মিডিয়া')}')">📌</span>
       ${isMe && !m.type ? `<span onclick="startEdit('${id}','${esc(m.text)}')">✏️</span>`:''}
       ${isMe ? `<span onclick="delMsg('${id}')">🗑️</span>`:''}
     </div>
@@ -538,12 +650,12 @@ window.toggleSecret = () => { secretMode=!secretMode; el('sec-btn').classList.to
 window.setReply = t => { replyData=t; el('rep-txt').textContent='↩️ '+t; el('rep-bar').classList.remove('hide'); };
 window.cancelReply = () => { replyData=null; el('rep-bar').classList.add('hide'); };
 window.startEdit = (id,t) => { editMsgId=id; el('msg-in').value=t; el('msg-in').focus(); };
-window.delMsg = id => deleteDoc(doc(db,'rooms',curRoom,'messages',id));
+window.delMsg = id => { if(confirm('সবার কাছ থেকে মুছে ফেলবে?')) deleteDoc(doc(db,'rooms',curRoom,'messages',id)); };
 window.reactMsg = id => updateDoc(doc(db,'rooms',curRoom,'messages',id), {liked:true});
 window.pinMsg = t => setDoc(doc(db,'pins',curRoom), {text:t});
 window.unpinMsg = () => deleteDoc(doc(db,'pins',curRoom));
 
-// Polls, Games, Location & Voice FX
+/* ===== Polls, Games, Location, Voice FX ===== */
 window.sendPoll = async () => {
   const q=el('p-q').value.trim(), o1=el('p-o1').value.trim(), o2=el('p-o2').value.trim();
   if(!q||!o1||!o2)return;
@@ -563,10 +675,10 @@ window.sendLocation = () => {
   }, ()=>alert('লোকেশন পারমিশন দাও!'));
 };
 const todList = [
-  'Truth: তোমার সবচেয়ে গোপন ক্রাশ কে? 🤭',
-  'Dare: গ্রুপে এখনই একটি মজার ভয়েস মেসেজ পাঠাও! 🎤',
-  'Truth: জীবনের সবচেয়ে মজার স্মৃতি কী? 😂',
-  'Dare: তোমার বায়োতে লিখো "আমি পাগল 🤪" ১০ মিনিটের জন্য!'
+  'Truth: তোমার সবচেয়ে গোপন ক্রাশ কে? 🤭',
+  'Dare: গ্রুপে এখনই একটি মজার ভয়েস মেসেজ পাঠাও! 🎤',
+  'Truth: জীবনের সবচেয়ে মজার স্মৃতি কী? 😂',
+  'Dare: তোমার বায়োতে লিখো "আমি পাগল 🤪" ১০ মিনিটের জন্য!'
 ];
 window.sendGame = async g => {
   el('extra-bar').classList.add('hide');
@@ -582,15 +694,49 @@ window.playTTT = async (id, idx) => {
   b[idx] = d.turn||'X';
   await updateDoc(ref, { board:b, turn: b[idx]==='X'?'O':'X' });
 };
-window.toggleVoiceFx = () => { voiceFx=!voiceFx; el('vfx-btn').style.color=voiceFx?'#25d366':''; alert(voiceFx?'রোবট ভয়েস ইফেক্ট চালু 🤖':'নরমাল ভয়েস চালু'); };
+window.toggleVoiceFx = () => { voiceFx=!voiceFx; el('vfx-btn').style.color=voiceFx?'#25d366':''; alert(voiceFx?'রোবট ভয়েস ইফেক্ট চালু 🤖':'নরমাল ভয়েস চালু'); };
+window.toggleExtra = () => el('extra-bar').classList.toggle('hide');
 
+/* ===== Files & Images ===== */
 function compressImg(file, maxW, cb) {
   const r=new FileReader();
   r.onload=e=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'), sc=Math.min(1,maxW/img.width); c.width=img.width*sc; c.height=img.height*sc; c.getContext('2d').drawImage(img,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.65)); }; img.src=e.target.result; };
   r.readAsDataURL(file);
 }
-window.sendImage = e => { const f=e.target.files[0]; if(!f)return; compressImg(f,600,async b64=>{ await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'img',img:b64,createdAt:serverTimestamp()}); }); };
+window.openAttach = () => el('attach-menu').classList.toggle('hide');
+window.pickAttach = kind => {
+  el('attach-menu').classList.add('hide');
+  if(kind==='img') el('file-img').click();
+  else if(kind==='vid') el('file-vid').click();
+  else if(kind==='aud') el('file-aud').click();
+  else if(kind==='file') el('file-any').click();
+  else if(kind==='gif') openGifPanel();
+};
+window.onFilePicked = (e, kind) => {
+  const f=e.target.files[0]; if(!f) return;
+  e.target.value='';
+  if(kind==='img'){
+    compressImg(f,600, async b64=>{
+      await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'img',img:b64,createdAt:serverTimestamp()});
+    });
+  } else if(kind==='vid'){
+    if(f.size > 8*1024*1024){ alert('ভিডিও ৮MB এর নিচে হতে হবে!'); return; }
+    const r=new FileReader();
+    r.onload=async()=> await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'vid',video:r.result,createdAt:serverTimestamp()});
+    r.readAsDataURL(f);
+  } else if(kind==='aud'){
+    const r=new FileReader();
+    r.onload=async()=> await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'audio',audio:r.result,fx:voiceFx,createdAt:serverTimestamp()});
+    r.readAsDataURL(f);
+  } else {
+    if(f.size > 2*1024*1024){ alert('ফাইল ২MB এর নিচে হতে হবে!'); return; }
+    const r=new FileReader();
+    r.onload=async()=> await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,type:'file',file:r.result,fname:f.name,createdAt:serverTimestamp()});
+    r.readAsDataURL(f);
+  }
+};
 
+/* ===== Voice recording ===== */
 window.toggleVoice = async () => {
   if(!isRec) {
     try {
@@ -608,7 +754,45 @@ window.toggleVoice = async () => {
   } else { mediaRec.stop(); isRec=false; el('mic-btn').classList.remove('active'); }
 };
 
-// WebRTC Audio & Video Call
+/* ===== GIF panel ===== */
+const GIFS=['https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif','https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif','https://media.giphy.com/media/26tknCqiJrBQG6bxC/giphy.gif','https://media.giphy.com/media/1zSz5mvV4zKg/giphy.gif','https://media.giphy.com/media/3o7bu3XilJ5BOiSGic/giphy.gif','https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif'];
+const STICKERS=['😂','😍','🥰','😭','🔥','❤️','🤗','😎','🙈','👍','🎉','😜','🥺','💖','🤣'];
+window.openGifPanel = () => { el('extra-bar').classList.add('hide'); el('gif-panel').classList.remove('hide'); showGifTab('gif'); };
+window.showGifTab = type => {
+  const box=el('gif-box'); box.innerHTML='';
+  if(type==='gif'){
+    GIFS.forEach(u=>{ const im=document.createElement('img'); im.src=u; im.style.cssText='width:90px;height:90px;object-fit:cover;border-radius:12px;cursor:pointer'; im.onclick=()=>{ sendGif(u); closeModals(); }; box.appendChild(im); });
+  } else {
+    STICKERS.forEach(s=>{ const d=document.createElement('div'); d.textContent=s; d.style.cssText='font-size:42px;cursor:pointer;padding:6px'; d.onclick=()=>{ el('msg-in').value+=s; closeModals(); }; box.appendChild(d); });
+  }
+};
+window.sendGif = async u => {
+  if(!curRoom) return;
+  await addDoc(collection(db,'rooms',curRoom,'messages'), {uid:me.uid,sender:myProf.name,type:'gif',gif:u,createdAt:serverTimestamp()});
+};
+
+/* ===== Room menu ===== */
+window.openRoomMenu = () => el('room-menu').classList.remove('hide');
+window.rmAction = async type => {
+  closeModals();
+  if(type==='close') return;
+  if(!curRoom) return;
+  if(type==='pin'){ localStorage.setItem('pinned_chat', curRoom); alert('📌 Pin হয়েছে!'); }
+  if(type==='mute'){ const m=JSON.parse(localStorage.getItem('muted_chats')||'[]'); if(m.includes(curRoom)){ localStorage.setItem('muted_chats',JSON.stringify(m.filter(r=>r!==curRoom))); alert('🔔 Unmute!'); } else { m.push(curRoom); localStorage.setItem('muted_chats',JSON.stringify(m)); alert('🔇 Mute হয়েছে!'); } }
+  if(type==='archive'){ const a=JSON.parse(localStorage.getItem('archived_chats')||'[]'); if(!a.includes(curRoom)){ a.push(curRoom); localStorage.setItem('archived_chats',JSON.stringify(a)); alert('🗄️ Archive হয়েছে!'); } }
+  if(type==='starred'){ const s=JSON.parse(localStorage.getItem('starred_msgs')||'[]'); if(s.length===0) alert('এখনো Star মেসেজ নেই ⭐'); else alert('⭐ Starred:\n\n'+s.map(x=>'• '+x.text).join('\n')); }
+  if(type==='search'){ const q=prompt('🔍 কি খুঁজবে?'); if(!q) return; let found=0; document.querySelectorAll('#msgs-box .msg').forEach(m=>{ if(m.textContent.includes(q)){ m.style.background='#fff3cd'; m.scrollIntoView({behavior:'smooth',block:'center'}); found++; } else m.style.background=''; }); alert(found===0?'পাওয়া যায়নি 😢':found+' টা পাওয়া গেছে ✅'); }
+  if(type==='wall'){ const rv=el('room-view'); rv.classList.remove('wp-1','wp-2','wp-3'); wpIdx=(wpIdx+1)%4; if(wpIdx>0)rv.classList.add('wp-'+wpIdx); }
+  if(type==='gif'){ openGifPanel(); }
+  if(type==='slot'){ const em=['🍒','🍋','🔔','⭐','💎','❤️']; const a=em[Math.floor(Math.random()*em.length)], b=em[Math.floor(Math.random()*em.length)], c=em[Math.floor(Math.random()*em.length)]; const win=(a===b&&b===c); await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🎰 [SLOT] '+a+' | '+b+' | '+c+' '+(win?'🎉 JACKPOT!':'😅 হারছো! Dare করতে হবে!'),createdAt:serverTimestamp()}); }
+  if(type==='dice'){ const dice=Math.floor(Math.random()*6)+1, coin=Math.random()<0.5?'হেড':'টেইল'; await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:`🎲 ছক্কায় ${dice} | কয়েনে ${coin}`,createdAt:serverTimestamp()}); }
+  if(type==='confetti'){ const icons=['🎉','🎂','🌹','✨','🎁','💖']; for(let i=0;i<25;i++){ const d=document.createElement('div'); d.className='confetti-piece'; d.textContent=icons[Math.floor(Math.random()*icons.length)]; d.style.left=Math.random()*95+'vw'; d.style.animationDuration=(Math.random()*1.5+1.5)+'s'; document.body.appendChild(d); setTimeout(()=>d.remove(),3000); } await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🎉🎁 স্পেশাল সারপ্রাইজ গিফট! 🌹✨',createdAt:serverTimestamp()}); }
+  if(type==='love'){ const msg=prompt('💌 লাভ লেটারে কি লিখবে?'); if(!msg) return; await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'💌 [LOVE LETTER] '+msg+' ❤️',createdAt:serverTimestamp()}); }
+  if(type==='puzzle'){ const a=Math.floor(Math.random()*9)+1, b=Math.floor(Math.random()*9)+1; const ans=prompt('🧩 Puzzle: '+a+' + '+b+' = কত?'); if(parseInt(ans)===a+b){ await addDoc(collection(db,'rooms',curRoom,'messages'),{uid:me.uid,sender:myProf.name,text:'🧩 Puzzle মিলিয়ে ফেলেছি! ✅',createdAt:serverTimestamp()}); } else alert('❌ ভুল!'); }
+  if(type==='translate'){ const inp=el('msg-in'); if(!inp.value.trim()){ alert('আগে কিছু লিখো!'); return; } const map={'ভালো':'Good','আমি':'I','তুমি':'You','ভালোবাসি':'Love','কেমন আছো':'How are you','ধন্যবাদ':'Thank you','বন্ধু':'Friend'}; let t=inp.value; for(const k in map) t=t.split(k).join(map[k]); inp.value=t; }
+};
+
+/* ===== WebRTC Call ===== */
 const rtcCfg = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
 window.startCall = async vid => {
   if(!peerUser)return;
@@ -662,499 +846,6 @@ window.flipCamera = async () => {
   const newVid=newSt.getVideoTracks()[0], sender=pc.getSenders().find(s=>s.track&&s.track.kind==='video');
   if(sender)sender.replaceTrack(newVid); locStream.removeTrack(oldVid); locStream.addTrack(newVid); el('loc-vid').srcObject=locStream;
 };
-</script><!-- ইউনিক ফিচার প্লাগ-ইন (টাইম ক্যাপসুল, মুড কার্ড, লুডু ডাইস ও কনফেত্তি গিফট) -->
-<style>
-  #unique-bar { position: fixed; bottom: 72px; right: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 999; }
-  .u-btn { width: 42px; height: 42px; border-radius: 50%; border: none; background: linear-gradient(135deg, #6366f1, #ec4899); color: white; font-size: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); cursor: pointer; }
-  #u-popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #1e293b; color: white; padding: 18px; border-radius: 16px; width: 88%; max-width: 340px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1000; display: none; text-align: center; }
-  #u-popup input, #u-popup select { width: 100%; padding: 10px; margin: 8px 0; border-radius: 8px; border: none; outline: none; }
-  #u-popup button { padding: 9px 16px; border: none; border-radius: 8px; background: #10b981; color: white; font-weight: bold; cursor: pointer; margin: 4px; }
-  .confetti-piece { position: fixed; top: -20px; font-size: 24px; animation: fall 2.8s linear forwards; z-index: 2000; pointer-events: none; }
-  @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
-</style>
-
-<div id="unique-bar">
-  <button class="u-btn" onclick="openUniqueModal('capsule')">🕰️</button>
-  <button class="u-btn" onclick="openUniqueModal('mood')">🎭</button>
-  <button class="u-btn" onclick="rollDiceOrToss()">🎲</button>
-  <button class="u-btn" onclick="sendConfettiGift()">🎉</button>
-</div>
-<div id="u-popup"></div>
-
-<script>
-  function sendToChatInput(text) {
-    const input = document.getElementById("msg-in") || document.getElementById("message-input") || document.querySelector(".chat-in input, input[placeholder*='মেসেজ']");
-    const sendBtn = document.querySelector(".send-btn, button[onclick*='send']");
-    if (input) {
-      input.value = text;
-      if (sendBtn) sendBtn.click();
-    } else {
-      alert(text);
-    }
-  }
-  function openUniqueModal(type) {
-    const box = document.getElementById("u-popup");
-    box.style.display = "block";
-    if (type === "capsule") {
-      box.innerHTML = `<h3>🕰️ টাইম ক্যাপসুল</h3><input type="text" id="cap-msg" placeholder="গোপন মেসেজ..." /><input type="time" id="cap-time" /><button onclick="sendCapsule()">পাঠাও</button><button style="background:#ef4444" onclick="closeUniqueModal()">বন্ধ</button>`;
-    } else if (type === "mood") {
-      box.innerHTML = `<h3>🎭 বর্তমান মুড</h3><select id="mood-select"><option value="😎 চিল মুডে আছি">😎 চিল মুডে আছি</option><option value="☕ চা খাচ্ছি">☕ চা খাচ্ছি</option><option value="😴 খুব ঘুম পাচ্ছে">😴 খুব ঘুম পাচ্ছে</option><option value="📚 পড়াশোনা করছি">📚 পড়াশোনা করছি</option><option value="🎮 গেম খেলছি">🎮 গেম খেলছি</option></select><button onclick="setMood()">সেট করো</button><button style="background:#ef4444" onclick="closeUniqueModal()">বন্ধ</button>`;
-    }
-  }
-  function closeUniqueModal() { document.getElementById("u-popup").style.display = "none"; }
-  function sendCapsule() {
-    const msg = document.getElementById("cap-msg").value.trim();
-    const time = document.getElementById("cap-time").value || "রাত ১২:০০";
-    if (!msg) return;
-    sendToChatInput(`🕰️ [টাইম ক্যাপসুল - খুলবে ${time} টায়]: "${msg}"`);
-    closeUniqueModal();
-  }
-  function setMood() {
-    sendToChatInput(`🎭 [বর্তমান মুড]: ${document.getElementById("mood-select").value}`);
-    closeUniqueModal();
-  }
-  function rollDiceOrToss() {
-    const dice = Math.floor(Math.random() * 6) + 1;
-    const coin = Math.random() < 0.5 ? "হেড (Head)" : "টেইল (Tail)";
-    sendToChatInput(`🎲 [ছক্কা ও টস]: ছক্কায় উঠেছে ${dice} | কয়েন টসে উঠেছে ${coin}!`);
-  }
-  function sendConfettiGift() {
-    const icons = ["🎉", "🎂", "🌹", "✨", "🎁", "💖"];
-    for (let i = 0; i < 25; i++) {
-      const el = document.createElement("div");
-      el.className = "confetti-piece";
-      el.textContent = icons[Math.floor(Math.random() * icons.length)];
-      el.style.left = Math.random() * 95 + "vw";
-      el.style.animationDuration = (Math.random() * 1.5 + 1.5) + "s";
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
-    }
-    sendToChatInput("🎉🎁 [স্পেশাল সারপ্রাইজ গিফট পাঠিয়েছে!] 🌹✨");
-  }
 </script>
-<!-- ===== FINAL ALL IN ONE - MEGA + VIDEO + 3 DOT ===== -->
-<style>
-/* আগের ভাসা বাটন লুকানো - শুধু ৩ ডট থাকবে */
-#pro-bar, #ultra-bar, #unique-bar, #video-input + div { display:none !important; }
-#three-dot-btn { display:none; position:fixed; top:60px; right:12px; width:42px; height:42px; border-radius:50%; background:#fff; border:none; box-shadow:0 3px 10px rgba(0,0,0,.25); font-size:22px; z-index:9999; cursor:pointer; }
-body.show-dot #three-dot-btn { display:block !important; }
-#three-dot-menu { display:none; position:fixed; top:108px; right:12px; width:230px; background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.25); z-index:9999; padding:8px; max-height:70vh; overflow-y:auto; }
-body.show-dot #three-dot-menu.open { display:block !important; }
-#three-dot-menu button { width:100%; text-align:left; padding:11px 12px; border:none; background:transparent; border-radius:10px; font-size:15px; cursor:pointer; display:flex; gap:10px; align-items:center; }
-#three-dot-menu button:active { background:#f0f2f5; }
-#three-dot-menu hr { border:none; border-top:1px solid #eee; margin:6px 0; }
-</style>
-
-<!-- GIF Panel -->
-<div id="gif-bar" style="position:fixed;bottom:72px;left:12px;right:12px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 5px 20px rgba(0,0,0,.2);z-index:9999;display:none">
-  <div style="display:flex;gap:6px;margin-bottom:8px">
-    <button onclick="showGifTab('gif')" style="flex:1;padding:8px;border:none;border-radius:8px;background:#00a884;color:#fff;font-weight:bold">GIF 🎞️</button>
-    <button onclick="showGifTab('sticker')" style="flex:1;padding:8px;border:none;border-radius:8px;background:#eee">Sticker 😜</button>
-    <button onclick="document.getElementById('gif-bar').style.display='none'" style="padding:8px 12px;border:none;border-radius:8px;background:#ef4444;color:#fff">✖</button>
-  </div>
-  <div id="gif-box" style="display:flex;gap:8px;overflow-x:auto;padding:4px"></div>
-</div>
-
-<!-- Pro Bar (লুকানো থাকবে, ৩ ডট থেকে চলবে) -->
-<div id="pro-bar"></div>
-<div id="ultra-bar"></div>
-
-<!-- VIDEO Input -->
-<input type="file" id="video-input" accept="video/*" style="display:none" onchange="sendVideoMsg(event)">
-
-<!-- 3 DOT BUTTON + MENU -->
-<button id="three-dot-btn" onclick="toggleThreeDot()">⋮</button>
-<div id="three-dot-menu">
-  <button onclick="closeThreeDot();archiveChat()">🗄️ Archive</button>
-  <button onclick="closeThreeDot();muteChat()">🔇 Mute / Unmute</button>
-  <button onclick="closeThreeDot();showStarred()">⭐ Starred</button>
-  <button onclick="closeThreeDot();pinChat()">📌 Pin Chat</button>
-  <button onclick="closeThreeDot();searchInChat()">🔍 Search</button>
-  <button onclick="closeThreeDot();openGifBar()">🎞️ GIF / Sticker</button>
-  <hr>
-  <button onclick="closeThreeDot();voiceToText()">🗣️ ভয়েস টু টেক্সট</button>
-  <button onclick="closeThreeDot();autoTranslate()">🌐 ট্রান্সলেট</button>
-  <button onclick="closeThreeDot();loveLetter()">💌 লাভ লেটার</button>
-  <button onclick="closeThreeDot();slotGame()">🎰 স্লট গেম</button>
-  <button onclick="closeThreeDot();togetherSong()">🎵 একসাথে গান</button>
-  <button onclick="closeThreeDot();cartoonPhoto()">📸 কার্টুন ফটো</button>
-  <button onclick="closeThreeDot();missedCallPrank()">⏰ মিসড কল প্র্যাংক</button>
-  <button onclick="closeThreeDot();puzzleLock()">🧩 পাজল লক</button>
-  <button onclick="closeThreeDot();screenshotAlert()">👻 স্ক্রিনশট অ্যালার্ট</button>
-  <button onclick="closeThreeDot();whoViewed()">🕵️ কে প্রোফাইল দেখলো</button>
-  <hr>
-  <button onclick="closeThreeDot();document.getElementById('video-input').click()">🎥 ভিডিও পাঠাও</button>
-  <button onclick="closeThreeDot();recordVideo()">🔴 ভিডিও রেকর্ড</button>
-  <button onclick="closeThreeDot();openUniqueModal('capsule')">🕰️ টাইম ক্যাপসুল</button>
-  <button onclick="closeThreeDot();openUniqueModal('mood')">🎭 মুড</button>
-  <button onclick="closeThreeDot();rollDiceOrToss()">🎲 Dice / Toss</button>
-  <button onclick="closeThreeDot();sendConfettiGift()">🎉 কনফেটি গিফট</button>
-</div>
-
-<script>
-// ===== 3 DOT LOGIC - শুধু চ্যাটে দেখা যাবে =====
-function toggleThreeDot(){ document.getElementById('three-dot-menu').classList.toggle('open'); }
-function closeThreeDot(){ document.getElementById('three-dot-menu').classList.remove('open'); }
-setInterval(function(){
-  var room=document.getElementById('room-view');
-  if(room && !room.classList.contains('hide')){ document.body.classList.add('show-dot'); }
-  else { document.body.classList.remove('show-dot'); closeThreeDot(); }
-}, 500);
-document.addEventListener('click', function(e){
-  if(!e.target.closest('#three-dot-menu') && !e.target.closest('#three-dot-btn')){ closeThreeDot(); }
-});
-
-// ===== PART 1: GIF + STICKER =====
-var GIFS=['https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif','https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif','https://media.giphy.com/media/26tknCqiJrBQG6bxC/giphy.gif','https://media.giphy.com/media/1zSz5mvV4zKg/giphy.gif','https://media.giphy.com/media/3o7bu3XilJ5BOiSGic/giphy.gif','https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif'];
-var STICKERS=['😂','😍','🥰','😭','🔥','❤️','🤗','😎','🙈','👍','🎉','😜','🥺','💖','🤣'];
-function openGifBar(){ document.getElementById('gif-bar').style.display='block'; showGifTab('gif'); }
-function showGifTab(type){ var box=document.getElementById('gif-box'); box.innerHTML='';
-  if(type==='gif'){ GIFS.forEach(function(u){ var im=document.createElement('img'); im.src=u; im.style.cssText='width:90px;height:90px;object-fit:cover;border-radius:12px;cursor:pointer'; im.onclick=function(){ sendGifMsg(u); }; box.appendChild(im); }); }
-  else { STICKERS.forEach(function(s){ var d=document.createElement('div'); d.textContent=s; d.style.cssText='font-size:42px;cursor:pointer;padding:6px'; d.onclick=function(){ sendToChatInput(s+' [Sticker]'); document.getElementById('gif-bar').style.display='none'; }; box.appendChild(d); }); }
-}
-function sendGifMsg(url){ var input=document.getElementById('msg-in'); if(input){ input.value='🎞️ [GIF] '+url; if(typeof sendMsg==='function') sendMsg(); } document.getElementById('gif-bar').style.display='none'; }
-
-// ===== PART 2: ARCHIVE + MUTE + STAR + PIN + SEARCH + BLOCK =====
-function archiveChat(){ if(!curRoom){ alert('আগে একটা চ্যাট খুলো!'); return; } var arc=JSON.parse(localStorage.getItem('archived_chats')||'[]'); if(!arc.includes(curRoom)){ arc.push(curRoom); localStorage.setItem('archived_chats',JSON.stringify(arc)); alert('🗄️ Archive হয়ে গেছে!'); } else { arc=arc.filter(function(r){return r!==curRoom}); localStorage.setItem('archived_chats',JSON.stringify(arc)); alert('🗄️ Unarchive হয়ে গেছে!'); } closeRoom(); }
-function muteChat(){ if(!curRoom) return; var m=JSON.parse(localStorage.getItem('muted_chats')||'[]'); if(m.includes(curRoom)){ localStorage.setItem('muted_chats',JSON.stringify(m.filter(function(r){return r!==curRoom}))); alert('🔔 Unmute!'); } else { m.push(curRoom); localStorage.setItem('muted_chats',JSON.stringify(m)); alert('🔇 Mute হয়ে গেছে!'); } }
-function starMsg(id, text){ var stars=JSON.parse(localStorage.getItem('starred_msgs')||'[]'); stars.push({id:id, text:text, time:new Date().toLocaleString('bn-BD')}); localStorage.setItem('starred_msgs',JSON.stringify(stars)); alert('⭐ Star হয়ে গেছে!'); }
-function showStarred(){ var s=JSON.parse(localStorage.getItem('starred_msgs')||'[]'); if(s.length===0){ alert('এখনো Star মেসেজ নাই ⭐'); return; } alert('⭐ Starred:\n\n'+s.map(function(x){return '• '+x.text}).join('\n')); }
-function pinChat(){ if(!curRoom) return; localStorage.setItem('pinned_chat', curRoom); alert('📌 Pin হয়ে গেছে!'); }
-function deleteForEveryone(id){ if(!confirm('সবার কাছ থেকে মুছবো?')) return; if(typeof delMsg==='function') delMsg(id); alert('🗑️ মুছে দেওয়া হইছে!'); }
-function searchInChat(){ var q=prompt('🔍 কি খুঁজবা?'); if(!q) return; var msgs=document.querySelectorAll('#msgs-box .msg'); var found=0; msgs.forEach(function(m){ if(m.textContent.includes(q)){ m.style.background='#fff3cd'; m.scrollIntoView({behavior:'smooth',block:'center'}); found++; } else { m.style.background=''; } }); if(found===0) alert('পাওয়া যায় নাই 😢'); else alert(found+' টা পাওয়া গেছে ✅'); }
-function blockUser(){ if(!confirm('Block করবা?')) return; localStorage.setItem('blocked_'+curRoom,'1'); alert('🚫 Block হয়ে গেছে!'); closeRoom(); }
-
-// ===== PART 3: ULTRA 10 =====
-function voiceToText(){ if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){ alert('এই ফোনে সাপোর্ট করে না 🥺'); return; } var Rec=window.SpeechRecognition||window.webkitSpeechRecognition; var r=new Rec(); r.lang='bn-BD'; alert('🎤 বলো...'); r.start(); r.onresult=function(e){ var txt=e.results[0][0].transcript; var inp=document.getElementById('msg-in'); if(inp){ inp.value=txt; if(typeof sendMsg==='function') sendMsg(); } }; }
-function autoTranslate(){ var inp=document.getElementById('msg-in'); if(!inp || !inp.value){ alert('আগে কিছু লিখো!'); return; } var map={'ভালো':'Good','আমি':'I','তুমি':'You','ভালোবাসি':'Love','কেমন আছো':'How are you','ধন্যবাদ':'Thank you','বন্ধু':'Friend'}; var t=inp.value; for(var k in map){ t=t.split(k).join(map[k]); } sendToChatInput('🌐 [Translate] '+inp.value+' = '+t); }
-function screenshotAlert(){ alert('👻 Screenshot Alert চালু!'); }
-function loveLetter(){ var msg=prompt('💌 লাভ লেটারে কি লিখবা?'); if(!msg) return; sendToChatInput('💌 [LOVE LETTER] ✉️ '+msg+' ❤️'); }
-function slotGame(){ var em=['🍒','🍋','🔔','⭐','💎','❤️']; var a=em[Math.floor(Math.random()*em.length)], b=em[Math.floor(Math.random()*em.length)], c=em[Math.floor(Math.random()*em.length)]; var win=(a===b && b===c); sendToChatInput('🎰 [SLOT] '+a+' | '+b+' | '+c+' '+(win?'🎉 JACKPOT!':'😅 হারছো! Dare করতে হবে!')); }
-function whoViewed(){ var views=JSON.parse(localStorage.getItem('profile_views')||'[]'); if(views.length===0){ alert('🕵️ এখনো কেউ দেখে নাই!'); return; } alert('🕵️ দেখছে:\n'+views.join('\n')); }
-function togetherSong(){ var songs=['🎵 তুমি আমার প্রিয় গান - একসাথে শুনি!','🎵 আজ রাতে একসাথে লোফি শুনবো?','🎵 এই গানটা তোমার কথা মনে করায় দিলো!']; sendToChatInput(songs[Math.floor(Math.random()*songs.length)]+' 🎧'); }
-function cartoonPhoto(){ alert('📸 একটা ছবি পাঠাও, কার্টুন বানিয়ে দিবো!'); sendToChatInput('📸 [AI Cartoon] ছবিটা কার্টুন বানিয়ে দাও! 🎨✨'); }
-function missedCallPrank(){ sendToChatInput('📞 [MISSED CALL PRANK] ৩টা মিসড কল! 😜 মজা করলাম!'); }
-function puzzleLock(){ var a=Math.floor(Math.random()*9)+1, b=Math.floor(Math.random()*9)+1; var ans=prompt('🧩 Puzzle: '+a+' + '+b+' = কত?'); if(parseInt(ans)===a+b){ alert('✅ ঠিক!'); sendToChatInput('🧩 [Puzzle] মিলাই ফেলছি! ✅'); } else { alert('❌ ভুল!'); } }
-
-// ===== PART 4: VIDEO SEND =====
-function sendVideoMsg(e){
-  var f=e.target.files[0]; if(!f) return;
-  if(f.size > 10*1024*1024){ alert('ভিডিওটা অনেক বড়! ১০MB এর নিচে দাও।'); return; }
-  var reader=new FileReader();
-  reader.onload=function(){ sendToChatInput('🎥 [ভিডিও পাঠিয়েছে] ▶️ ভিডিওটা দেখো!'); showVideoPreview(reader.result); };
-  reader.readAsDataURL(f); e.target.value='';
-}
-function showVideoPreview(url){
-  var div=document.createElement('div');
-  div.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#000;padding:10px;border-radius:16px;z-index:20000;text-align:center';
-  div.innerHTML='<video src="'+url+'" controls autoplay style="width:280px;max-height:320px;border-radius:12px"></video><br><button onclick="this.parentElement.remove()" style="margin-top:8px;padding:8px 18px;border:none;border-radius:8px;background:#ef4444;color:#fff">বন্ধ ✖</button>';
-  document.body.appendChild(div);
-}
-function recordVideo(){ alert('🔴 ক্যামেরা খুলছে...'); document.getElementById('video-input').setAttribute('capture','camcorder'); document.getElementById('video-input').click(); }
-</script>
-<!-- ===== Message Box e sudhu 1ta 3 Dot ===== -->
-<style>
-/* মেসেজ বক্সের ভিতরের ভিডিও বাটন লুকাও - ভিডিও ৩ ডটের ভিতরে থাকবে */
-#inside-video-btn { display:none !important; }
-/* ৩ ডট মেনু নিচ থেকে উপরে উঠবে - WhatsApp এর মতো */
-#three-dot-menu { top:auto !important; bottom:70px !important; right:10px !important; left:10px !important; width:auto !important; border-radius:20px 20px 10px 10px !important; }
-#three-dot-menu button { padding:13px 12px !important; font-size:16px !important; }
-</style>
-<script>
-// ভিডিও বাটনটা মেসেজ বক্স থেকে সরিয়ে দাও - শুধু ৩ ডট রাখো
-setInterval(function(){
-  var v = document.getElementById('inside-video-btn');
-  if(v) v.remove();
-}, 500);
-</script>
-<!-- FIX: WhatsApp style -->
-<style>
-#three-dot-btn,#pro-bar,#ultra-bar,#unique-bar,#inside-dot-btn{display:none!important}
-#three-dot-menu{top:auto!important;bottom:78px!important;right:10px!important;left:10px!important;width:auto!important;border-radius:20px!important}
-.wa-inbar{display:flex!important;align-items:center!important;gap:6px!important;padding:6px!important;background:#f0f2f5!important}
-.wa-inbar .wa-box{flex:1!important;display:flex!important;align-items:center!important;background:#fff!important;border-radius:25px!important;padding:0 8px!important}
-.wa-inbar .wa-box input{flex:1!important;border:none!important;outline:none!important;padding:12px 6px!important;font-size:15px!important;background:transparent!important}
-.wa-inbar .tool-btn{background:none!important;border:none!important;font-size:21px!important;padding:6px!important}
-.wa-send{width:48px!important;height:48px!important;border-radius:50%!important;background:#00a884!important;color:#fff!important;border:none!important;font-size:22px!important;flex-shrink:0!important}
-#wa-attach{display:none;position:fixed;bottom:78px;left:10px;right:10px;background:#fff;border-radius:18px;padding:12px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.25);gap:8px;justify-content:space-around}
-#wa-attach button{border:none;background:#f0f2f5;padding:12px 8px;border-radius:12px;font-size:14px;flex:1}
-#wa-longpress{display:none;background:#202c33;color:#fff;padding:10px;gap:8px;justify-content:space-around;border-radius:12px;margin:8px}
-#wa-longpress button{background:#2a3942;color:#fff;border:none;padding:9px 10px;border-radius:10px;font-size:13px}
-</style>
-<div id="wa-attach">
-<button onclick="waPick('img')">📷<br>Photo</button>
-<button onclick="waPick('vid')">🎥<br>Video</button>
-<button onclick="waPick('aud')">🎤<br>Audio</button>
-<button onclick="waPick('file')">📄<br>File</button>
-<button onclick="document.getElementById('wa-attach').style.display='none'" style="background:#ef4444;color:#fff">✖</button>
-</div>
-<input type="file" id="wa-file-img" accept="image/*" hidden>
-<input type="file" id="wa-file-vid" accept="video/*" hidden>
-<input type="file" id="wa-file-aud" accept="audio/*" hidden>
-<input type="file" id="wa-file-all" hidden>
-<script>
-(function(){
-var topIcons=document.querySelector('#room-view .top-icons');
-if(topIcons&&!document.getElementById('wa-dot')){var b=document.createElement('button');b.id='wa-dot';b.className='icon-btn';b.textContent='⋮';b.onclick=function(e){e.stopPropagation();toggleThreeDot()};topIcons.appendChild(b)}
-var chats=document.getElementById('tab-chats');
-if(chats&&!document.getElementById('wa-longpress')){var bar=document.createElement('div');bar.id='wa-longpress';bar.innerHTML='<button onclick="archiveChat()">📦 Archive</button><button onclick="muteChat()">🔇 Mute / 🔊 Unmute</button><button onclick="pinChat()">📌 Pin</button><button onclick="hideWALong()">✖</button>';chats.insertBefore(bar,chats.firstChild);window.hideWALong=function(){bar.style.display='none'};var timer=null;chats.addEventListener('touchstart',function(e){if(!e.target.closest('.chat-item'))return;timer=setTimeout(function(){bar.style.display='flex'},500)},{passive:true});chats.addEventListener('touchend',function(){clearTimeout(timer)})}
-function fixBar(){var bar=document.querySelector('#room-view .in-bar');if(!bar)return;if(bar.classList.contains('wa-inbar'))return;bar.classList.add('wa-inbar');bar.innerHTML='<div class="wa-box"><button class="tool-btn" onclick="el(\'emoji-bar\').classList.toggle(\'hide\')">😊</button><input type="text" id="msg-in" placeholder="Message" oninput="handleTyping();waCheck()" onkeypress="if(event.key===\'Enter\')sendMsg()"><button class="tool-btn" onclick="waToggleAttach()">📎</button><label class="tool-btn" style="cursor:pointer">📷<input type="file" accept="image/*" class="hide" onchange="sendImage(event)"></label></div><button class="wa-send" id="wa-send-btn" onclick="waSend()">🎤</button>'}
-window.waToggleAttach=function(){var m=document.getElementById('wa-attach');m.style.display=(m.style.display==='flex')?'none':'flex'};
-window.waCheck=function(){var v=document.getElementById('msg-in');var s=document.getElementById('wa-send-btn');if(s)s.textContent=(v&&v.value.trim())?'➤':'🎤'};
-window.waSend=function(){var v=document.getElementById('msg-in');if(v&&v.value.trim()){sendMsg()}else{toggleVoice()}waCheck()};
-window.waPick=function(kind){document.getElementById('wa-attach').style.display='none';if(kind==='img')document.getElementById('wa-file-img').click();if(kind==='vid')document.getElementById('wa-file-vid').click();if(kind==='aud')document.getElementById('wa-file-aud').click();if(kind==='file')document.getElementById('wa-file-all').click()};
-document.getElementById('wa-file-img').addEventListener('change',function(e){if(e.target.files[0])sendImage(e)});
-document.getElementById('wa-file-vid').addEventListener('change',function(e){if(e.target.files[0])sendVideoMsg(e)});
-setInterval(fixBar,800);
-})();
-</script>
-<script>
-setInterval(()=>{
-  let clipBtn = [...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='📎');
-  if(clipBtn && !clipBtn.dataset.fixed){
-    clipBtn.dataset.fixed='1';
-    clipBtn.onclick=(e)=>{
-      e.preventDefault();
-      let old=document.getElementById('wa-fun-box');
-      if(old){old.remove(); return;}
-      let box=document.createElement('div');
-      box.id='wa-fun-box';
-      box.style.cssText='position:fixed;bottom:70px;left:10px;right:10px;background:#fff;border-radius:20px;padding:12px;z-index:9999;max-height:50vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.3)';
-      box.innerHTML=`
-      <b style="color:#111">✨ মজার ফিচার</b><br><br>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#111">
-      <button onclick="openMissedCallPrank()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">⏰ মিসড কল প্র্যাংক</button>
-      <button onclick="openPuzzleLock()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🧩 পাজল লক</button>
-      <button onclick="toggleScreenshotAlert()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">👻 স্ক্রিনশট অ্যালার্ট</button>
-      <button onclick="showProfileViewers()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🕵️ কে প্রোফাইল দেখলো</button>
-      <button onclick="sendVideoMsg(event)" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🎥 ভিডিও পাঠাও</button>
-      <button onclick="startVideoRecord()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🔴 ভিডিও রেকর্ড</button>
-      <button onclick="openTimeCapsule()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🕰️ টাইম ক্যাপসুল</button>
-      <button onclick="openMood()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🎭 মুড</button>
-      <button onclick="rollDice()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🎲 Dice / Toss</button>
-      <button onclick="sendConfetti()" style="padding:12px;border:none;background:#f0f2f5;border-radius:12px">🎉 কনফেটি গিফট</button>
-      </div><button onclick="document.getElementById('wa-fun-box').remove()" style="width:100%;margin-top:10px;padding:10px;border:none;background:#ef4444;color:#fff;border-radius:12px">✖ বন্ধ করো</button>`;
-      document.body.appendChild(box);
-    }
-  }
-},1000);
-</script>
-<style>
-.in-bar{ display:flex !important; align-items:center !important; gap:4px !important; overflow-x:auto !important; }
-#back-send-btn{ width:46px !important; height:46px !important; min-width:46px !important; border-radius:50% !important; background:#00a884 !important; color:#fff !important; border:none !important; font-size:22px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
-</style>
-<script>
-setInterval(()=>{
-  let bar=document.querySelector('.in-bar');
-  if(!bar) return;
-  if(document.getElementById('back-send-btn')) return;
-  let b=document.createElement('button');
-  b.id='back-send-btn';
-  b.textContent='➤';
-  b.onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); };
-  bar.appendChild(b);
-},1000);
-</script>
-<style>
-#three-dot-btn,#inside-dot-btn,#wa-dot{display:none !important}
-.wa-send{ display:flex !important; }
-</style>
-<script>
-// সব ভাসা / বাড়তি ৩ ডট মেরে ফেলো, বার বার চেক করো
-setInterval(()=>{
-  ['three-dot-btn','inside-dot-btn','wa-dot'].forEach(id=>{
-    let e=document.getElementById(id); if(e) e.remove();
-  });
-  // উপরের হেডারে শুধু 📞 📹 রাখো, বাকি 🔒 ⏳ 🎨 ⋮ লুকাও
-  let tops=document.querySelectorAll('#room-view .top-icons button, #room-view .top-icons span');
-  tops.forEach(b=>{
-    let t=b.textContent.trim();
-    if(t==='🔒'||t==='⏳'||t==='🎨'||t==='⋮') b.style.display='none';
-  });
-  // নিচে সেন্ড বাটন না থাকলে বসাও
-  let bar=document.querySelector('#room-view .in-bar');
-  if(bar && !bar.querySelector('.wa-send')){
-    let s=document.createElement('button');
-    s.className='wa-send'; s.textContent='➤';
-    s.onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); };
-    bar.appendChild(s);
-  }
-},600);
-</script>
-<script>
-setInterval(()=>{
-  document.querySelectorAll('a,div,iframe').forEach(el=>{
-    if(el.textContent.includes('Powered by Netlify') || (el.src && el.src.includes('netlify'))){
-      el.style.display='none'; el.remove();
-    }
-  });
-},400);
-</script>
-<script>
-setInterval(()=>{
-  let bar=document.querySelector('#room-view .in-bar');
-  if(!bar || bar.dataset.fixed==='1') return;
-  bar.dataset.fixed='1';
-  bar.style.cssText='display:flex !important; align-items:center !important; gap:6px !important; padding:6px !important; background:#f0f2f5 !important;';
-  bar.innerHTML=`
-    <button class="tool-btn" onclick="document.getElementById('emoji-bar')?.classList.toggle('hide')" style="font-size:22px;background:none;border:none">😊</button>
-    <input type="text" id="msg-in" placeholder="Message" style="flex:1;padding:11px 14px;border-radius:25px;border:none;outline:none;font-size:15px;background:#fff" oninput="if(typeof handleTyping==='function') handleTyping();">
-    <button onclick="if(typeof voiceToText==='function') voiceToText(); else alert('ভয়েস চালু হচ্ছে...')" style="font-size:22px;background:none;border:none">🎙️</button>
-    <button onclick="document.getElementById('wa-attach').style.display='flex'" style="font-size:22px;background:none;border:none">📎</button>
-    <button onclick="if(typeof sendMsg==='function') sendMsg();" style="width:46px;height:46px;min-width:46px;border-radius:50%;background:#00a884;color:#fff;border:none;font-size:20px">➤</button>
-  `;
-},800);
-</script>
-<!-- ===== সব একসাথে - FINAL ===== -->
-<input type="file" id="my-pic" accept="image/*" hidden>
-<style>
-#room-view .in-bar{ display:flex !important; width:100% !important; box-sizing:border-box !important; gap:2px !important; padding:5px 4px !important; overflow:hidden !important; }
-#room-view .in-bar input{ flex:1 !important; min-width:0 !important; padding:10px 8px !important; font-size:14px !important; }
-#room-view .in-bar button{ flex-shrink:0 !important; padding:2px !important; font-size:20px !important; }
-#my-send2{ width:40px !important; height:40px !important; min-width:40px !important; border-radius:50% !important; background:#00a884 !important; color:#fff !important; border:none !important; font-size:18px !important; }
-#my-game-btn{ font-size:22px !important; background:none !important; border:none !important; }
-#my-game-menu{ display:none; position:fixed; top:60px; right:10px; width:240px; background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.25); z-index:99999; padding:8px; }
-#my-game-menu.open{ display:block !important; }
-#my-game-menu button{ width:100%; text-align:left; padding:11px; border:none; background:transparent; font-size:15px; }
-#my-chat-menu{ display:none; position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); width:260px; background:#fff; border-radius:18px; box-shadow:0 15px 40px rgba(0,0,0,.35); z-index:999999; padding:8px; }
-#my-chat-menu.open{ display:block !important; }
-#my-chat-menu button{ width:100%; text-align:left; padding:13px; border:none; background:transparent; font-size:16px; }
-#my-bg{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:999998; }
-#my-bg.open{ display:block !important; }
-</style>
-
-<div id="my-bg" onclick="closeChatMenu()"></div>
-<div id="my-chat-menu">
-  <div style="padding:10px; font-weight:700; border-bottom:1px solid #eee;">Chat</div>
-  <button onclick="doChatAction('pin')">📌 Pin Chat</button>
-  <button onclick="doChatAction('mute')">🔇 Mute</button>
-  <button onclick="doChatAction('archive')">🗄️ Archive</button>
-  <button onclick="closeChatMenu()" style="color:red;">✖️ বাদ দাও</button>
-</div>
-<div id="my-game-menu">
-  <button onclick="closeGameMenu(); if(typeof slotGame==='function') slotGame();">🎰 স্লট গেম</button>
-  <button onclick="closeGameMenu(); if(typeof rollDiceOrToss==='function') rollDiceOrToss();">🎲 Dice / Toss</button>
-  <button onclick="closeGameMenu(); if(typeof puzzleLock==='function') puzzleLock();">🧩 পাজল লক</button>
-  <button onclick="closeGameMenu(); if(typeof togetherSong==='function') togetherSong();">🎵 একসাথে গান</button>
-  <button onclick="closeGameMenu(); if(typeof sendConfettiGift==='function') sendConfettiGift();">🎉 কনফেটি গিফট</button>
-</div>
-
-<script>
-let myCurrentChat=null;
-function closeChatMenu(){ document.getElementById('my-chat-menu').classList.remove('open'); document.getElementById('my-bg').classList.remove('open'); }
-function closeGameMenu(){ document.getElementById('my-game-menu').classList.remove('open'); }
-function doChatAction(type){
-  if(!myCurrentChat) return;
-  if(type==='pin'){ document.querySelector('#list-view')?.prepend(myCurrentChat); alert('📌 Pin হইছে!'); }
-  if(type==='mute'){ myCurrentChat.style.opacity='0.6'; alert('🔇 Mute হইছে!'); }
-  if(type==='archive'){ myCurrentChat.style.display='none'; alert('🗄️ Archive হইছে!'); }
-  closeChatMenu();
-}
-setInterval(()=>{
-  // 1. নিচের বার - 😊 [Message] 🎙️ 📎 ➤
-  let bar=document.querySelector('#room-view .in-bar');
-  if(bar && !document.getElementById('my-send2')){
-    let b=document.createElement('button'); b.id='my-send2'; b.textContent='➤';
-    b.onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); };
-    bar.appendChild(b);
-  }
-  // 2. 📎 তে চাপ দিলে ছবি
-  if(bar){
-    let clip=[...bar.querySelectorAll('button')].find(x=>x.textContent.trim()==='📎');
-    if(clip && !clip.dataset.fixed){ clip.dataset.fixed='1'; clip.onclick=()=>{ let m=document.getElementById('wa-attach'); if(m && m.style.display!=='flex') m.style.display='flex'; else document.getElementById('my-pic').click(); }; }
-  }
-  // 3. উপরে 🎮 গেম বাটন
-  let tops=document.querySelector('#room-view .top-icons');
-  if(tops && !document.getElementById('my-game-btn')){
-    let g=document.createElement('button'); g.id='my-game-btn'; g.textContent='🎮';
-    g.onclick=(e)=>{ e.stopPropagation(); document.getElementById('my-game-menu').classList.toggle('open'); };
-    tops.appendChild(g);
-  }
-},800);
-// 4. Main Chat এ চেপে ধরলে Pin/Mute/Archive
-let pressTimer=null;
-document.addEventListener('touchstart',(e)=>{
-  let row=e.target.closest('#list-view .chat-item, #list-view .chat-row, #list-view .user-item');
-  if(!row) return;
-  pressTimer=setTimeout(()=>{ myCurrentChat=row; document.getElementById('my-chat-menu').classList.add('open'); document.getElementById('my-bg').classList.add('open'); },500);
-},{passive:true});
-document.addEventListener('touchend',()=>clearTimeout(pressTimer));
-document.addEventListener('click',(e)=>{ if(!e.target.closest('#my-game-menu') && !e.target.closest('#my-game-btn')) closeGameMenu(); });
-</script>
-<script>setInterval(()=>{ document.querySelectorAll('#my-send2').forEach((b,i)=>{ if(i>0) b.style.display='none'; }); },500);
-</script>
-<script>
-// ===== ১টা ➤ + ডাইরেক্ট ভয়েস - FINAL =====
-let myRecorder=null, myChunks=[], myRecording=false;
-
-setInterval(()=>{
-  // 1. ➤ ৪টা থেকে ১টা করো
-  let all=document.querySelectorAll('#my-send2');
-  for(let i=1;i<all.length;i++){ all[i].remove(); }
-
-  let bar=document.querySelector('#room-view .in-bar');
-  if(!bar) return;
-
-  // যদি ➤ না থাকে, ১টা বানাও
-  if(!document.getElementById('my-send2')){
-    let b=document.createElement('button');
-    b.id='my-send2'; b.textContent='➤';
-    b.style.cssText='width:40px !important; height:40px !important; min-width:40px !important; border-radius:50% !important; background:#00a884 !important; color:#fff !important; border:none !important; font-size:18px !important;';
-    b.onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); };
-    bar.appendChild(b);
-  }
-
-  // 2. 🎙️ ডাইরেক্ট ভয়েস
-  let mic=[...bar.querySelectorAll('button')].find(x=>x.textContent.trim()==='🎙️' || x.textContent.trim()==='🔴');
-  if(mic && !mic.dataset.directFixed){
-    mic.dataset.directFixed='1';
-    mic.onclick=async()=>{
-      if(!myRecording){
-        try{
-          let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-          myRecorder=new MediaRecorder(stream); myChunks=[];
-          myRecorder.ondataavailable=e=>myChunks.push(e.data);
-          myRecorder.onstop=()=>{
-            let blob=new Blob(myChunks,{type:'audio/webm'});
-            let url=URL.createObjectURL(blob);
-            let chat=document.querySelector('#room-view .msgs, #room-view .chat-box, #room-view .messages');
-            if(chat){
-              let d=document.createElement('div');
-              d.style.cssText='text-align:right; margin:8px;';
-              d.innerHTML=`<div style="display:inline-block; background:#dcf8c6; padding:8px 12px; border-radius:16px;">🎙️ ভয়েস মেসেজ<br><audio controls src="${url}" style="width:200px;"></audio></div>`;
-              chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
-            }
-            alert('ভয়েস পাঠায় দিছি! ✅');
-          };
-          myRecorder.start(); myRecording=true; mic.textContent='🔴';
-          alert('রেকর্ড হচ্ছে... 🔴\nশেষ হলে আবার 🔴 তে চাপ দাও');
-        }catch(e){ alert('মাইক পারমিশন দাও - Allow চাপ দাও'); }
-      } else {
-        myRecorder.stop(); myRecording=false; mic.textContent='🎙️';
-        myRecorder.stream.getTracks().forEach(t=>t.stop());
-      }
-    };
-  }
-},300);
-</script>
-  <script>
-setInterval(()=>{
-  let bar=document.querySelector('#room-view .in-bar');
-  if(!bar) return;
-  // বার এর ভিতরে ➤ লেখা যত বাটন আছে সব খুঁজো
-  let all=[...bar.querySelectorAll('button')].filter(b=>{
-    let t=b.textContent.trim();
-    return t==='➤' || t==='➢' || t==='>' || t.includes('➤');
-  });
-  // প্রথমটা রেখে বাকি সব কেটে দাও
-  for(let i=1;i<all.length;i++){ all[i].remove(); }
-  // ১টা ➤ কে সুন্দর করো
-  if(all[0]){
-    all[0].id='my-send2';
-    all[0].style.cssText='width:40px !important; height:40px !important; min-width:40px !important; border-radius:50% !important; background:#00a884 !important; color:#fff !important; border:none !important; font-size:18px !important; flex-shrink:0 !important;';
-    if(!all[0].dataset.fixed){ all[0].dataset.fixed='1'; all[0].onclick=()=>{ if(typeof sendMsg==='function') sendMsg(); }; }
-  }
-},300);
-  </script>
 </body>
 </html>
