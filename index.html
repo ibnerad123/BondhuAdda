@@ -244,6 +244,20 @@ input,textarea{font:inherit;color:inherit}
 .ludo-board-wrap svg.ludo-tokens{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .ludo-dice{will-change:transform}
 .ludo-dice.spin{animation:diceShake .38s ease-in-out infinite!important}
+/* ===== Ludo King look ===== */
+#ludoScreen{background-color:#0a1d5e!important;background-image:radial-gradient(ellipse at 50% -10%,rgba(96,165,250,.45),transparent 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 2l20 20-20 20L2 22z' fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.5'/%3E%3Ccircle cx='22' cy='22' r='2.2' fill='%23ffffff' fill-opacity='.11'/%3E%3C/svg%3E"),linear-gradient(180deg,#10307f 0%,#08174d 100%)!important}
+.ludo-cards{width:100%;max-width:430px;display:flex;justify-content:space-between;gap:8px;flex:none}
+.lcard{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:14px;background:rgba(6,16,60,.78);border:2px solid var(--c,#fff);color:#fff;transition:box-shadow .2s,transform .2s,border-color .2s}
+.lcard .lc-av{flex:none;border-radius:50%;padding:2px;background:var(--c,#fff);display:grid}
+.lcard .lc-info{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.lcard .lc-info b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .lc-info small{font-size:10.5px;color:#fde68a;white-space:nowrap}
+.lcard.act{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.5),0 0 22px #facc15,inset 0 0 12px rgba(250,204,21,.3);animation:lcGlow 1s ease-in-out infinite alternate;transform:scale(1.03)}
+@keyframes lcGlow{from{box-shadow:0 0 0 2px rgba(250,204,21,.35),0 0 12px #facc15,inset 0 0 8px rgba(250,204,21,.2)}to{box-shadow:0 0 0 3px rgba(250,204,21,.7),0 0 28px #fde047,inset 0 0 14px rgba(250,204,21,.4)}}
+.lcard.empty{opacity:.45}
+.lcard.off{visibility:hidden}
+.ludo-tok.movable .pin-in{animation:pinBob .55s ease-in-out infinite}
+@keyframes pinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.12px)}}
 </style>
 <link rel="manifest" id="pwaManifest">
 <script>
@@ -2041,7 +2055,7 @@ function cleanupGroupCall() {
 const LUDO_COLORS = ['#ef4444', '#22c55e', '#eab308', '#3b82f6'];
 const LUDO_NAMES = ['Red', 'Green', 'Yellow', 'Blue'];
 // Standard 52-cell clockwise outer loop coordinates [col, row] on 15x15 grid
-const LUDO_PATH = [
+const LUDO_PATH0 = [
   [1,6],[2,6],[3,6],[4,6],[5,6],
   [6,5],[6,4],[6,3],[6,2],[6,1],[6,0],
   [7,0],[8,0],
@@ -2057,19 +2071,49 @@ const LUDO_PATH = [
 ];
 const LUDO_START = [0, 13, 26, 39];
 const LUDO_SAFE_GLOBAL = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
-const LUDO_HOME_LANE = [
+const LUDO_HOME_LANE0 = [
   [[1,7],[2,7],[3,7],[4,7],[5,7]],
   [[7,1],[7,2],[7,3],[7,4],[7,5]],
   [[13,7],[12,7],[11,7],[10,7],[9,7]],
   [[7,13],[7,12],[7,11],[7,10],[7,9]]
 ];
-const LUDO_BASE = [
+const LUDO_BASE0 = [
   [[1.8,1.8],[4.2,1.8],[1.8,4.2],[4.2,4.2]],     // Red (top-left)
   [[10.8,1.8],[13.2,1.8],[10.8,4.2],[13.2,4.2]], // Green (top-right)
   [[10.8,10.8],[13.2,10.8],[10.8,13.2],[13.2,13.2]], // Yellow (bottom-right)
   [[1.8,10.8],[4.2,10.8],[1.8,13.2],[4.2,13.2]]  // Blue (bottom-left)
 ];
-const LUDO_HOME_CENTER = [[6.6,7.5],[7.5,6.6],[8.4,7.5],[7.5,8.4]];
+const LUDO_HOME_CENTER0 = [[6.6,7.5],[7.5,6.6],[8.4,7.5],[7.5,8.4]];
+// Board rotated 90° clockwise: Top-Left BLUE, Top-Right RED, Bottom-Right GREEN, Bottom-Left YELLOW
+const ludoRC = ([c, r]) => [14 - r, c];
+const ludoRP = ([x, y]) => [15 - y, x];
+const LUDO_PATH = LUDO_PATH0.map(ludoRC);
+const LUDO_HOME_LANE = LUDO_HOME_LANE0.map(l => l.map(ludoRC));
+const LUDO_BASE = LUDO_BASE0.map(a => a.map(ludoRP));
+const LUDO_HOME_CENTER = LUDO_HOME_CENTER0.map(ludoRP);
+const LUDO_KEYS = ['red', 'green', 'yellow', 'blue'];
+// Firestore cannot store arrays inside arrays → players = MAP by color, tokens = flat pos_<color>_<n> number fields
+function ludoPlayersMap(list) {
+  const m = {};
+  (list || []).forEach((p, i) => { m[LUDO_KEYS[p.color]] = { uid: String(p.uid), name: String(p.name || 'Player'), color: p.color, seat: p.seat ?? i, isBot: !!p.isBot, voicePeerId: String(p.voicePeerId || '') }; });
+  return m;
+}
+function ludoFromDoc(d) {
+  const raw = d.players || {};
+  const list = (Array.isArray(raw) ? raw : Object.values(raw)).filter(Boolean).map(p => ({ ...p }));
+  list.sort((a, b) => (a.seat ?? a.color) - (b.seat ?? b.color));
+  const tokens = list.map(p => [0, 1, 2, 3].map(t => { const v = d[`pos_${LUDO_KEYS[p.color]}_${t}`]; return typeof v === 'number' ? v : -1; }));
+  return { ...d, players: list, tokens };
+}
+function ludoPatchForDoc(next) {
+  const out = {}, st = Ludo.state || {};
+  Object.keys(next).forEach(k => {
+    if (k === 'tokens') (next.tokens || []).forEach((arr, si) => { const p = st.players?.[si]; if (!p) return; arr.forEach((v, ti) => { out[`pos_${LUDO_KEYS[p.color]}_${ti}`] = v; }); });
+    else if (k === 'players') out.players = ludoPlayersMap(next.players);
+    else out[k] = next[k];
+  });
+  return out;
+}
 const LUDO_QUICK = ['Good Luck!', '😂', '😡 কাটা খাইছো', 'আবার চাল দে'];
 
 const Ludo = {
@@ -2186,19 +2230,35 @@ function ludoStartBotGame(count) {
   Ludo.msgs = [{ sender: 'BondhuAdda', text: 'Good Luck! 🎲', color: '#22d3ee', uid: 'sys', ts: Date.now() }];
   renderLudo();
 }
+function ludoStartBot1v1() {
+  ludoLeave();
+  Ludo.mode = 'bot'; Ludo.mySeat = 0; Ludo.winnerShown = false;
+  const players = [
+    { uid: S.uid, name: me().name || 'You', color: 0, isBot: false, voicePeerId: '' },   // Me = RED
+    { uid: 'bot_1', name: 'Bot', color: 2, isBot: true, voicePeerId: '' }                // Bot = YELLOW
+  ];
+  Ludo.state = {
+    code: 'BOT', status: 'playing', gameMode: 'solo', oneVsBot: true, maxPlayers: 2, players,
+    tokens: players.map(() => [-1, -1, -1, -1]),
+    turn: 0, dice: 6, rolled: false, winner: null, lastText: 'You = Red 🔴 vs Bot = Yellow 🟡 — tap dice to roll!'
+  };
+  Ludo.msgs = [{ sender: 'BondhuAdda', text: 'Good Luck! 🎲', color: '#22d3ee', uid: 'sys', ts: Date.now() }];
+  renderLudo();
+}
 async function ludoCreateRoom(count) {
   if (!S.uid) { toast('Please login first'); return; }
   ludoLeave();
   const gameMode = Ludo.lobbyMode === 'team' ? 'team' : 'solo';
   const maxPlayers = gameMode === 'team' ? 4 : (Number(count) || 4);
   const roomCode = ludoGenCode();
+  const hostName = String(me().name || 'Player');
   const data = {
     roomCode,
     code: roomCode,
     hostId: String(S.uid),
-    hostName: String(me().name || 'Player'),
-    players: [{ uid: String(S.uid), name: String(me().name || 'Player'), color: 0 }],
-    tokens: [[-1, -1, -1, -1]],
+    hostName,
+    players: { red: { uid: String(S.uid), name: hostName, color: 0, seat: 0, isBot: false, voicePeerId: '' } },
+    pos_red_0: -1, pos_red_1: -1, pos_red_2: -1, pos_red_3: -1,
     turn: 0,
     dice: 6,
     rolled: false,
@@ -2230,7 +2290,7 @@ async function ludoJoinRoom(rawCode) {
     const ref = doc(db, 'ludoGames', code);
     const snap = await getDoc(ref);
     if (!snap.exists()) return toast('Room not found');
-    const d = snap.data();
+    const d = ludoFromDoc(snap.data());
     const existingIdx = (d.players || []).findIndex(p => p.uid === S.uid);
     if (existingIdx >= 0) {
       Ludo.mode = 'online'; Ludo.roomId = code; Ludo.mySeat = existingIdx; Ludo.winnerShown = false;
@@ -2240,11 +2300,16 @@ async function ludoJoinRoom(rawCode) {
     if (d.status === 'finished') return toast('This game already finished');
     const usedColors = new Set((d.players || []).map(p => p.color));
     let color = 0; while (usedColors.has(color) && color < 4) color++;
-    const players = [...(d.players || []), { uid: S.uid, name: me().name || 'Player', color, isBot: false, voicePeerId: '' }];
-    const tokens = [...(d.tokens || []), [-1, -1, -1, -1]];
-    const status = players.length >= 2 ? 'playing' : 'waiting';
-    await updateDoc(ref, { players, tokens, status, lastText: `${me().name || 'Player'} joined!` });
-    Ludo.mode = 'online'; Ludo.roomId = code; Ludo.mySeat = players.length - 1; Ludo.winnerShown = false;
+    const seat = (d.players || []).length;
+    const nm = String(me().name || 'Player');
+    const status = seat + 1 >= 2 ? 'playing' : 'waiting';
+    const key = LUDO_KEYS[color];
+    await updateDoc(ref, {
+      [`players.${key}`]: { uid: String(S.uid), name: nm, color, seat, isBot: false, voicePeerId: '' },
+      [`pos_${key}_0`]: -1, [`pos_${key}_1`]: -1, [`pos_${key}_2`]: -1, [`pos_${key}_3`]: -1,
+      status, lastText: `${nm} joined!`
+    });
+    Ludo.mode = 'online'; Ludo.roomId = code; Ludo.mySeat = seat; Ludo.winnerShown = false;
     ludoSubscribeRoom(code);
     toast(`Joined room ${code}`);
   } catch (e) { onErr(e); toast('Could not join room'); }
@@ -2254,7 +2319,7 @@ function ludoSubscribeRoom(code) {
   $('#ludoInviteBtn')?.classList.remove('hidden');
   Ludo.unsub = onSnapshot(doc(db, 'ludoGames', code), snap => {
     if (!snap.exists()) { toast('Ludo room closed'); ludoLeave(); renderLudo(); return; }
-    Ludo.state = snap.data();
+    Ludo.state = ludoFromDoc(snap.data());
     const idx = (Ludo.state.players || []).findIndex(p => p.uid === S.uid);
     if (idx >= 0) Ludo.mySeat = idx;
     if (Ludo.voiceOn) ludoSyncVoicePeers();
@@ -2268,7 +2333,7 @@ function ludoSubscribeRoom(code) {
 }
 async function ludoCommitState(next) {
   if (Ludo.mode === 'online' && Ludo.roomId) {
-    try { await updateDoc(doc(db, 'ludoGames', Ludo.roomId), next); } catch (e) { onErr(e); }
+    try { await updateDoc(doc(db, 'ludoGames', Ludo.roomId), ludoPatchForDoc(next)); } catch (e) { onErr(e); }
   } else {
     Ludo.state = { ...Ludo.state, ...next };
     renderLudo();
@@ -2394,7 +2459,7 @@ function ludoMaybeBotPlay() {
         Ludo.botTimer = setTimeout(() => ludoMoveToken(best), 500);
       }
     }
-  }, 650);
+  }, st.oneVsBot ? 1000 : 650);
 }
 function ludoShowFX(text, color = '#fff') {
   const wrap = $('.ludo-board-wrap'); if (!wrap) return;
@@ -2420,7 +2485,7 @@ function ludoShowWinner(w) {
   const col = LUDO_COLORS[w.color || 0];
   modal(`<div class="text-center py-2">
     <div style="font-size:56px;line-height:1">🏆</div>
-    <h3 class="text-2xl font-extrabold grad-text mt-2">YOU WIN! ${esc(w.name)}</h3>
+    <h3 class="text-2xl font-extrabold grad-text mt-2">${(!w.team && w.uid && w.uid !== S.uid) ? esc(w.name) + ' WINS!' : 'YOU WIN! ' + esc(w.name)}</h3>
     <div class="inline-flex items-center gap-2 mt-2 px-3 py-1 rounded-full text-sm font-bold text-white" style="background:${col}">${w.team ? `${ludoTeamLabel(w.team)} Champions (8/8)` : `${LUDO_NAMES[w.color || 0]} Champion`}</div>
     <div class="flex gap-2 mt-5">
       <button class="btn btn-ghost flex-1" data-act="closeModal">Stay</button>
@@ -2493,8 +2558,8 @@ async function ludoToggleVoice() {
   if (Ludo.voiceOn) {
     ludoStopVoice();
     if (Ludo.state && Ludo.mySeat >= 0) {
-      const players = Ludo.state.players.map((p, i) => i === Ludo.mySeat ? { ...p, voicePeerId: '' } : p);
-      updateDoc(doc(db, 'ludoGames', Ludo.roomId), { players }).catch(() => {});
+      const mp = Ludo.state.players[Ludo.mySeat];
+      if (mp) updateDoc(doc(db, 'ludoGames', Ludo.roomId), { [`players.${LUDO_KEYS[mp.color]}.voicePeerId`]: '' }).catch(() => {});
     }
     return;
   }
@@ -2504,49 +2569,62 @@ async function ludoToggleVoice() {
     Ludo.voiceOn = true;
     const btn = $('#ludoVoiceBtn');
     if (btn) { btn.classList.add('ludo-voice-on'); btn.innerHTML = `${I('mic', 'w-4 h-4')}<span>ON</span>`; icons(); }
-    const players = Ludo.state.players.map((p, i) => i === Ludo.mySeat ? { ...p, voicePeerId: S.peerId } : p);
-    await updateDoc(doc(db, 'ludoGames', Ludo.roomId), { players }).catch(() => {});
+    const mp = Ludo.state.players[Ludo.mySeat];
+    if (mp) await updateDoc(doc(db, 'ludoGames', Ludo.roomId), { [`players.${LUDO_KEYS[mp.color]}.voicePeerId`]: S.peerId }).catch(() => {});
     ludoSyncVoicePeers();
   } catch (e) { toast('Allow microphone access for Voice Chat'); }
+}
+function ludoStarPts(cx, cy, R, r) {
+  const p = [];
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; p.push(`${(cx + rad * Math.cos(a)).toFixed(3)},${(cy + rad * Math.sin(a)).toFixed(3)}`); }
+  return p.join(' ');
 }
 function buildLudoStaticBoardSVG() {
   let g = `<svg class="ludo-static" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg"><defs>
     <filter id="starGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>`;
-  g += `<rect width="15" height="15" fill="#0b0e1c"/>`;
-  const yards = [[0,0,LUDO_COLORS[0]],[9,0,LUDO_COLORS[1]],[9,9,LUDO_COLORS[2]],[0,9,LUDO_COLORS[3]]];
-  yards.forEach(([x,y,c]) => {
-    g += `<rect x="${x}" y="${y}" width="6" height="6" fill="${c}"/>`;
-    g += `<rect x="${x+.8}" y="${y+.8}" width="4.4" height="4.4" rx=".5" fill="#fff"/>`;
+  g += `<rect width="15" height="15" fill="#0b1f5c"/>`;
+  // corners: Top-Left BLUE, Top-Right RED, Bottom-Right GREEN, Bottom-Left YELLOW
+  const yards = [[9,0,0],[9,9,1],[0,9,2],[0,0,3]];
+  yards.forEach(([x,y,ci]) => {
+    const c = LUDO_COLORS[ci];
+    g += `<g data-c="${ci}" data-k="yard"><rect x="${x}" y="${y}" width="6" height="6" fill="${c}"/>`;
+    g += `<rect x="${x+.8}" y="${y+.8}" width="4.4" height="4.4" rx=".6" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width=".05"/>`;
+    LUDO_BASE[ci].forEach(([bx,by]) => {
+      g += `<circle cx="${bx}" cy="${by}" r=".62" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width=".07"/>`;
+      g += `<circle cx="${bx}" cy="${by}" r=".34" fill="rgba(255,255,255,.22)"/>`;
+    });
+    g += `</g>`;
   });
-  LUDO_BASE.forEach((arr, ci) => arr.forEach(([bx,by]) => {
-    g += `<circle cx="${bx}" cy="${by}" r=".58" fill="${LUDO_COLORS[ci]}" opacity=".22" stroke="${LUDO_COLORS[ci]}" stroke-width=".1"/>`;
-  }));
   LUDO_PATH.forEach(([x,y], i) => {
     let fill = '#fff';
+    const isStart = i === 0 || i === 13 || i === 26 || i === 39;
     if (i === 0) fill = LUDO_COLORS[0];
     else if (i === 13) fill = LUDO_COLORS[1];
     else if (i === 26) fill = LUDO_COLORS[2];
     else if (i === 39) fill = LUDO_COLORS[3];
-    g += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}" stroke="#cbd5e1" stroke-width=".06"/>`;
+    g += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}" stroke="#94a3b8" stroke-width=".06"/>`;
     if (LUDO_SAFE_GLOBAL.has(i)) {
-      const sc = [0,13,26,39].includes(i) ? '#fef08a' : '#f59e0b';
-      g += `<text x="${x+.5}" y="${y+.74}" text-anchor="middle" font-size=".72" fill="${sc}" filter="url(#starGlow)">★</text>`;
+      g += `<polygon points="${ludoStarPts(x + .5, y + .53, .36, .15)}" fill="${isStart ? '#ffffff' : '#fbbf24'}" stroke="${isStart ? 'rgba(0,0,0,.35)' : '#b45309'}" stroke-width=".04" stroke-linejoin="round"/>`;
     }
   });
-  LUDO_HOME_LANE.forEach((lane, ci) => lane.forEach(([x,y]) => {
-    g += `<rect x="${x}" y="${y}" width="1" height="1" fill="${LUDO_COLORS[ci]}" stroke="#fff" stroke-width=".06"/>`;
-  }));
-  g += `<polygon points="6,6 9,6 7.5,7.5" fill="${LUDO_COLORS[1]}"/>`;
-  g += `<polygon points="9,6 9,9 7.5,7.5" fill="${LUDO_COLORS[2]}"/>`;
-  g += `<polygon points="6,9 9,9 7.5,7.5" fill="${LUDO_COLORS[3]}"/>`;
-  g += `<polygon points="6,6 6,9 7.5,7.5" fill="${LUDO_COLORS[0]}"/>`;
+  LUDO_HOME_LANE.forEach((lane, ci) => {
+    g += `<g data-c="${ci}" data-k="lane">`;
+    lane.forEach(([x,y]) => { g += `<rect x="${x}" y="${y}" width="1" height="1" fill="${LUDO_COLORS[ci]}" stroke="#fff" stroke-width=".06"/>`; });
+    g += `</g>`;
+  });
+  // center: 4 colour triangles (colour matches the home lane that leads into it)
+  const tri = (ci, pts) => `<polygon data-c="${ci}" data-k="tri" points="${pts.map(ludoRP).map(p => p.join(',')).join(' ')}" fill="${LUDO_COLORS[ci]}" stroke="#fff" stroke-width=".05"/>`;
+  g += tri(1, [[6,6],[9,6],[7.5,7.5]]);
+  g += tri(2, [[9,6],[9,9],[7.5,7.5]]);
+  g += tri(3, [[6,9],[9,9],[7.5,7.5]]);
+  g += tri(0, [[6,6],[6,9],[7.5,7.5]]);
   g += `</svg>`;
   return g;
 }
 function buildLudoTokensInner(st) {
   let g = `<defs>
-    ${LUDO_COLORS.map((c, ci) => `<radialGradient id="tokG${ci}" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/><stop offset="35%" stop-color="${c}"/><stop offset="100%" stop-color="#0f172a" stop-opacity=".75"/></radialGradient>`).join('')}
+    ${LUDO_COLORS.map((c, ci) => `<radialGradient id="tokG${ci}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="40%" stop-color="${c}"/><stop offset="100%" stop-color="${c}" stop-opacity="1"/></radialGradient>`).join('')}
   </defs>`;
   const moverSeat = ludoActiveMover(st, st.turn);
   const movable = (st.rolled && st.turn === Ludo.mySeat && !st.winner) ? new Set(ludoMovableTokens(st, moverSeat, st.dice)) : new Set();
@@ -2560,16 +2638,40 @@ function buildLudoTokensInner(st) {
   });
   Object.values(buckets).forEach(list => {
     list.forEach((tk, k) => {
-      const off = list.length > 1 ? (k - (list.length - 1) / 2) * 0.14 : 0;
+      const off = list.length > 1 ? (k - (list.length - 1) / 2) * 0.16 : 0;
       const cx = tk.bx + off, cy = tk.by + (list.length > 1 && k % 2 ? 0.08 : 0);
       g += `<g class="ludo-tok ${tk.mv ? 'movable' : ''}" data-act="${tk.mv ? 'ludoMove' : 'noop'}" data-ti="${tk.ti}">`;
       if (tk.mv) g += `<circle class="tok-ring" cx="${cx}" cy="${cy}" r=".46" fill="none" stroke="#0f172a" stroke-width=".18"/>`;
-      g += `<circle cx="${cx}" cy="${cy}" r=".36" fill="url(#tokG${tk.color})" stroke="#fff" stroke-width=".09"/>`;
-      g += `<circle cx="${cx-.09}" cy="${cy-.1}" r=".1" fill="#fff" opacity=".8"/>`;
-      g += `</g>`;
+      g += `<g transform="translate(${cx} ${cy})"><g class="pin-in">`;
+      g += `<ellipse cx="0" cy=".43" rx=".23" ry=".07" fill="rgba(0,0,0,.4)"/>`;
+      g += `<path d="M0 .42 C-.08 .3 -.31 .12 -.31 -.13 A.31 .31 0 0 1 .31 -.13 C.31 .12 .08 .3 0 .42 Z" fill="url(#tokG${tk.color})" stroke="rgba(0,0,0,.55)" stroke-width=".045" stroke-linejoin="round"/>`;
+      g += `<circle cx="0" cy="-.13" r=".14" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".025"/>`;
+      g += `<circle cx="-.13" cy="-.25" r=".05" fill="#fff" opacity=".7"/>`;
+      g += `<circle cx="0" cy="0" r=".5" fill="transparent"/>`;
+      g += `</g></g></g>`;
     });
   });
   return g;
+}
+function ludoRenderCards(st) {
+  const present = new Map((st.players || []).map((p, i) => [p.color, { p, i }]));
+  const card = ci => {
+    const hit = present.get(ci);
+    const col = LUDO_COLORS[ci];
+    if (!hit) {
+      if (st.oneVsBot) return `<div class="lcard off" style="--c:${col}"></div>`;
+      return `<div class="lcard empty" style="--c:${col}"><div class="lc-av">${av({ name: '?' }, 36)}</div><div class="lc-info"><b>Waiting…</b><small>${LUDO_NAMES[ci]}</small></div></div>`;
+    }
+    const { p, i } = hit;
+    const u = S.users.get(p.uid) || { name: p.name, avatar: '' };
+    const face = p.isBot ? { name: '🤖', avatar: '' } : { name: p.name, avatar: u.avatar || '' };
+    const act = i === st.turn && !st.winner;
+    return `<div class="lcard ${act ? 'act' : ''}" style="--c:${col}"><div class="lc-av">${av(face, 36)}</div><div class="lc-info"><b>${esc(p.name)}</b><small>Lv ${Number(u.level) || 1} · 🪙 ${Number(u.coins) >= 0 && u.coins !== undefined ? Number(u.coins) : 1000}</small></div></div>`;
+  };
+  const top = `${card(3)}${card(0)}`, bot = `${card(2)}${card(1)}`;
+  const tEl = $('#ludoCardsTop'), bEl = $('#ludoCardsBot');
+  if (tEl && tEl.dataset.sig !== top) { tEl.innerHTML = top; tEl.dataset.sig = top; }
+  if (bEl && bEl.dataset.sig !== bot) { bEl.innerHTML = bot; bEl.dataset.sig = bot; }
 }
 function renderLudo() {
   const body = $('#ludoBody'); if (!body) return;
@@ -2595,6 +2697,7 @@ function renderLudo() {
           ${[2,3,4].map(n => `<button class="tab ${Ludo.lobbyCount === n ? 'on' : ''}" data-act="ludoCount" data-n="${n}">${n} Players</button>`).join('')}
         </div>
       </div>` : ''}
+      <button class="btn btn-grad w-full" data-act="ludoPlayBot1v1" style="padding:18px 14px;font-size:18px;font-weight:800;border-radius:20px;box-shadow:0 10px 28px rgba(236,72,153,.45)">🤖 Play vs Bot (1 vs 1)</button>
       <button class="btn btn-grad w-full" data-act="ludoPlayBot">${I('bot', 'w-5 h-5')}Play with Bot</button>
       <button class="btn btn-ghost w-full" data-act="ludoCreateRoom">${I('users', 'w-5 h-5')}Create Online Room</button>
       <div class="flex gap-2 pt-1">
@@ -2607,16 +2710,18 @@ function renderLudo() {
   const st = Ludo.state;
   const curP = st.players[st.turn] || st.players[0];
   const myTurn = st.turn === Ludo.mySeat && !st.winner && !(st.status === 'waiting' && st.players.length < 2);
-  $('#ludoSub').textContent = Ludo.mode === 'online' ? `Room: ${st.code} · ${st.players.length}/${st.maxPlayers} players` : `Bot Match · ${st.players.length} players`;
+  $('#ludoSub').textContent = Ludo.mode === 'online' ? `Room: ${st.code} · ${st.players.length}/${st.maxPlayers} players` : (st.oneVsBot ? 'You vs Bot · 1 vs 1' : `Bot Match · ${st.players.length} players`);
 
   // Mount game shell ONCE — never tear down the board or chat on dice rolls / moves!
   if (!$('#ludoBoardWrap')) {
     body.innerHTML = `
       <div id="ludoTeamSlot"></div>
+      <div id="ludoCardsTop" class="ludo-cards"></div>
       <div id="ludoBoardWrap" class="ludo-board-wrap">
         ${buildLudoStaticBoardSVG()}
         <svg id="ludoTokensLayer" class="ludo-tokens" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
+      <div id="ludoCardsBot" class="ludo-cards"></div>
       <div class="ludo-ctrl glass">
         <div class="flex-1 min-w-0">
           <div id="ludoPlayersRow" class="flex flex-wrap gap-1 mb-1"></div>
@@ -2649,7 +2754,14 @@ function renderLudo() {
   const tokLayer = $('#ludoTokensLayer');
   if (tokLayer) tokLayer.innerHTML = buildLudoTokensInner(st);
   const pRow = $('#ludoPlayersRow');
-  if (pRow) pRow.innerHTML = (st.players || []).map((p, i) => `<span class="ludo-pcard ${i === st.turn ? 'act' : ''}"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[p.color]};flex:none"></span><span class="trunc" style="max-width:72px">${esc(p.name)}</span></span>`).join('');
+  if (pRow) pRow.innerHTML = '';
+  ludoRenderCards(st);
+  const presentC = new Set((st.players || []).map(p => p.color));
+  $$('#ludoBoardWrap [data-c]').forEach(el => {
+    const hide = !!st.oneVsBot && !presentC.has(+el.dataset.c);
+    if (el.dataset.k === 'yard') el.style.display = hide ? 'none' : '';
+    else el.style.opacity = hide ? '.15' : '';
+  });
   const lt = $('#ludoLastText');
   if (lt) lt.textContent = st.lastText || (myTurn ? 'Your turn — tap dice!' : `${curP?.name || ''}'s turn`);
   const dBtn = $('#ludoDice');
@@ -2892,6 +3004,7 @@ const A = {
   ludoMode(d) { Ludo.lobbyMode = d.m === 'team' ? 'team' : 'solo'; if (Ludo.lobbyMode === 'team') Ludo.lobbyCount = 4; renderLudo(); },
   ludoCount(d) { Ludo.lobbyCount = +d.n || 4; renderLudo(); },
   ludoPlayBot() { ludoStartBotGame(Ludo.lobbyCount); },
+  ludoPlayBot1v1() { ludoStartBot1v1(); },
   ludoCreateRoom() { ludoCreateRoom(Ludo.lobbyCount); },
   ludoJoinRoom() { ludoJoinRoom($('#ludoCodeInp')?.value); },
   ludoRoll() { ludoRollDice(); },
@@ -2899,7 +3012,7 @@ const A = {
   ludoQuick(d) { ludoSendChat(d.q); },
   ludoInvite() { ludoInviteModal(); },
   ludoToggleVoice() { ludoToggleVoice(); },
-  ludoPlayAgain(d, t) { t.closest('.overlay')?.close(); if (Ludo.mode === 'bot') ludoStartBotGame(Ludo.lobbyCount); else ludoCreateRoom(Ludo.state?.maxPlayers || Ludo.lobbyCount); },
+  ludoPlayAgain(d, t) { t.closest('.overlay')?.close(); if (Ludo.mode === 'bot') { if (Ludo.state?.oneVsBot) ludoStartBot1v1(); else ludoStartBotGame(Ludo.lobbyCount); } else ludoCreateRoom(Ludo.state?.maxPlayers || Ludo.lobbyCount); },
   noop() {}
 };
 document.addEventListener('click', e => {
