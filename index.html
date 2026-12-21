@@ -98,7 +98,7 @@ input,textarea{font:inherit;color:inherit}
 .popmenu .mi{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:11px;text-align:left;font-size:14px}
 .popmenu .mi:hover{background:var(--glass2)}.popmenu .mi svg{width:18px;height:18px;color:var(--tx2)}
 .rxbar{display:flex;gap:2px;padding:4px 4px 6px}.rxbar button{font-size:22px;width:36px;height:36px;border-radius:50%;transition:.15s}.rxbar button:hover{background:var(--glass2);transform:scale(1.2)}
-.overlay{position:fixed;inset:0;z-index:70;background:rgba(2,2,10,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .15s}
+.overlay{position:fixed;inset:0;z-index:92;background:rgba(2,2,10,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .15s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .modal{width:100%;max-width:440px;max-height:90dvh;overflow:auto;border-radius:26px;padding:20px;animation:pop .2s}
 .modal.wide{max-width:520px}
@@ -2205,6 +2205,7 @@ function openLudoScreen() {
 function closeLudoScreen() {
   Ludo.open = false;
   ludoLeave();
+  $$('.ludo-inv-ov').forEach(x => x.close());
   $('#ludoScreen').classList.remove('on');
 }
 function ludoStartBotGame(count) {
@@ -2509,18 +2510,23 @@ function ludoRenderMsgs() {
   box.scrollTop = box.scrollHeight;
 }
 function ludoInviteModal() {
-  if (!Ludo.roomId) return toast('Create or join an online room first');
+  const roomCode = String(Ludo.roomId || Ludo.state?.code || Ludo.state?.roomCode || '').trim();
+  if (!roomCode) return toast('Create or join an online room first');
   const fr = [...friendIds()].map(id => S.users.get(id)).filter(Boolean);
   const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">Invite Friend to Ludo</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
-    <div class="glass2 rounded-2xl p-3 text-center mb-3"><div class="text-xs tx2">Room Code</div><div class="text-2xl font-extrabold tracking-widest grad-text">${esc(Ludo.roomId)}</div></div>
-    ${fr.length ? `<div style="max-height:40dvh;overflow:auto">${fr.map(u => `<div class="row" style="margin:0" data-inv="${u.uid}"><div class="avw">${av(u, 40)}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(u.name)}</b></div><span class="btn btn-grad" style="padding:6px 12px;font-size:12px">Invite</span></div>`).join('')}</div>` : '<p class="tx2 text-sm text-center py-4">No friends yet to invite.</p>'}`);
+    <div class="glass2 rounded-2xl p-3 text-center mb-3"><div class="text-xs tx2">Room Code</div><div class="text-2xl font-extrabold tracking-widest grad-text">${esc(roomCode)}</div></div>
+    ${fr.length ? `<div style="max-height:40dvh;overflow:auto">${fr.map(u => `<div class="row" style="margin:0" data-inv="${u.uid}" data-name="${esc(u.name || 'Friend')}"><div class="avw">${av(u, 40)}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(u.name)}</b></div><span class="btn btn-grad" style="padding:6px 12px;font-size:12px">Invite</span></div>`).join('')}</div>` : '<p class="tx2 text-sm text-center py-4">No friends yet to invite.</p>'}`);
+  o.classList.add('ludo-inv-ov');
   o.addEventListener('click', async e => {
     const r = e.target.closest('[data-inv]'); if (!r) return;
-    const uid = r.dataset.inv; o.close();
+    const uid = r.dataset.inv;
+    const name = r.dataset.name || S.users.get(uid)?.name || 'Friend';
+    if (!roomCode) return toast('Room code unavailable');
+    o.close();
     const cid = directId(S.uid, uid);
     if (S.chats.has(cid)) {
-      await sendMessage(cid, { type: 'text', text: `🎲 Come play Ludo on BondhuAdda! Room Code: ${Ludo.roomId}` });
-      toast('Invite sent!');
+      await sendMessage(cid, { type: 'text', text: `🎲 Come play Ludo on BondhuAdda! Room Code: ${roomCode} - Open Ludo > Join Room > Enter this code` });
+      toast(`Invite sent to ${name}`);
     }
   });
 }
