@@ -141,7 +141,20 @@ input,textarea{font:inherit;color:inherit}
  #msgScroll{padding:12px 10px 6px}
 }
 @media(min-width:768px){.bottomnav{display:none}.mob-only{display:none}}
+#chatView{position:relative;overflow:hidden}#chatView>*:not(#wpLayer){position:relative;z-index:1}
+#wpLayer{position:absolute;inset:-24px;z-index:0;background-size:cover;background-position:center;pointer-events:none}
+.vo{display:flex;align-items:center;gap:8px;padding:14px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(34,211,238,.3),rgba(139,92,246,.4));font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+.vo.done{opacity:.6;cursor:default}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--brd);cursor:pointer}
+.gate{padding:12px;text-align:center;border-radius:16px;margin:0 0 4px}
 </style>
+<link rel="manifest" id="pwaManifest">
+<script>
+(function(){var i='data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='#8b5cf6'/><path d='M18 22a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H30l-8 7v-7a6 6 0 0 1-4-6z' fill='#fff'/></svg>");
+var m={name:'BondhuAdda',short_name:'BondhuAdda',start_url:'.',display:'standalone',background_color:'#05050A',theme_color:'#05050A',icons:[{src:i,sizes:'any',type:'image/svg+xml',purpose:'any'}]};
+document.getElementById('pwaManifest').href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();
+</script>
 </head>
 <body>
 <div class="aurora"><i></i><i></i><i></i></div>
@@ -165,7 +178,7 @@ input,textarea{font:inherit;color:inherit}
             <div id="authAvatar" class="av" style="width:68px;height:68px;background:var(--inp);color:var(--tx2)"><i data-lucide="camera" class="w-6 h-6"></i></div>
             <input type="file" id="authAvatarInput" accept="image/*" class="hidden">
           </label>
-          <input id="fName" class="inp" placeholder="Display name" maxlength="30">
+          <input id="fName" class="inp" placeholder="Nickname" maxlength="30">
         </div>
       </div>
       <input id="fEmail" type="email" class="inp" placeholder="Email address" autocomplete="email" required>
@@ -248,6 +261,7 @@ input,textarea{font:inherit;color:inherit}
   <div class="absolute bottom-0 inset-x-0 z-20 flex justify-center gap-4 pb-7 pt-12" style="background:linear-gradient(transparent,#000a)">
     <button id="btnMute" data-act="toggleMute" class="ib glass2" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="mic" class="w-6 h-6"></i></button>
     <button id="btnCam" data-act="toggleCam" class="ib glass2" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="video" class="w-6 h-6"></i></button>
+    <button data-act="shareScreen" class="ib glass2" title="Share screen" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="monitor-up" class="w-6 h-6"></i></button>
     <button data-act="endCall" class="ib btn-red" style="width:56px;height:56px;border-radius:50%"><i data-lucide="phone-off" class="w-6 h-6"></i></button>
   </div>
 </div>
@@ -259,7 +273,7 @@ input,textarea{font:inherit;color:inherit}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, arrayUnion, arrayRemove, increment, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, getDocs, collection, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, arrayUnion, arrayRemove, increment, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCsCtJvG3EA8Xlu_6TuXeJM5nrx5-1wxH8",
@@ -341,16 +355,38 @@ const S = {
   peer: null, peerId: null, call: null, incoming: null, pendingScroll: null, usersReady: false, hb: null, toastShown: false
 };
 const me = () => S.users.get(S.uid) || { uid: S.uid, name: S.user?.displayName || 'Me', avatar: '', bio: '' };
-const online = u => !!(u && u.isOnline && Date.now() - (u.lastSeen || 0) < 100000);
+const online = u => !!(u && !u.hideOnline && u.isOnline && Date.now() - (u.lastSeen || 0) < 100000);
 function lastSeenText(u) {
-  if (!u) return ''; if (online(u)) return 'online'; if (!u.lastSeen) return 'offline';
+  if (!u || u.hideOnline) return ''; if (online(u)) return 'online'; if (!u.lastSeen) return 'offline';
   const d = u.lastSeen; if (sameDay(d, Date.now())) return 'last seen today at ' + fmtTime(d);
   return 'last seen ' + new Date(d).toLocaleDateString([], { day: 'numeric', month: 'short' }) + ' at ' + fmtTime(d);
 }
+async function nickTaken(n, except) { try { const q = await getDocs(query(collection(db, 'users'), where('nick', '==', n.trim().toLowerCase()))); return q.docs.some(d => d.id !== except); } catch (e) { return false; } }
+const gateState = c => { if (!c || c.type === 'group') return ''; const o = c.members.find(x => x !== S.uid), ou = S.users.get(o); if (me().blocked?.includes(o)) return 'blockedByMe'; if (ou?.blocked?.includes(S.uid)) return 'blockedMe'; if (c.status === 'pending') return c.requestedBy === S.uid ? 'sent' : 'incoming'; return ''; };
+const wpGet = id => { try { return JSON.parse(localStorage.getItem('ba_wp_' + id) || '{}'); } catch (e) { return {}; } };
+const wpSet = (id, v) => { try { localStorage.setItem('ba_wp_' + id, JSON.stringify(v)); } catch (e) { toast('Image too large to save'); } applyChatStyle(id, true); };
+function applyChatStyle(id, force) {
+  const v = wpGet(id), sig = id + JSON.stringify(v).length + (v.blur || 0) + (v.dim || 0) + (v.c1 || ''), cv = $('#chatView'); if (!cv || (!force && cv.dataset.wp === sig)) return; cv.dataset.wp = sig;
+  let l = $('#wpLayer'); if (!l) { l = document.createElement('div'); l.id = 'wpLayer'; cv.prepend(l); }
+  const d = (v.dim || 0) / 100; l.style.backgroundImage = v.img ? `linear-gradient(rgba(0,0,0,${d}),rgba(0,0,0,${d})),url(${v.img})` : 'none'; l.style.filter = v.img ? `blur(${v.blur || 0}px)` : 'none';
+  cv.style.setProperty('--me', v.c1 ? `linear-gradient(135deg,${v.c1},${v.c2 || v.c1})` : ''); if (!v.c1) cv.style.removeProperty('--me');
+}
+function applyGate(c) {
+  const g = gateState(c), w = $('#composerWrap'); let b = $('#gateBar'); if (!b) { b = document.createElement('div'); b.id = 'gateBar'; w.prepend(b); }
+  const sig = g + c.id; if (b.dataset.sig === sig) return; b.dataset.sig = sig; $('#inputRow').style.display = g ? 'none' : ''; b.className = g ? 'gate glass2' : 'hidden';
+  b.innerHTML = g === 'incoming' ? `<div class="mb-2 font-semibold">${esc(chatInfo(c).name)} wants to chat with you</div><div class="flex gap-2"><button class="btn btn-ghost flex-1" data-act="declineReq">Decline</button><button class="btn btn-grad flex-1" data-act="acceptReq">Accept</button></div>` : g === 'sent' ? '<span class="tx2">Friend request sent — you can chat once it is accepted.</span>' : g === 'blockedByMe' ? '<div class="mb-2 tx2">You blocked this user.</div><button class="btn btn-ghost" data-act="toggleBlock">Unblock</button>' : g === 'blockedMe' ? '<span class="tx2">You cannot message this user.</span>' : '';
+}
+let schedBusy = false;
+async function runScheduled() {
+  if (schedBusy) return; let q; try { q = JSON.parse(localStorage.getItem('ba_sched') || '[]'); } catch (e) { q = []; } const now = Date.now(), due = q.filter(x => x.at <= now); if (!due.length) return; schedBusy = true;
+  localStorage.setItem('ba_sched', JSON.stringify(q.filter(x => x.at > now))); for (const x of due) { if (S.chats.has(x.chatId)) await sendMessage(x.chatId, { type: 'text', text: x.text }); } schedBusy = false;
+}
+const voHTML = (m, mine) => m.viewOnceGone ? `<div class="vo done">${I('eye-off', 'w-5 h-5')}Opened</div>` : mine ? `<div class="vo done">${I('image', 'w-5 h-5')}1x Photo sent</div>` : `<div class="vo" data-act="openVO" data-id="${m.id}">${I('eye', 'w-5 h-5')}1x · Tap to view once</div>`;
+const friendNick = uid => { try { return (JSON.parse(localStorage.getItem('ba_nicks') || '{}'))[uid] || ''; } catch (e) { return ''; } };
 function chatInfo(c) {
   if (c.type === 'group') return { name: c.name || 'Group', avatar: c.avatar || '', group: true };
   const oid = c.members.find(x => x !== S.uid) || S.uid; const u = S.users.get(oid);
-  return { name: u?.name || 'User', avatar: u?.avatar || '', user: u, uid: oid };
+  return { name: friendNick(oid) || u?.name || 'User', avatar: u?.avatar || '', user: u, uid: oid };
 }
 const previewText = m => m.deletedAll ? '🚫 This message was deleted' : m.type === 'image' ? '📷 ' + (m.text || 'Photo') : m.type === 'audio' ? '🎤 Voice message (' + fmtDur(m.duration || 0) + ')' : m.type === 'poll' ? '📊 ' + m.pollQuestion : (m.text || '');
 function toast(msg, onclick) {
@@ -399,11 +435,11 @@ $('#authForm').addEventListener('submit', async e => {
   btn.disabled = true; btn.style.opacity = .7;
   try {
     if (authMode === 'signup') {
-      const name = $('#fName').value.trim(); if (!name) throw { message: 'Please enter a display name.' };
+      const name = $('#fName').value.trim(); if (!name) throw { message: 'Please enter a nickname.' }; if (await nickTaken(name)) throw { message: 'That nickname is already taken — pick another.' };
       S.signingUp = true;
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await updateProfile(cred.user, { displayName: name });
-      await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, name, email: email.toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: signupAvatar || '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' }, { merge: true });
+      await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, name, nick: name.toLowerCase(), email: email.toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: signupAvatar || '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' }, { merge: true });
       S.signingUp = false; boot(cred.user);
     } else await signInWithEmailAndPassword(auth, email, pass);
   } catch (err) { S.signingUp = false; $('#authErr').textContent = authErrMap[err.code] || err.message || 'Something went wrong.'; }
@@ -420,7 +456,7 @@ async function boot(user) {
   S.user = user; S.uid = user.uid;
   try {
     const ref = doc(db, 'users', user.uid), snap = await getDoc(ref);
-    if (!snap.exists()) await setDoc(ref, { uid: user.uid, name: user.displayName || user.email.split('@')[0], email: user.email.toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' });
+    if (!snap.exists()) await setDoc(ref, { uid: user.uid, name: user.displayName || (user.email ? user.email.split('@')[0] : 'Guest'), email: (user.email || '').toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' });
     else await updateDoc(ref, { isOnline: true, lastSeen: Date.now() });
   } catch (e) { onErr(e); }
   $('#auth').classList.add('hidden'); $('#app').classList.add('on');
@@ -437,6 +473,7 @@ function startListeners() {
   S.unsubs.push(onSnapshot(query(collection(db, 'chats'), where('members', 'array-contains', S.uid)), snap => {
     snap.docChanges().forEach(ch => {
       const c = { id: ch.doc.id, ...ch.doc.data() };
+      if (!Array.isArray(c.members) || !c.members.includes(S.uid)) { S.chats.delete(c.id); return; }
       if (ch.type === 'removed') { S.chats.delete(c.id); if (S.activeChatId === c.id) closeChat(); return; }
       const prev = S.chats.get(c.id); S.chats.set(c.id, c);
       Object.entries(c.typing || {}).forEach(([u, v]) => { const k = c.id + u, o = S.typingSeen[k]; if (!o || o.val !== v) S.typingSeen[k] = { val: v, at: Date.now() }; });
@@ -471,7 +508,7 @@ function notifyMsg(c) {
   if (S.activeChatId !== c.id) toast(`${info.name}: ${body}`.slice(0, 90), () => { A.openChat({ id: c.id }); });
   if (document.hidden && 'Notification' in window && Notification.permission === 'granted') { try { new Notification(info.name, { body, icon: info.avatar || undefined }); } catch (e) {} }
 }
-function tickers() { if (S.activeChatId) renderChatHead(); if (S.tab === 'chats') renderBody(); }
+function tickers() { runScheduled();  if (S.activeChatId) renderChatHead(); if (S.tab === 'chats') renderBody(); }
 function expirySweep() {
   if (!S.activeChatId) return; const now = Date.now(); let ch = false;
   S.msgs.forEach(m => { if (m.expireAt && m.expireAt < now) { ch = true; if (m.expireAt < now - 4000) deleteDoc(doc(db, 'chats', S.activeChatId, 'messages', m.id)).catch(() => {}); } });
@@ -649,6 +686,7 @@ function settingsHTML() {
      <label class="cursor-pointer inline-block relative"><div id="setAv">${av(m, 92)}</div><span class="absolute right-0 bottom-0 rounded-full flex items-center justify-center" style="width:30px;height:30px;background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#fff;line-height:0">${I('camera', 'w-4 h-4')}</span><input type="file" id="setAvInput" accept="image/*" class="hidden"></label>
      <div class="mt-4 space-y-2 text-left"><label class="text-xs tx2 font-semibold">Name</label><input id="setName" class="inp" maxlength="30" value="${esc(m.name)}"><label class="text-xs tx2 font-semibold">Bio</label><input id="setBio" class="inp" maxlength="80" value="${esc(m.bio || '')}"><div class="text-xs tx2">${esc(m.email || '')}</div></div>
      <button class="btn btn-grad w-full mt-3" data-act="saveProfile">Save profile</button>
+     <div class="mt-3 text-left space-y-1"><label class="flex items-center justify-between py-2"><span>Hide online status</span><input type="checkbox" data-act="togglePriv" data-k="hideOnline" ${m.hideOnline ? 'checked' : ''}></label><label class="flex items-center justify-between py-2"><span>Hide blue ticks (read receipts)</span><input type="checkbox" data-act="togglePriv" data-k="hideTicks" ${m.hideTicks ? 'checked' : ''}></label></div>
    </div>
    <div class="glass2 rounded-3xl p-2">
      <div class="row" data-act="toggleTheme" style="margin:0"><span class="tx2">${I('moon', 'w-5 h-5')}</span><b class="flex-1">Dark / Light mode</b><span class="sw2 ${document.documentElement.classList.contains('light') ? '' : 'on'}" id="themeSw"></span></div>
@@ -723,7 +761,7 @@ function typingUsers(c) {
   const now = Date.now(); return Object.entries(c.typing || {}).filter(([u, v]) => u !== S.uid && v && S.typingSeen[c.id + u] && now - S.typingSeen[c.id + u].at < 4500).map(([u]) => S.users.get(u)?.name || 'Someone');
 }
 function renderChatHead() {
-  const c = S.chats.get(S.activeChatId); if (!c) return; const info = chatInfo(c), typers = typingUsers(c);
+  const c = S.chats.get(S.activeChatId); if (!c) return; applyChatStyle(c.id); applyGate(c); const info = chatInfo(c), typers = typingUsers(c);
   let sub = '';
   if (typers.length) sub = `<span style="color:var(--acc)">${c.type === 'group' ? esc(typers.join(', ')) + ' is ' : ''}typing…</span>`;
   else if (c.type === 'group') sub = '<span class="tx2">' + esc(c.members.map(u => u === S.uid ? 'You' : (S.users.get(u)?.name || 'User')).join(', ')) + '</span>';
@@ -743,7 +781,7 @@ function computeTicks(list, chat) {
     const m = list[i]; if (m.type === 'system') continue;
     if (m.senderId !== S.uid) { seen.add(m.senderId); del.add(m.senderId); continue; }
     (m.seenBy || []).forEach(u => { seen.add(u); del.add(u); }); (m.deliveredTo || []).forEach(u => del.add(u));
-    out[m.id] = others.length && others.every(u => seen.has(u)) ? 'seen' : others.length && others.every(u => del.has(u)) ? 'delivered' : 'sent';
+    out[m.id] = others.length && others.every(u => seen.has(u) && !S.users.get(u)?.hideTicks) ? 'seen' : others.length && others.every(u => del.has(u) || seen.has(u)) ? 'delivered' : 'sent';
   }
   return out;
 }
@@ -761,7 +799,7 @@ function msgHTML(m, i, arr, ticks, chat) {
   else {
     if (m.forwarded) body += `<div class="fwd">${I('forward')}Forwarded</div>`;
     if (m.replyTo) body += `<div class="quote" data-act="jumpTo" data-id="${esc(m.replyTo.id)}"><b>${esc(m.replyTo.senderName || '')}</b><span class="trunc block" style="max-width:260px">${esc(m.replyTo.text || '')}</span></div>`;
-    if (m.type === 'image') body += `<img class="mimg" src="${m.image}" data-act="lightbox" data-id="${m.id}" loading="lazy">` + (m.text ? `<div class="txt">${linkify(m.text)}</div>` : '');
+    if (m.type === 'image' && m.viewOnce) body += voHTML(m, mine); else if (m.type === 'image') body += `<img class="mimg" src="${m.image}" data-act="lightbox" data-id="${m.id}" loading="lazy">` + (m.text ? `<div class="txt">${linkify(m.text)}</div>` : '');
     else if (m.type === 'audio') body += `<div class="voice" data-voice="${m.id}"><button class="vbtn" data-act="play" data-id="${m.id}"><span class="i-play">${I('play', 'w-4 h-4')}</span><span class="i-pause">${I('pause', 'w-4 h-4')}</span></button><div class="vbar"><div class="vfill"></div></div><span class="text-xs tx2 vtime">${fmtDur(m.duration || 0)}</span></div>`;
     else if (m.type === 'poll') {
       const votes = m.votes || {}, voters = Object.values(votes).filter(a => a && a.length), total = voters.length, my = votes[S.uid] || [];
@@ -798,7 +836,7 @@ function updateSendBtn() { const has = $('#msgInput').value.trim() || S.pendingI
 
 /* ============ sending ============ */
 async function sendMessage(chatId, payload, opts = {}) {
-  const chat = S.chats.get(chatId); if (!chat) return; const ts = Date.now(), m = me();
+  const chat = S.chats.get(chatId); if (!chat) return; if (gateState(chat) && payload.type !== 'system') return toast('You cannot send messages in this chat yet'); const ts = Date.now(), m = me();
   const mref = doc(collection(db, 'chats', chatId, 'messages'));
   const msg = { senderId: S.uid, senderName: m.name, ts, deliveredTo: [], seenBy: [], reactions: {}, ...payload };
   if (chat.disappear && !opts.silent) msg.expireAt = ts + chat.disappear * 1000;
@@ -818,7 +856,7 @@ async function sendText() {
   }
   const rt = S.replyTo ? { id: S.replyTo.id, senderName: S.replyTo.senderName, text: S.replyTo.text.slice(0, 120), type: S.replyTo.type } : null;
   let payload;
-  if (S.pendingImage) { payload = { type: 'image', image: S.pendingImage, text }; S.pendingImage = null; }
+  if (S.pendingImage) { payload = { type: 'image', image: S.pendingImage, text: S.voNext ? '' : text, ...(S.voNext ? { viewOnce: true } : {}) }; S.pendingImage = null; S.voNext = false; }
   else if (text) payload = { type: 'text', text }; else return;
   if (rt) payload.replyTo = rt; S.replyTo = null;
   ta.value = ''; ta.style.height = 'auto'; renderCtx(); updateSendBtn(); await sendMessage(id, payload);
@@ -841,8 +879,8 @@ async function startRec() {
   if (S.rec || !S.activeChatId) return;
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
-    const rec = new MediaRecorder(stream, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: 24000 }), chunks = [];
+    const mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+    const rec = new MediaRecorder(stream, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: 32000 }), chunks = [];
     rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
     S.rec = { rec, stream, chunks, start: Date.now(), cancel: false, chatId: S.activeChatId, mime: rec.mimeType };
     rec.start(); $('#inputRow').classList.add('hidden'); const rb = $('#recBar'); rb.classList.remove('hidden'); rb.style.display = 'flex';
@@ -873,7 +911,7 @@ const directId = (a, b) => [a, b].sort().join('_');
 async function ensureDirect(uid) {
   const id = directId(S.uid, uid);
   if (!S.chats.has(id)) {
-    const data = { type: 'direct', members: [S.uid, uid], createdAt: Date.now(), lastTs: 0 };
+    const now0 = Date.now(), data = { type: 'direct', members: [S.uid, uid], createdAt: now0, lastTs: now0, status: 'pending', requestedBy: S.uid, lastMsg: { id: 'req', text: '👋 Friend request', sender: S.uid, senderName: me().name, type: 'system', ts: now0 } };
     await setDoc(doc(db, 'chats', id), data, { merge: true }).catch(onErr); S.chats.set(id, { id, ...data });
   }
   return id;
@@ -1147,7 +1185,7 @@ const A = {
   emoji(d, t) { const r = t.getBoundingClientRect(); emojiPicker(r.left, r.top - 290); },
   emTab(d, t) { const el = t.closest('.popmenu'); el._draw(d.k); },
   emPick(d) { insertEmoji(d.e); },
-  attach(d, t) { const r = t.getBoundingClientRect(), el = document.createElement('div'); el.className = 'popmenu glass'; el.innerHTML = `<button class="mi" data-act="pickImage">${I('image')}Photo</button><button class="mi" data-act="poll">${I('list-checks')}Poll</button>`; placeMenu(el, r.left, r.top - 110); },
+  attach(d, t) { const r = t.getBoundingClientRect(), el = document.createElement('div'); el.className = 'popmenu glass'; el.innerHTML = `<button class="mi" data-act="pickImage">${I('image')}Photo</button><button class="mi" data-act="poll">${I('list-checks')}Poll</button><button class="mi" data-act="sendLoc">${I('map-pin')}Location</button><button class="mi" data-act="pickImageVO">${I('eye')}View-once photo</button><button class="mi" data-act="schedule">${I('clock')}Schedule message</button>`; placeMenu(el, r.left, r.top - 230); },
   pickImage() { $('#imgInput').click(); }, poll() { pollModal(); },
   sendOrMic() { if ($('#msgInput').value.trim() || S.pendingImage) sendText(); else startRec(); },
   recCancel() { stopRec(false); }, recSend() { stopRec(true); },
@@ -1161,7 +1199,7 @@ const A = {
   toggleChatSearch() { const b = $('#chatSearchBar'); b.classList.toggle('hidden'); if (b.classList.contains('hidden')) { S.chatSearch = ''; $('#chatSearchInp').value = ''; renderMessages(true); } else $('#chatSearchInp').focus(); },
   chatMenu(d, t) {
     const c = S.chats.get(S.activeChatId); if (!c) return; const r = t.getBoundingClientRect(), el = document.createElement('div'); el.className = 'popmenu glass';
-    el.innerHTML = `<button class="mi" data-act="chatInfo">${I('info')}${c.type === 'group' ? 'Group info' : 'Contact info'}</button><button class="mi" data-act="toggleChatSearch">${I('search')}Search</button><button class="mi" data-act="disappear">${I('timer')}Disappearing messages${c.disappear ? ' (on)' : ''}</button><button class="mi" data-act="lockToggle">${I('lock')}${isLocked(c.id) ? 'Remove chat lock' : 'Lock chat with PIN'}</button><button class="mi" data-act="starredChat">${I('star')}Starred messages</button><button class="mi" data-act="clearChat" style="color:#f87171">${I('trash-2')}Clear chat</button>`;
+    el.innerHTML = `<button class="mi" data-act="chatInfo">${I('info')}${c.type === 'group' ? 'Group info' : 'Contact info'}</button><button class="mi" data-act="toggleChatSearch">${I('search')}Search</button><button class="mi" data-act="disappear">${I('timer')}Disappearing messages${c.disappear ? ' (on)' : ''}</button><button class="mi" data-act="lockToggle">${I('lock')}${isLocked(c.id) ? 'Remove chat lock' : 'Lock chat with PIN'}</button><button class="mi" data-act="wallpaper">${I('image')}Wallpaper &amp; bubble color</button>${c.type === 'group' ? '' : `<button class="mi" data-act="toggleBlock">${I('ban')}${me().blocked?.includes(chatInfo(c).uid) ? 'Unblock user' : 'Block user'}</button>`}<button class="mi" data-act="setFriendNick">${I('pencil')}Set friend nickname</button><button class="mi" data-act="exportChat">${I('download')}Export chat (.txt)</button><button class="mi" data-act="starredChat">${I('star')}Starred messages</button><button class="mi" data-act="clearChat" style="color:#f87171">${I('trash-2')}Clear chat</button>`;
     placeMenu(el, r.right - 240, r.bottom + 6);
   },
   disappear() { disappearModal(); },
@@ -1174,12 +1212,58 @@ const A = {
   closeStory() { closeStory(); }, storyNext() { nextStory(); }, storyPrev() { prevStory(); },
   delStory(d) { deleteDoc(doc(db, 'stories', d.id)).then(() => toast('Status deleted')).catch(onErr); },
   async saveProfile() {
-    const name = $('#setName').value.trim(), bio = $('#setBio').value.trim(); if (!name) return toast('Name cannot be empty');
-    try { await updateDoc(doc(db, 'users', S.uid), { name, bio }); await updateProfile(S.user, { displayName: name }); toast('Profile saved'); } catch (e) { onErr(e); toast('Could not save profile'); }
+    const name = $('#setName').value.trim(), bio = $('#setBio').value.trim(); if (!name) return toast('Name cannot be empty'); if (await nickTaken(name, S.uid)) return toast('That nickname is already taken');
+    try { await updateDoc(doc(db, 'users', S.uid), { name, nick: name.toLowerCase(), bio }); await updateProfile(S.user, { displayName: name }); toast('Profile saved'); } catch (e) { onErr(e); toast('Could not save profile'); }
   },
   async enableNotif() { if (!('Notification' in window)) return toast('Notifications are not supported here'); const p = await Notification.requestPermission(); toast(p === 'granted' ? 'Notifications enabled' : 'Notifications blocked in browser settings'); renderBody(true); },
   about() { modal(`<div class="text-center">${logoSVG(72)}<h3 class="text-2xl font-extrabold grad-text mt-3">BondhuAdda</h3><p class="tx2 text-sm mt-2">Real-time chat, voice &amp; video calls, polls, voice notes and 24-hour stories — built on Firebase and PeerJS.</p><button class="btn btn-ghost w-full mt-4" data-act="closeModal">Close</button></div>`); },
   logout() { const o = modal(`<h3 class="text-lg font-bold mb-2">Log out?</h3><div class="flex gap-2 mt-4"><button class="btn btn-ghost flex-1" data-act="closeModal">Cancel</button><button class="btn btn-red flex-1" id="loGo">Log out</button></div>`); $('#loGo', o).onclick = () => { o.close(); doLogout(); }; },
+  sendLoc() {
+    if (!navigator.geolocation) return toast('Location not supported'); const id = S.activeChatId; if (!id) return;
+    navigator.geolocation.getCurrentPosition(p => { const { latitude: a, longitude: b } = p.coords; sendMessage(id, { type: 'text', text: `📍 My location: https://www.google.com/maps?q=${a.toFixed(6)},${b.toFixed(6)}` }); }, () => toast('Allow location access to share it'), { enableHighAccuracy: true, timeout: 10000 });
+  },
+  setFriendNick() {
+    const c = S.chats.get(S.activeChatId); if (!c || c.type === 'group') return toast('Only for one-to-one chats'); const uid = chatInfo(c).uid;
+    const v = prompt('Nickname for this friend (blank to reset):', friendNick(uid)); if (v === null) return;
+    const m = JSON.parse(localStorage.getItem('ba_nicks') || '{}'); v.trim() ? m[uid] = v.trim().slice(0, 30) : delete m[uid]; localStorage.setItem('ba_nicks', JSON.stringify(m));
+    scheduleRender(); renderMessages(true); toast('Nickname saved');
+  },
+  exportChat() {
+    const c = S.chats.get(S.activeChatId); if (!c) return; const lines = $$('#msgList .mrow').map(r => { const b = r.querySelector('.bubble'); return b ? (r.classList.contains('mine') ? 'Me' : chatInfo(c).name) + ': ' + b.innerText.replace(/\n+/g, ' ') : ''; }).filter(Boolean);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })); a.download = 'BondhuAdda-' + chatInfo(c).name + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  },
+  async shareScreen(d, t) {
+    const c = S.call; if (!c?.mediaConn) return toast('Start a call first');
+    try {
+      const ds = await navigator.mediaDevices.getDisplayMedia({ video: true }), tr = ds.getVideoTracks()[0];
+      const sn = c.mediaConn.peerConnection.getSenders().find(x => x.track?.kind === 'video'); if (!sn) return toast('Screen share needs a video call');
+      const old = sn.track; await sn.replaceTrack(tr); tr.onended = () => sn.replaceTrack(old);
+    } catch (e) { toast('Screen share cancelled'); }
+  },
+  togglePriv(d, t) { updateDoc(doc(db, 'users', S.uid), { [d.k]: t.checked }).catch(onErr); },
+  acceptReq() { const id = S.activeChatId; updateDoc(doc(db, 'chats', id), { status: 'accepted', 'lastMsg.text': '🤝 Request accepted' }).then(() => { const c = S.chats.get(id); if (c) c.status = 'accepted'; renderChatHead(); }).catch(onErr); },
+  async declineReq() { const id = S.activeChatId; try { await deleteDoc(doc(db, 'chats', id)); S.chats.delete(id); closeChat(); toast('Request declined'); } catch (e) { onErr(e); } },
+  async toggleBlock() { const c = S.chats.get(S.activeChatId); if (!c) return; const u = chatInfo(c).uid, has = me().blocked?.includes(u); await updateDoc(doc(db, 'users', S.uid), { blocked: has ? arrayRemove(u) : arrayUnion(u) }).catch(onErr); toast(has ? 'Unblocked' : 'Blocked'); },
+  pickImageVO() { S.voNext = true; $('#imgInput').click(); },
+  openVO(d) {
+    const m = findMsg(d.id); if (!m || m.senderId === S.uid || m.viewOnceGone || !m.image) return;
+    modal(`<div class="text-center"><img src="${m.image}" style="max-width:100%;max-height:70dvh;border-radius:14px;margin:auto"><p class="tx2 text-sm mt-2">View once — it is deleted when you close this.</p><button class="btn btn-grad mt-3" data-act="closeModal">Close</button></div>`, { wide: true, onClose: () => updateDoc(msgRef(d.id), { image: '', viewOnceGone: true }).catch(onErr) });
+  },
+  schedule() {
+    const id = S.activeChatId; if (!id) return; const o = modal(`<h3 class="text-lg font-bold mb-3">Schedule message</h3><textarea id="scTx" class="inp" rows="3" placeholder="Message"></textarea><input id="scAt" type="datetime-local" class="inp mt-2"><p class="tx2 text-xs mt-2">Sent automatically while BondhuAdda is open on this device.</p><div class="flex gap-2 mt-3"><button class="btn btn-ghost flex-1" data-act="closeModal">Cancel</button><button class="btn btn-grad flex-1" id="scGo">Schedule</button></div>`);
+    $('#scGo', o).onclick = () => { const text = $('#scTx').value.trim(), at = new Date($('#scAt').value).getTime(); if (!text || !at || at < Date.now() + 5000) return toast('Enter a message and a future time'); const q = JSON.parse(localStorage.getItem('ba_sched') || '[]'); q.push({ chatId: id, text, at }); localStorage.setItem('ba_sched', JSON.stringify(q)); o.close(); toast('Scheduled for ' + new Date(at).toLocaleString()); };
+  },
+  wallpaper() {
+    const id = S.activeChatId; if (!id) return; const v = wpGet(id), cols = [['', ''], ['#22d3ee', '#0ea5e9'], ['#8b5cf6', '#6366f1'], ['#ec4899', '#f43f5e'], ['#22c55e', '#10b981'], ['#f59e0b', '#ef4444']];
+    const o = modal(`<h3 class="text-lg font-bold mb-3">Wallpaper &amp; bubble color</h3><button class="btn btn-ghost w-full" id="wpPick">${I('image', 'w-4 h-4')}Choose photo from gallery</button><input type="file" id="wpFile" accept="image/*" class="hidden"><label class="text-xs tx2 font-semibold mt-3 block">Blur</label><input id="wpBlur" type="range" min="0" max="20" value="${v.blur || 0}" class="w-full"><label class="text-xs tx2 font-semibold block">Dim</label><input id="wpDim" type="range" min="0" max="80" value="${v.dim || 0}" class="w-full"><label class="text-xs tx2 font-semibold mt-2 block">Sent bubble color</label><div class="flex gap-2 flex-wrap mt-1">${cols.map((c, i) => `<button class="swatch" data-i="${i}" style="background:${c[0] ? `linear-gradient(135deg,${c[0]},${c[1]})` : 'var(--glass2)'}"></button>`).join('')}<input type="color" id="wpCol" value="${v.c1 || '#8b5cf6'}" style="width:34px;height:34px;border:0;background:none"></div><div class="flex gap-2 mt-4"><button class="btn btn-ghost flex-1" id="wpReset">Reset</button><button class="btn btn-grad flex-1" data-act="closeModal">Done</button></div>`);
+    const cur = () => wpGet(id), set = p => wpSet(id, { ...cur(), ...p });
+    $('#wpPick', o).onclick = () => $('#wpFile', o).click();
+    $('#wpFile', o).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { set({ img: await compressImage(f, 1280, .7, 380000) }); } catch (er) { toast('Could not read that image'); } };
+    $('#wpBlur', o).oninput = e => set({ blur: +e.target.value }); $('#wpDim', o).oninput = e => set({ dim: +e.target.value });
+    $$('.swatch', o).forEach(b => b.onclick = () => { const c = cols[+b.dataset.i]; set({ c1: c[0], c2: c[1] }); });
+    $('#wpCol', o).oninput = e => set({ c1: e.target.value + 'cc', c2: e.target.value });
+    $('#wpReset', o).onclick = () => { try { localStorage.removeItem('ba_wp_' + id); } catch (e) {} applyChatStyle(id, true); o.close(); };
+  },
   noop() {}
 };
 document.addEventListener('click', e => {
