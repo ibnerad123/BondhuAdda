@@ -147,6 +147,14 @@ input,textarea{font:inherit;color:inherit}
 .vo.done{opacity:.6;cursor:default}
 .swatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--brd);cursor:pointer}
 .gate{padding:12px;text-align:center;border-radius:16px;margin:0 0 4px}
+
+.row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.row.picked{background:rgba(37,211,102,.16)}
+.tickbadge{position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:#25D366;border:2px solid var(--bg,#0b0b14);display:grid;place-items:center;line-height:0}
+.selbar{display:flex;align-items:center;gap:2px;color:#fff;padding:5px 6px;border-radius:18px;background:linear-gradient(135deg,rgba(34,211,238,.28),rgba(139,92,246,.4))}
+.selbar .cnt{font-size:20px;font-weight:600;margin-left:6px;flex:1}
+.selbar button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#fff;background:none;border:0;cursor:pointer}
+.selbar button:hover,.selbar button:active{background:rgba(255,255,255,.16)}
 </style>
 <link rel="manifest" id="pwaManifest">
 <script>
@@ -255,13 +263,14 @@ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.ser
     <div class="min-w-0"><div id="acName" class="font-bold trunc"></div><div id="acStatus" class="text-sm opacity-80">Calling…</div></div>
     <span class="text-xs opacity-70 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>BondhuAdda</span>
   </div>
-  <video id="remoteVid" autoplay playsinline class="absolute inset-0 w-full h-full object-cover"></video>
+  <audio id="remoteAud" autoplay playsinline></audio>
+  <video id="remoteVid" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover"></video>
   <div id="acAvatar" class="absolute inset-0 flex flex-col items-center justify-center z-10" style="background:radial-gradient(circle at 50% 35%,rgba(139,92,246,.45),#05050A 70%)"><div id="acAvBig" class="pulse rounded-full"></div></div>
   <video id="localVid" autoplay playsinline muted class="absolute z-20 rounded-2xl object-cover border border-white/30 shadow-xl" style="width:110px;height:150px;right:14px;top:72px;transform:scaleX(-1)"></video>
   <div class="absolute bottom-0 inset-x-0 z-20 flex justify-center gap-4 pb-7 pt-12" style="background:linear-gradient(transparent,#000a)">
     <button id="btnMute" data-act="toggleMute" class="ib glass2" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="mic" class="w-6 h-6"></i></button>
     <button id="btnCam" data-act="toggleCam" class="ib glass2" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="video" class="w-6 h-6"></i></button>
-    <button data-act="shareScreen" class="ib glass2" title="Share screen" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="monitor-up" class="w-6 h-6"></i></button>
+    <button id="btnShare" data-act="shareScreen" class="ib glass2" title="Share screen" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="monitor-up" class="w-6 h-6"></i></button>
     <button data-act="endCall" class="ib btn-red" style="width:56px;height:56px;border-radius:50%"><i data-lucide="phone-off" class="w-6 h-6"></i></button>
   </div>
 </div>
@@ -502,6 +511,7 @@ function startListeners() {
   }, onErr));
 }
 function notifyMsg(c) {
+  if ((me().mutedChats || []).includes(c.id)) return;
   const lm = c.lastMsg, info = chatInfo(c), locked = isLocked(c.id);
   const body = locked ? 'New message' : (c.type === 'group' ? (lm.senderName || '') + ': ' : '') + lm.text;
   if (S.activeChatId !== c.id || document.hidden) { Snd.blip(); }
@@ -530,6 +540,43 @@ function scheduleRender() { if (rq) return; rq = requestAnimationFrame(() => { r
 const NAV = [['chats', 'message-circle', 'Chats'], ['status', 'circle-dashed', 'Status'], ['calls', 'phone', 'Calls'], ['settings', 'settings', 'Settings']];
 const totalUnread = () => [...S.chats.values()].reduce((n, c) => n + (c.unread?.[S.uid] || 0), 0);
 function updateTitle() { const n = totalUnread(); document.title = (n ? `(${n}) ` : '') + 'BondhuAdda'; }
+const SVG = (() => { const w = b => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`; return {
+  back: w('<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>'),
+  pin: w('<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>'),
+  unpin: w('<path d="M12 17v5"/><path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"/><path d="m2 2 20 20"/><path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"/>'),
+  trash: w('<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'),
+  bell: w('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
+  bellOff: w('<path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/>'),
+  archive: w('<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>'),
+  unarchive: w('<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h2"/><path d="M20 8v11a2 2 0 0 1-2 2h-2"/><path d="m9 15 3-3 3 3"/><path d="M12 12v9"/>'),
+  more: `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`
+}; })();
+S.sel = new Set(); S.showArch = false;
+function selBarHTML() {
+  const ids = [...S.sel], m = me(), pins = m.pinnedChats || [], mut = m.mutedChats || [], arch = m.archivedChats || [];
+  const allPin = ids.every(i => pins.includes(i)), allMute = ids.every(i => mut.includes(i)), allArch = ids.every(i => arch.includes(i));
+  return `<div class="selbar"><button data-act="selBack" title="Back">${SVG.back}</button><span class="cnt">${ids.length}</span>
+    <button data-act="selPin" title="${allPin ? 'Unpin' : 'Pin'}">${allPin ? SVG.unpin : SVG.pin}</button>
+    <button data-act="selDel" title="Delete">${SVG.trash}</button>
+    <button data-act="selMute" title="${allMute ? 'Unmute' : 'Mute'}">${allMute ? SVG.bell : SVG.bellOff}</button>
+    <button data-act="selArchive" title="${allArch ? 'Unarchive' : 'Archive'}">${allArch ? SVG.unarchive : SVG.archive}</button>
+    <button data-act="selMore" title="More">${SVG.more}</button></div>`;
+}
+function selToggle(id) { S.sel.has(id) ? S.sel.delete(id) : S.sel.add(id); renderPanel(); }
+function setPref(key, ids, on) {
+  const m = me(), cur = new Set(m[key] || []); ids.forEach(i => on ? cur.add(i) : cur.delete(i)); m[key] = [...cur];
+  updateDoc(doc(db, 'users', S.uid), { [key]: m[key] }).catch(onErr);
+}
+let lpT = null, lpFired = false, lpX = 0, lpY = 0; const lpCancel = () => { clearTimeout(lpT); lpT = null; };
+function bindChatSelection() {
+  const lb = $('#listBody');
+  lb.addEventListener('pointerdown', e => { const r = e.target.closest('.row[data-act=openChat]'); lpFired = false; if (!r || e.button > 0) return; lpX = e.clientX; lpY = e.clientY; lpCancel(); lpT = setTimeout(() => { lpFired = true; selToggle(r.dataset.id); if (navigator.vibrate) navigator.vibrate(20); }, 450); });
+  document.addEventListener('pointermove', e => { if (lpT && Math.hypot(e.clientX - lpX, e.clientY - lpY) > 10) lpCancel(); });
+  ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, lpCancel));
+  lb.addEventListener('contextmenu', e => { const r = e.target.closest('.row[data-act=openChat]'); if (r) { e.preventDefault(); lpCancel(); if (!lpFired) { lpFired = true; selToggle(r.dataset.id); } } });
+  lb.addEventListener('click', e => { const r = e.target.closest('.row[data-act=openChat]'); if (!r || e.target.closest('button')) return; if (lpFired) { lpFired = false; e.stopImmediatePropagation(); e.preventDefault(); return; } if (S.sel.size) { e.stopImmediatePropagation(); e.preventDefault(); selToggle(r.dataset.id); } }, true);
+}
 function renderNav() {
   const n = totalUnread();
   const mk = (cls) => NAV.map(([id, ic, lb]) => `<button class="navb ${S.tab === id ? 'act' : ''}" data-act="setTab" data-t="${id}" title="${lb}">${I(ic, 'w-6 h-6')}${cls ? `<span>${lb}</span>` : ''}${id === 'chats' && n ? `<span class="badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`).join('');
@@ -538,7 +585,9 @@ function renderNav() {
 function renderMeRail() { const m = me(); $('#railMe').innerHTML = av(m, 42); }
 function renderPanel() {
   const top = $('#panelTop');
-  if (S.tab === 'chats') top.innerHTML = `<div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 tx2">${I('search', 'w-4 h-4')}</span><input id="listSearch" class="inp" style="padding-left:38px;border-radius:16px" placeholder="Search chats or find people by name / email" value="${esc(S.q)}"></div>`;
+  if (S.tab !== 'chats') { S.sel.clear(); S.showArch = false; }
+  if (S.tab === 'chats' && S.sel.size) top.innerHTML = selBarHTML();
+  else if (S.tab === 'chats') top.innerHTML = `<div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 tx2">${I('search', 'w-4 h-4')}</span><input id="listSearch" class="inp" style="padding-left:38px;border-radius:16px" placeholder="Search chats or find people by name / email" value="${esc(S.q)}"></div>`;
   else top.innerHTML = `<div class="text-lg font-bold px-2 pt-1">${{ calls: 'Calls', status: 'Status', settings: 'Settings' }[S.tab]}</div>`;
   renderBody(true); icons();
 }
@@ -560,21 +609,25 @@ function lastMsgPreview(c) {
 }
 function chatListHTML() {
   const q = S.q.trim().toLowerCase();
-  let list = [...S.chats.values()].filter(c => c.lastMsg || c.id === S.activeChatId).sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0));
+  const pins = me().pinnedChats || [], mut = me().mutedChats || [], arch = me().archivedChats || [];
+  let list = [...S.chats.values()].filter(c => (c.lastMsg || c.id === S.activeChatId) && (c.id === S.activeChatId || !((c.clearedAt?.[S.uid] || 0) && c.clearedAt[S.uid] >= (c.lastTs || 0))) && (S.showArch ? arch.includes(c.id) : !arch.includes(c.id)))
+    .sort((a, b) => (pins.includes(b.id) ? pins.indexOf(b.id) + 1 : 0) - (pins.includes(a.id) ? pins.indexOf(a.id) + 1 : 0) || (b.lastTs || 0) - (a.lastTs || 0));
   if (q) list = list.filter(c => chatInfo(c).name.toLowerCase().includes(q));
   let h = list.map(c => {
     const info = chatInfo(c), un = c.unread?.[S.uid] || 0, lm = c.lastMsg;
     const tick = lm && lm.sender === S.uid && lm.type !== 'system' ? '' : '';
-    return `<div class="row ${S.activeChatId === c.id ? 'sel' : ''}" data-act="openChat" data-id="${c.id}">
-      <div class="avw">${av(info, 50)}${info.user && online(info.user) ? '<span class="dot"></span>' : ''}</div>
+    return `<div class="row ${S.activeChatId === c.id ? 'sel' : ''} ${S.sel.has(c.id) ? 'picked' : ''}" data-act="openChat" data-id="${c.id}">
+      <div class="avw">${av(info, 50)}${info.user && online(info.user) && !S.sel.has(c.id) ? '<span class="dot"></span>' : ''}${S.sel.has(c.id) ? `<span class="tickbadge">${SVG.check}</span>` : ''}</div>
       <div class="flex-1 min-w-0"><div class="flex justify-between gap-2"><b class="trunc">${esc(info.name)}${isLocked(c.id) ? ' 🔒' : ''}</b><span class="text-xs ${un ? '' : 'tx2'}" style="${un ? 'color:var(--acc)' : ''}">${listTime(c.lastTs)}</span></div>
-      <div class="flex justify-between gap-2 items-center text-sm"><span class="trunc">${lastMsgPreview(c)}</span>${un ? `<span class="badge">${un > 99 ? '99+' : un}</span>` : ''}</div></div></div>`;
+      <div class="flex justify-between gap-2 items-center text-sm"><span class="trunc">${lastMsgPreview(c)}</span><span class="flex items-center gap-1 tx2">${mut.includes(c.id) ? SVG.bellOff.replace('width="24" height="24"', 'width="15" height="15"') : ''}${pins.includes(c.id) ? SVG.pin.replace('width="24" height="24"', 'width="15" height="15"') : ''}${un ? `<span class="badge">${un > 99 ? '99+' : un}</span>` : ''}</span></div>${reqRowHTML(c)}</div></div>`;
   }).join('');
+  if (!q && !S.showArch && arch.length) h = `<div class="row" data-act="showArchive"><span class="tx2">${SVG.archive}</span><b class="flex-1">Archived</b><span class="tx2 text-sm">${arch.length}</span></div>` + h;
+  if (!q && S.showArch) h = `<div class="row" data-act="showArchive"><span class="tx2">${SVG.back}</span><b class="flex-1">Archived chats</b></div>` + (list.length ? h : '<p class="text-center tx2 py-10">No archived chats</p>');
   if (q) {
     const people = [...S.users.values()].filter(u => u.uid !== S.uid && ((u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)));
     h += `<div class="px-5 pt-3 pb-1 text-xs font-bold tx2 uppercase tracking-wider">People on BondhuAdda</div>`;
     h += people.length ? people.map(u => userRow(u, 'openUser')).join('') : `<div class="px-5 py-3 tx2 text-sm">No registered user matches “${esc(S.q)}”.</div>`;
-  } else if (!list.length) {
+  } else if (!list.length && !S.showArch && !arch.length) {
     h = `<div class="text-center tx2 px-8 py-14">${I('messages-square', 'w-12 h-12 mx-auto mb-3 opacity-60')}<p class="font-semibold">No chats yet</p><p class="text-sm mt-1">Search a friend by name or email above, or tap the ✎ button to start chatting.</p><button class="btn btn-grad mt-5" data-act="newChat">Start a chat</button></div>`;
   }
   return h;
@@ -744,7 +797,7 @@ async function openChat(id) {
   S.msgUnsub = onSnapshot(query(collection(db, 'chats', id, 'messages'), orderBy('ts'), limitToLast(300)), snap => {
     const fresh = !S.msgs.length;
     S.msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (!fresh) snap.docChanges().forEach(ch => { if (ch.type === 'added' && !ch.doc.metadata.hasPendingWrites && ch.doc.data().senderId !== S.uid && ch.doc.data().type !== 'system') Snd.blip(); });
+    if (!fresh) snap.docChanges().forEach(ch => { if (ch.type === 'added' && !ch.doc.metadata.hasPendingWrites && ch.doc.data().senderId !== S.uid && ch.doc.data().type !== 'system' && !(me().mutedChats || []).includes(S.activeChatId)) Snd.blip(); });
     renderMessages(); markSeen();
   }, onErr);
   if (innerWidth >= 768) setTimeout(() => $('#msgInput').focus(), 80);
@@ -916,21 +969,30 @@ async function ensureDirect(uid) {
   }
   return id;
 }
-async function openDirect(uid) { if (uid === S.uid) return; const id = await ensureDirect(uid); S.tab = 'chats'; S.q = ''; renderNav(); renderPanel(); await openChat(id); }
+const friendIds = () => { const f = new Set(); S.chats.forEach(c => { if (c.type !== 'group' && c.members?.includes(S.uid) && c.status !== 'pending') c.members.forEach(x => x !== S.uid && f.add(x)); }); return f; };
+const reqBtnHTML = uid => {
+  const c = S.chats.get(directId(S.uid, uid));
+  if (!c) return `<button class="btn btn-grad flex-1" data-act="sendReq" data-uid="${uid}">Send Request</button>`;
+  if (c.status === 'pending') return c.requestedBy === S.uid ? `<button class="btn btn-ghost flex-1" disabled>Request sent</button>` : `<button class="btn btn-grad flex-1" data-act="acceptReqClose" data-id="${c.id}">Accept</button><button class="btn btn-ghost flex-1" data-act="declineReqClose" data-id="${c.id}">Decline</button>`;
+  return `<button class="btn btn-grad flex-1" data-act="openUserClose" data-uid="${uid}">${I('message-circle', 'w-4 h-4')}Message</button>`;
+};
+const reqRowHTML = c => (c.type !== 'group' && c.status === 'pending' && c.requestedBy !== S.uid) ? `<div class="flex gap-2 mt-2"><button class="btn btn-grad" style="padding:6px 16px" data-act="acceptReq" data-id="${c.id}">Accept</button><button class="btn btn-ghost" style="padding:6px 16px" data-act="declineReq" data-id="${c.id}">Decline</button></div>` : '';
+// Opening a profile or chat never creates a request; only the explicit "Send Request" button does.
+async function openDirect(uid) { if (uid === S.uid) return; const id = directId(S.uid, uid); if (!S.chats.has(id)) return userInfoModal(uid); S.tab = 'chats'; S.q = ''; renderNav(); renderPanel(); await openChat(id); }
 function newChatModal() {
   const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">New chat</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
    <div class="row" style="margin:0 0 8px" data-act="newGroup"><div class="av" style="width:46px;height:46px;background:linear-gradient(135deg,#a78bfa,#ec4899)">${I('users', 'w-6 h-6')}</div><b>New group</b></div>
-   <input id="ncSearch" class="inp mb-2" placeholder="Search by name or email"><div id="ncList" style="max-height:48dvh;overflow:auto"></div>`);
-  const draw = () => { const q = $('#ncSearch', o).value.trim().toLowerCase(); const us = [...S.users.values()].filter(u => u.uid !== S.uid && (!q || (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q))); $('#ncList', o).innerHTML = us.length ? us.map(u => userRow(u, 'openUserClose')).join('') : '<div class="tx2 text-center py-6 text-sm">No users found. Ask your friends to sign up!</div>'; icons(); };
+   <input id="ncSearch" class="inp mb-2" placeholder="Search friends, or find people by name/email"><div id="ncList" style="max-height:48dvh;overflow:auto"></div>`);
+  const draw = () => { const q = $('#ncSearch', o).value.trim().toLowerCase(), fr = friendIds(); const us = q ? [...S.users.values()].filter(u => u.uid !== S.uid && ((u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q))) : [...fr].map(id => S.users.get(id)).filter(Boolean); $('#ncList', o).innerHTML = us.length ? us.map(u => userRow(u, 'openUser')).join('') : `<div class="tx2 text-center py-6 text-sm">${q ? 'No user matches your search.' : 'No friends yet — search a name or email to send a request.'}</div>`; icons(); };
   $('#ncSearch', o).oninput = draw; draw();
 }
 function newGroupModal() {
   let avatar = ''; const sel = new Set();
   const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">Create group</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
    <div class="flex items-center gap-3 mb-3"><label class="cursor-pointer"><div id="gAv" class="av" style="width:60px;height:60px;background:var(--inp);color:var(--tx2)">${I('camera', 'w-6 h-6')}</div><input id="gFile" type="file" accept="image/*" class="hidden"></label><input id="gName" class="inp" maxlength="40" placeholder="Group name"></div>
-   <input id="gSearch" class="inp mb-2" placeholder="Search members"><div id="gList" style="max-height:34dvh;overflow:auto"></div>
+   <input id="gSearch" class="inp mb-2" placeholder="Search friends"><div id="gList" style="max-height:34dvh;overflow:auto"></div>
    <button id="gCreate" class="btn btn-grad w-full mt-3">Create group</button>`, { wide: true });
-  const draw = () => { const q = $('#gSearch', o).value.trim().toLowerCase(); const us = [...S.users.values()].filter(u => u.uid !== S.uid && (!q || (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q))); $('#gList', o).innerHTML = us.map(u => userRow(u, 'noop', `<span class="badge" style="${sel.has(u.uid) ? '' : 'background:var(--glass2);color:transparent'}">✓</span>`).replace('data-act="noop"', `data-gsel="${u.uid}"`)).join(''); icons(); };
+  const draw = () => { const q = $('#gSearch', o).value.trim().toLowerCase(), fr = [...friendIds()].map(id => S.users.get(id)).filter(Boolean); const us = fr.filter(u => !q || (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)); if (!us.length) { $('#gList', o).innerHTML = `<div class="tx2 text-center py-6 text-sm">${fr.length ? 'No matching friends' : 'No friends yet'}</div>`; return; } $('#gList', o).innerHTML = us.map(u => userRow(u, 'noop', `<span class="badge" style="${sel.has(u.uid) ? '' : 'background:var(--glass2);color:transparent'}">✓</span>`).replace('data-act="noop"', `data-gsel="${u.uid}"`)).join(''); icons(); };
   o.addEventListener('click', e => { const r = e.target.closest('[data-gsel]'); if (r) { const u = r.dataset.gsel; sel.has(u) ? sel.delete(u) : sel.add(u); draw(); } });
   $('#gSearch', o).oninput = draw; draw();
   $('#gFile', o).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { avatar = await compressImage(f, 160, .8, 40000); $('#gAv', o).outerHTML = `<img id="gAv" src="${avatar}" class="av" style="width:60px;height:60px">`; } catch (er) { toast('Could not read that image'); } };
@@ -987,7 +1049,7 @@ function forwardModal(id) {
   const m = findMsg(id); if (!m) return; const sel = new Set();
   const chats = [...S.chats.values()].filter(c => c.lastMsg).sort((a, b) => (b.lastTs || 0) - (a.lastTs || 0)).map(c => ({ key: 'c:' + c.id, info: chatInfo(c) }));
   const have = new Set([...S.chats.values()].filter(c => c.type === 'direct').map(c => c.members.find(x => x !== S.uid)));
-  const people = [...S.users.values()].filter(u => u.uid !== S.uid && !have.has(u.uid)).map(u => ({ key: 'u:' + u.uid, info: { name: u.name, avatar: u.avatar } }));
+  const people = [...S.users.values()].filter(u => u.uid !== S.uid && !have.has(u.uid) && friendIds().has(u.uid)).map(u => ({ key: 'u:' + u.uid, info: { name: u.name, avatar: u.avatar } }));
   const all = [...chats, ...people];
   const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">Forward to…</h3><button class="ib" data-act="closeModal">${I('x')}</button></div><div class="glass2 rounded-xl px-3 py-2 mb-3 text-sm tx2 trunc">${esc(previewText(m))}</div><div id="fwList" style="max-height:42dvh;overflow:auto"></div><button id="fwGo" class="btn btn-grad w-full mt-3">Send</button>`);
   const draw = () => { $('#fwList', o).innerHTML = all.map(t => `<div class="row" data-fw="${t.key}"><div class="avw">${av(t.info, 42)}</div><b class="flex-1 trunc">${esc(t.info.name)}</b><span class="badge" style="${sel.has(t.key) ? '' : 'background:var(--glass2);color:transparent'}">✓</span></div>`).join(''); };
@@ -1017,7 +1079,7 @@ function pollModal() {
 function userInfoModal(uid) {
   const u = S.users.get(uid); if (!u) return;
   modal(`<div class="text-center"><div class="inline-block">${av(u, 110)}</div><h3 class="text-xl font-bold mt-3">${esc(u.name)}</h3><div class="tx2 text-sm">${esc(u.email || '')}</div><div class="text-sm mt-1" style="color:${online(u) ? '#4ade80' : 'var(--tx2)'}">${lastSeenText(u)}</div><p class="mt-3 glass2 rounded-2xl p-3 text-sm">${esc(u.bio || '')}</p>
-   <div class="flex gap-2 mt-4"><button class="btn btn-grad flex-1" data-act="openUserClose" data-uid="${uid}">${I('message-circle', 'w-4 h-4')}Message</button><button class="btn btn-ghost" data-act="callBackClose" data-uid="${uid}" data-t="audio">${I('phone', 'w-4 h-4')}</button><button class="btn btn-ghost" data-act="callBackClose" data-uid="${uid}" data-t="video">${I('video', 'w-4 h-4')}</button></div></div>`);
+   <div class="flex gap-2 mt-4">${reqBtnHTML(uid)}<button class="btn btn-ghost" data-act="callBackClose" data-uid="${uid}" data-t="audio">${I('phone', 'w-4 h-4')}</button><button class="btn btn-ghost" data-act="callBackClose" data-uid="${uid}" data-t="video">${I('video', 'w-4 h-4')}</button></div></div>`);
 }
 function groupInfoModal(c) {
   modal(`<div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold">Group info</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
@@ -1041,7 +1103,18 @@ function disappearModal() {
 }
 
 /* ============ calls (PeerJS + WebRTC) ============ */
-const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }, { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }] };
+const ICE = { iceServers: [
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun.relay.metered.ca:80" },
+  { urls: "turn:global.relay.metered.ca:80", username: "577323ddf45cfb4297981e58", credential: "6yWXWOgtuKOc5AGB" },
+  { urls: "turn:global.relay.metered.ca:443", username: "577323ddf45cfb4297981e58", credential: "6yWXWOgtuKOc5AGB" },
+  { urls: "turns:global.relay.metered.ca:443?transport=tcp", username: "577323ddf45cfb4297981e58", credential: "6yWXWOgtuKOc5AGB" },
+  { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
+  { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
+  { urls: "turn:freeturn.net:3478", username: "free", credential: "free" },
+  { urls: "turn:anyfirewall.com:443?transport=tcp", username: "webrtc", credential: "webrtc" },
+  { urls: "turn:relay1.expressturn.com:3478", username: "00000002", credential: "4FZfD6h8w8mJv9kK" }
+] };
 function initPeer() {
   if (!S.uid) return; try { S.peer?.destroy(); } catch (e) {}
   const peer = new Peer({ config: ICE, debug: 0 }); S.peer = peer;
@@ -1057,17 +1130,17 @@ function initPeer() {
 }
 async function getMedia(type) {
   if (!navigator.mediaDevices?.getUserMedia) throw new Error('Calls need HTTPS (or localhost).');
-  try { return await navigator.mediaDevices.getUserMedia({ audio: true, video: type === 'video' ? { facingMode: 'user', width: 640, height: 480 } : false }); }
+  try { return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: type === 'video' ? { facingMode: 'user', width: 640, height: 480 } : false }); }
   catch (e) { if (type === 'video') { const s = await navigator.mediaDevices.getUserMedia({ audio: true }); toast('Camera unavailable — continuing with audio only'); return s; } throw e; }
 }
 async function startCall(type, uid) {
   if (S.call) return toast('You are already in a call');
   const c = S.chats.get(S.activeChatId);
   if (!uid) { if (!c) return; if (c.type === 'group') return toast('Calls are available in one-to-one chats'); uid = c.members.find(x => x !== S.uid); }
-  const other = S.users.get(uid); if (!other) return; if (!S.peerId) return toast('Call service is still connecting — try again in a moment');
+  const other = S.users.get(uid); if (!other) return; if (uid === S.uid) return toast("You can't call yourself"); if (!S.peerId) return toast('Call service is still connecting — try again in a moment');
   if (!other.peerId) return toast(`${other.name} hasn't opened BondhuAdda yet`);
   let stream; try { stream = await getMedia(type); } catch (e) { return toast('Allow microphone' + (type === 'video' ? ' & camera' : '') + ' access to call'); }
-  const chatId = await ensureDirect(uid), ref = doc(collection(db, 'calls')), m = me();
+  const chatId = directId(S.uid, uid), cc = S.chats.get(chatId); if (!cc || cc.status === 'pending') { stream.getTracks().forEach(t => t.stop()); return toast('Send a friend request first — you can call once they accept'); } const ref = doc(collection(db, 'calls')), m = me();
   const hasVideo = stream.getVideoTracks().length > 0;
   try { await setDoc(ref, { callerId: S.uid, callerName: m.name, calleeId: uid, calleeName: other.name, participants: [S.uid, uid], type, status: 'ringing', callerPeerId: S.peerId, calleePeerId: '', chatId, createdAt: Date.now(), answeredAt: null, endedAt: null, duration: 0 }); } catch (e) { stream.getTracks().forEach(t => t.stop()); onErr(e); return toast('Could not start the call'); }
   S.call = { id: ref.id, role: 'caller', type, stream, other, hasVideo, accepted: false, connected: false, startedAt: null };
@@ -1088,9 +1161,17 @@ function watchCall(id) {
   }, onErr);
 }
 function bindMedia(call) {
-  call.on('stream', rs => { const c = S.call; if (!c) return; $('#remoteVid').srcObject = rs; $('#remoteVid').play().catch(() => {}); if (rs.getVideoTracks().length) $('#acAvatar').classList.add('hidden'); markConnected(); });
+  call.on('stream', rs => {
+    const c = S.call; if (!c || rs.id === c.stream?.id) return;
+    const v = $('#remoteVid'), au = $('#remoteAud'); v.muted = true; v.srcObject = rs; au.srcObject = rs; au.volume = 1;
+    const go = () => { v.play().catch(() => {}); return au.play(); };
+    go().catch(() => { toast('Tap anywhere to enable call sound'); const once = () => { go().catch(() => {}); removeEventListener('pointerdown', once, true); }; addEventListener('pointerdown', once, true); });
+    if (rs.getVideoTracks().length) $('#acAvatar').classList.add('hidden'); markConnected();
+  });
   call.on('close', () => { if (S.call && !S.call.ending) endCall(); });
   call.on('error', () => { if (S.call && !S.call.ending) endCall(); });
+  const watchIce = () => { const pc = call.peerConnection; if (!pc) return setTimeout(watchIce, 300); pc.addEventListener('iceconnectionstatechange', () => { if (pc.iceConnectionState === 'failed' && S.call && !S.call.ending) { toast('Network blocked the call media — a TURN server is needed'); } }); };
+  watchIce();
 }
 function markConnected() {
   const c = S.call; if (!c || c.connected) return; c.connected = true; c.startedAt = Date.now(); Snd.stopRing();
@@ -1117,7 +1198,7 @@ function showCallUI(status) {
   const c = S.call, box = $('#callActive'); box.classList.add('on'); box.style.display = 'flex';
   $('#acName').textContent = c.other.name; $('#acStatus').textContent = status; $('#acAvBig').innerHTML = av(c.other, 120);
   const lv = $('#localVid'); lv.srcObject = c.stream; lv.classList.toggle('hidden', !c.hasVideo); $('#acAvatar').classList.remove('hidden'); $('#remoteVid').srcObject = null;
-  $('#btnCam').classList.toggle('hidden', !c.hasVideo);
+  $('#btnCam').classList.toggle('hidden', !c.hasVideo); $('#btnShare').classList.toggle('hidden', !(c.hasVideo && navigator.mediaDevices?.getDisplayMedia));
   $('#btnMute').innerHTML = I('mic', 'w-6 h-6'); $('#btnCam').innerHTML = I('video', 'w-6 h-6'); icons();
 }
 async function endCall() {
@@ -1129,7 +1210,7 @@ function cleanupCall() {
   const c = S.call; Snd.stopRing(); if (!c) return;
   clearTimeout(c.ringTimeout); clearInterval(c.timer); if (c.unsub) c.unsub();
   try { c.mediaConn?.close(); } catch (e) {} c.stream?.getTracks().forEach(t => t.stop());
-  S.call = null; const box = $('#callActive'); box.classList.remove('on'); box.style.display = ''; $('#remoteVid').srcObject = null; $('#localVid').srcObject = null;
+  S.call = null; const box = $('#callActive'); box.classList.remove('on'); box.style.display = ''; $('#remoteVid').srcObject = null; $('#remoteAud').srcObject = null; $('#localVid').srcObject = null; $('#localVid').style.transform = 'scaleX(-1)';
 }
 (function drag() {
   const box = $('#callActive'), h = $('#callHandle'); let sx, sy, ox, oy, on = false;
@@ -1151,7 +1232,7 @@ const A = {
   openChat(d) { openChat(d.id); },
   back() { closeChat(); },
   newChat() { newChatModal(); }, newGroup() { $$('.overlay').forEach(x => x.close()); newGroupModal(); },
-  openUser(d) { openDirect(d.uid); }, openUserClose(d) { $$('.overlay').forEach(x => x.close()); openDirect(d.uid); },
+  openUser(d) { userInfoModal(d.uid); }, openUserClose(d) { $$('.overlay').forEach(x => x.close()); openDirect(d.uid); },
   userInfo(d) { userInfoModal(d.uid); },
   toggleTheme() { applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light'); if (S.tab === 'settings') renderBody(true); },
   msgmenu(d, t, e) { const r = t.getBoundingClientRect(); showMsgMenu(d.id, r.left - 150, r.bottom + 4); },
@@ -1233,16 +1314,42 @@ const A = {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })); a.download = 'BondhuAdda-' + chatInfo(c).name + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   },
   async shareScreen(d, t) {
-    const c = S.call; if (!c?.mediaConn) return toast('Start a call first');
+    const c = S.call; if (!c?.mediaConn) return toast('Start a video call first');
+    if (!navigator.mediaDevices?.getDisplayMedia) return toast('Screen sharing is not supported on this browser (use a desktop browser)');
+    if (c.sharing) { c.stopShare?.(); return; }
+    const sn = c.mediaConn.peerConnection?.getSenders().find(x => x.track?.kind === 'video'); if (!sn) return toast('Screen share works in video calls only');
     try {
-      const ds = await navigator.mediaDevices.getDisplayMedia({ video: true }), tr = ds.getVideoTracks()[0];
-      const sn = c.mediaConn.peerConnection.getSenders().find(x => x.track?.kind === 'video'); if (!sn) return toast('Screen share needs a video call');
-      const old = sn.track; await sn.replaceTrack(tr); tr.onended = () => sn.replaceTrack(old);
-    } catch (e) { toast('Screen share cancelled'); }
+      const ds = await navigator.mediaDevices.getDisplayMedia({ video: true }), tr = ds.getVideoTracks()[0], old = sn.track, lv = $('#localVid');
+      await sn.replaceTrack(tr); c.sharing = true; lv.srcObject = ds; lv.style.transform = 'none'; if (t) t.style.background = 'var(--grad, #8b5cf6)'; toast('Sharing your screen — tap again to stop');
+      c.stopShare = () => { if (!c.sharing) return; c.sharing = false; tr.stop(); sn.replaceTrack(old).catch(() => {}); lv.srcObject = c.stream; lv.style.transform = 'scaleX(-1)'; if (t) t.style.background = ''; };
+      tr.onended = () => c.stopShare();
+    } catch (e) { toast(e?.name === 'NotAllowedError' ? 'Screen share cancelled' : 'Could not start screen share'); }
   },
+  selBack() { S.sel.clear(); renderPanel(); },
+  selAll() { [...S.chats.values()].filter(c => c.lastMsg).forEach(c => S.sel.add(c.id)); renderPanel(); },
+  selRead() { [...S.sel].forEach(id => updateDoc(doc(db, 'chats', id), { [`unread.${S.uid}`]: 0 }).catch(() => {})); S.sel.clear(); renderPanel(); },
+  selPin() {
+    const ids = [...S.sel], pins = me().pinnedChats || [], un = ids.every(i => pins.includes(i));
+    if (!un && new Set([...pins, ...ids]).size > 3) return toast('You can pin up to 3 chats');
+    setPref('pinnedChats', ids, !un); S.sel.clear(); renderPanel(); toast(un ? 'Chat unpinned' : 'Chat pinned');
+  },
+  selMute() { const ids = [...S.sel], mut = me().mutedChats || [], un = ids.every(i => mut.includes(i)); setPref('mutedChats', ids, !un); S.sel.clear(); renderPanel(); toast(un ? 'Notifications on' : 'Chat muted'); },
+  selArchive() {
+    const ids = [...S.sel], arch = me().archivedChats || [], un = ids.every(i => arch.includes(i)); setPref('archivedChats', ids, !un);
+    if (!un && ids.includes(S.activeChatId)) closeChat(); S.sel.clear(); renderPanel(); toast(un ? 'Chat unarchived' : 'Chat archived');
+  },
+  selDel() {
+    const ids = [...S.sel]; const o = modal(`<h3 class="text-lg font-bold mb-2">Delete ${ids.length > 1 ? ids.length + ' chats' : 'this chat'}?</h3><p class="tx2 text-sm mb-4">Messages will be deleted for you only.</p><div class="flex gap-2"><button class="btn btn-ghost flex-1" data-act="closeModal">Cancel</button><button class="btn btn-red flex-1" id="sdGo">Delete</button></div>`);
+    $('#sdGo', o).onclick = () => { o.close(); const now = Date.now(); ids.forEach(id => updateDoc(doc(db, 'chats', id), { [`clearedAt.${S.uid}`]: now }).catch(onErr)); setPref('pinnedChats', ids, false); if (ids.includes(S.activeChatId)) closeChat(); S.sel.clear(); renderPanel(); toast('Deleted'); };
+  },
+  selMore(d, t) { const r = t.getBoundingClientRect(), el = document.createElement('div'); el.className = 'popmenu glass'; el.innerHTML = `<button class="mi" data-act="selAll">Select all</button><button class="mi" data-act="selRead">Mark as read</button>`; placeMenu(el, r.right - 200, r.bottom + 6); },
+  showArchive() { S.showArch = !S.showArch; S.sel.clear(); renderPanel(); },
   togglePriv(d, t) { updateDoc(doc(db, 'users', S.uid), { [d.k]: t.checked }).catch(onErr); },
-  acceptReq() { const id = S.activeChatId; updateDoc(doc(db, 'chats', id), { status: 'accepted', 'lastMsg.text': '🤝 Request accepted' }).then(() => { const c = S.chats.get(id); if (c) c.status = 'accepted'; renderChatHead(); }).catch(onErr); },
-  async declineReq() { const id = S.activeChatId; try { await deleteDoc(doc(db, 'chats', id)); S.chats.delete(id); closeChat(); toast('Request declined'); } catch (e) { onErr(e); } },
+  acceptReq(d) { const id = d?.id || S.activeChatId; if (!id) return; updateDoc(doc(db, 'chats', id), { status: 'accepted', 'lastMsg.text': '🤝 Request accepted' }).then(() => { const c = S.chats.get(id); if (c) c.status = 'accepted'; scheduleRender(); toast('Request accepted'); }).catch(onErr); },
+  acceptReqClose(d) { $$('.overlay').forEach(x => x.close()); A.acceptReq(d); },
+  async declineReq(d) { const id = d?.id || S.activeChatId; if (!id) return; try { await deleteDoc(doc(db, 'chats', id)); S.chats.delete(id); if (id === S.activeChatId) closeChat(); scheduleRender(); toast('Request declined'); } catch (e) { onErr(e); } },
+  declineReqClose(d) { $$('.overlay').forEach(x => x.close()); A.declineReq(d); },
+  async sendReq(d) { $$('.overlay').forEach(x => x.close()); if (!d.uid || d.uid === S.uid) return; await ensureDirect(d.uid); scheduleRender(); toast('Request sent'); },
   async toggleBlock() { const c = S.chats.get(S.activeChatId); if (!c) return; const u = chatInfo(c).uid, has = me().blocked?.includes(u); await updateDoc(doc(db, 'users', S.uid), { blocked: has ? arrayRemove(u) : arrayUnion(u) }).catch(onErr); toast(has ? 'Unblocked' : 'Blocked'); },
   pickImageVO() { S.voNext = true; $('#imgInput').click(); },
   openVO(d) {
@@ -1255,8 +1362,8 @@ const A = {
   },
   wallpaper() {
     const id = S.activeChatId; if (!id) return; const v = wpGet(id), cols = [['', ''], ['#22d3ee', '#0ea5e9'], ['#8b5cf6', '#6366f1'], ['#ec4899', '#f43f5e'], ['#22c55e', '#10b981'], ['#f59e0b', '#ef4444']];
-    const o = modal(`<h3 class="text-lg font-bold mb-3">Wallpaper &amp; bubble color</h3><button class="btn btn-ghost w-full" id="wpPick">${I('image', 'w-4 h-4')}Choose photo from gallery</button><input type="file" id="wpFile" accept="image/*" class="hidden"><label class="text-xs tx2 font-semibold mt-3 block">Blur</label><input id="wpBlur" type="range" min="0" max="20" value="${v.blur || 0}" class="w-full"><label class="text-xs tx2 font-semibold block">Dim</label><input id="wpDim" type="range" min="0" max="80" value="${v.dim || 0}" class="w-full"><label class="text-xs tx2 font-semibold mt-2 block">Sent bubble color</label><div class="flex gap-2 flex-wrap mt-1">${cols.map((c, i) => `<button class="swatch" data-i="${i}" style="background:${c[0] ? `linear-gradient(135deg,${c[0]},${c[1]})` : 'var(--glass2)'}"></button>`).join('')}<input type="color" id="wpCol" value="${v.c1 || '#8b5cf6'}" style="width:34px;height:34px;border:0;background:none"></div><div class="flex gap-2 mt-4"><button class="btn btn-ghost flex-1" id="wpReset">Reset</button><button class="btn btn-grad flex-1" data-act="closeModal">Done</button></div>`);
-    const cur = () => wpGet(id), set = p => wpSet(id, { ...cur(), ...p });
+    const o = modal(`<h3 class="text-lg font-bold mb-3">Wallpaper &amp; bubble color</h3><button class="btn btn-ghost w-full" id="wpPick">${I('image', 'w-4 h-4')}Choose photo from gallery</button><input type="file" id="wpFile" accept="image/*" class="hidden"><label class="text-xs tx2 font-semibold mt-3 block">Blur</label><input id="wpBlur" type="range" min="0" max="20" value="${v.blur || 0}" class="w-full"><label class="text-xs tx2 font-semibold block">Dim</label><input id="wpDim" type="range" min="0" max="80" value="${v.dim || 0}" class="w-full"><label class="text-xs tx2 font-semibold mt-2 block">Sent bubble color</label><div class="flex gap-2 flex-wrap mt-1">${cols.map((c, i) => `<button class="swatch" data-i="${i}" style="background:${c[0] ? `linear-gradient(135deg,${c[0]},${c[1]})` : 'var(--glass2)'}"></button>`).join('')}<input type="color" id="wpCol" value="${(v.c2 || '#8b5cf6')}" style="width:34px;height:34px;border:0;background:none"></div><div class="flex gap-2 mt-4"><button class="btn btn-ghost flex-1" id="wpReset">Reset</button><button class="btn btn-grad flex-1" data-act="closeModal">Done</button></div>`);
+    const cur = () => wpGet(id), set = pt => wpSet(id, { ...cur(), ...pt });
     $('#wpPick', o).onclick = () => $('#wpFile', o).click();
     $('#wpFile', o).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { set({ img: await compressImage(f, 1280, .7, 380000) }); } catch (er) { toast('Could not read that image'); } };
     $('#wpBlur', o).oninput = e => set({ blur: +e.target.value }); $('#wpDim', o).oninput = e => set({ dim: +e.target.value });
@@ -1274,6 +1381,7 @@ document.addEventListener('click', e => {
   fn(t.dataset, t, e);
   if (inMenu && !keep) inMenu.remove();
 });
+bindChatSelection();
 addEventListener('beforeunload', () => { if (S.call) { try { updateDoc(doc(db, 'calls', S.call.id), { status: S.call.accepted ? 'ended' : 'canceled', endedAt: Date.now() }); } catch (e) {} } });
 icons();
 </script>
