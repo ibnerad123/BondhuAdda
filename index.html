@@ -155,6 +155,69 @@ input,textarea{font:inherit;color:inherit}
 .selbar .cnt{font-size:20px;font-weight:600;margin-left:6px;flex:1}
 .selbar button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#fff;background:none;border:0;cursor:pointer}
 .selbar button:hover,.selbar button:active{background:rgba(255,255,255,.16)}
+
+#splash{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#groupCallActive{position:fixed;z-index:96;display:none;overflow:hidden;border-radius:28px;background:#05050A;width:min(94vw,720px);height:min(86dvh,640px);right:24px;bottom:24px;flex-direction:column}
+#groupCallActive.on{display:flex}
+@media(max-width:767px){#groupCallActive{inset:0!important;width:100%;height:100dvh;border-radius:0;right:0;bottom:0}}
+#gcGrid{flex:1;min-height:0;display:grid;gap:8px;padding:68px 10px 104px;grid-template-columns:1fr;grid-auto-rows:1fr;overflow:hidden}
+#gcGrid.n2{grid-template-columns:repeat(2,1fr)}
+#gcGrid.n3,#gcGrid.n4{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+#gcGrid.n5,#gcGrid.n6{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}
+@media(max-width:767px){#gcGrid.n2{grid-template-columns:1fr;grid-template-rows:repeat(2,1fr)}}
+.gc-tile{position:relative;border-radius:20px;overflow:hidden;background:#0d0e1a;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;min-height:0}
+.gc-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05050A}
+.gc-tile .gc-av{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.gc-tile .gc-lbl{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:10px;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;backdrop-filter:blur(6px)}
+
+.call-pill{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(10,12,20,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 34px rgba(0,0,0,.55);max-width:calc(100% - 16px)}
+.call-pill button{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#fff;background:rgba(255,255,255,.12);transition:.15s}
+.call-pill button:hover{background:rgba(255,255,255,.22)}
+.call-pill button.end-red{background:#ef4444!important;color:#fff}
+.call-pill button.end-red:hover{background:#dc2626!important}
+#localVid{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#localVid:active{cursor:grabbing}
+.usug{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;background:rgba(56,189,248,.16);color:#38bdf8;border:1px solid rgba(56,189,248,.35);cursor:pointer;margin:2px 4px 0 0}
+.usug:hover{background:rgba(56,189,248,.28)}
+
+.gbadge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;flex:none}
+.gbadge.owner{background:linear-gradient(135deg,rgba(34,211,238,.28),rgba(139,92,246,.38));color:#fff;border:1px solid rgba(34,211,238,.45)}
+.gbadge.admin{background:rgba(56,189,248,.16);color:#38bdf8;border:1px solid rgba(56,189,248,.35)}
+.smusic-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;backdrop-filter:blur(8px);max-width:85%}
+.msong{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:var(--inp);border:1px solid var(--brd);margin-bottom:6px}
+.msong.sel{border-color:var(--acc);background:rgba(34,211,238,.12)}
+
+#ludoScreen{position:fixed;inset:0;z-index:85;background:var(--bg);display:none;flex-direction:column;overflow:hidden}
+#ludoScreen.on{display:flex}
+.ludo-top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--brd);background:var(--glass);backdrop-filter:blur(18px);flex:none}
+.ludo-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:10px 10px 18px;gap:10px}
+.ludo-lobby{width:100%;max-width:440px;margin:auto;border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.ludo-board-wrap{width:100%;max-width:430px;aspect-ratio:1/1;border-radius:18px;overflow:hidden;border:2px solid var(--brd);box-shadow:0 16px 40px rgba(0,0,0,.45);background:#fff;flex:none;position:relative}
+.ludo-board-wrap svg{width:100%;height:100%;display:block}
+.ludo-tok{cursor:pointer;transition:transform .18s ease}
+.ludo-tok.movable circle.tok-ring{animation:ludoPulse 1s infinite}
+@keyframes ludoPulse{0%,100%{stroke-opacity:1;stroke-width:0.22}50%{stroke-opacity:.35;stroke-width:0.36}}
+.ludo-ctrl{width:100%;max-width:430px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:18px;flex:none}
+.ludo-dice{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#fff,#e2e8f0);color:#0f172a;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.7);cursor:pointer;flex:none;transition:transform .15s}
+.ludo-dice:active{transform:scale(.92)}
+.ludo-dice.spin{animation:diceSpin .35s linear infinite}
+.ludo-dice.ready{box-shadow:0 0 0 3px #22d3ee,0 6px 20px rgba(34,211,238,.55)}
+@keyframes diceSpin{0%{transform:rotate(0deg) scale(1.06)}50%{transform:rotate(180deg) scale(.94)}100%{transform:rotate(360deg) scale(1.06)}}
+.ludo-pcard{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;font-size:12px;font-weight:600;border:1px solid var(--brd);background:var(--inp)}
+.ludo-pcard.act{border-color:#22d3ee;box-shadow:0 0 12px rgba(34,211,238,.35)}
+.ludo-chat{width:100%;max-width:430px;border-radius:18px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;flex:none}
+.ludo-msgs{max-height:115px;min-height:60px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:2px}
+.ludo-msg{align-self:flex-start;max-width:88%;background:var(--inp);border:1px solid var(--brd);border-radius:12px;padding:4px 9px;font-size:12.5px;line-height:1.3}
+.ludo-msg.me{align-self:flex-end;background:var(--me)}
+.ludo-msg b{font-size:10.5px;display:block;opacity:.85}
+.ludo-quick{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
+.ludo-quick button{flex:none;font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--glass2);border:1px solid var(--brd);white-space:nowrap}
+.ludo-quick button:hover{background:rgba(34,211,238,.2)}
+.ludo-voice-on{background:#16a34a!important;color:#fff!important}
+.dice-nav-ico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;line-height:0}
+
+.ludo-tscore{width:100%;max-width:430px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:14px;font-size:12px;font-weight:700;flex:none}
+.ludo-tscore .ts{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--inp);border:1px solid var(--brd)}
 </style>
 <link rel="manifest" id="pwaManifest">
 <script>
@@ -167,8 +230,11 @@ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.ser
 <body>
 <div class="aurora"><i></i><i></i><i></i></div>
 
+<!-- SPLASH -->
+<div id="splash"><div id="splashLogo" class="pulse rounded-[28px]"></div><h1 class="text-3xl font-extrabold grad-text">BondhuAdda</h1></div>
+
 <!-- AUTH -->
-<div id="auth" class="fixed inset-0 z-10 flex items-center justify-center p-4 overflow-auto">
+<div id="auth" class="hidden fixed inset-0 z-10 flex items-center justify-center p-4 overflow-auto">
   <div class="glass w-full max-w-md rounded-[28px] p-7 my-auto">
     <div class="flex flex-col items-center mb-5">
       <div id="authLogo"></div>
@@ -187,6 +253,10 @@ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.ser
             <input type="file" id="authAvatarInput" accept="image/*" class="hidden">
           </label>
           <input id="fName" class="inp" placeholder="Nickname" maxlength="30">
+        </div>
+        <div>
+          <input id="fUsername" class="inp" placeholder="Username (e.g. @fayaz or @fayaz_123)" maxlength="26" autocomplete="off">
+          <div id="uSuggest" class="mt-1.5 flex flex-wrap gap-1 hidden"></div>
         </div>
       </div>
       <input id="fEmail" type="email" class="inp" placeholder="Email address" autocomplete="email" required>
@@ -259,20 +329,57 @@ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.ser
   </div>
 </div>
 <div id="callActive" class="glass">
-  <div id="callHandle" class="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-5 py-4" style="background:linear-gradient(#000a,transparent);cursor:move;color:#fff">
-    <div class="min-w-0"><div id="acName" class="font-bold trunc"></div><div id="acStatus" class="text-sm opacity-80">Calling…</div></div>
-    <span class="text-xs opacity-70 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>BondhuAdda</span>
+  <div id="callHandle" class="absolute top-0 inset-x-0 z-20 flex flex-col items-center text-center px-5 pt-4 pb-6" style="background:linear-gradient(#000c,transparent);cursor:move;color:#fff">
+    <div id="acName" class="font-bold text-lg trunc max-w-[85%]"></div>
+    <div class="text-[11px] opacity-80 flex items-center gap-1 mt-0.5"><i data-lucide="lock" class="w-3 h-3"></i><span>End-to-end encrypted</span></div>
+    <div id="acStatus" class="text-sm font-medium opacity-90 mt-1">Calling...</div>
   </div>
   <audio id="remoteAud" autoplay playsinline></audio>
   <video id="remoteVid" autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover"></video>
   <div id="acAvatar" class="absolute inset-0 flex flex-col items-center justify-center z-10" style="background:radial-gradient(circle at 50% 35%,rgba(139,92,246,.45),#05050A 70%)"><div id="acAvBig" class="pulse rounded-full"></div></div>
-  <video id="localVid" autoplay playsinline muted class="absolute z-20 rounded-2xl object-cover border border-white/30 shadow-xl" style="width:110px;height:150px;right:14px;top:72px;transform:scaleX(-1)"></video>
-  <div class="absolute bottom-0 inset-x-0 z-20 flex justify-center gap-4 pb-7 pt-12" style="background:linear-gradient(transparent,#000a)">
-    <button id="btnMute" data-act="toggleMute" class="ib glass2" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="mic" class="w-6 h-6"></i></button>
-    <button id="btnCam" data-act="toggleCam" class="ib glass2" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="video" class="w-6 h-6"></i></button>
-    <button id="btnShare" data-act="shareScreen" class="ib glass2" title="Share screen" style="width:56px;height:56px;border-radius:50%;color:#fff"><i data-lucide="monitor-up" class="w-6 h-6"></i></button>
-    <button data-act="endCall" class="ib btn-red" style="width:56px;height:56px;border-radius:50%"><i data-lucide="phone-off" class="w-6 h-6"></i></button>
+  <video id="localVid" autoplay playsinline muted class="absolute z-30 rounded-2xl object-cover border border-white/30 shadow-xl" style="width:104px;height:144px;right:14px;top:86px;transform:scaleX(-1)"></video>
+  <div class="absolute bottom-0 inset-x-0 z-20 flex justify-center pb-6 pt-10" style="background:linear-gradient(transparent,#000a)">
+    <div class="call-pill">
+      <button id="btnMute" data-act="toggleMute" title="Mute"><i data-lucide="mic" class="w-5 h-5"></i></button>
+      <button id="btnCam" data-act="toggleCam" title="Video"><i data-lucide="video" class="w-5 h-5"></i></button>
+      <button id="btnSwitchCam" data-act="switchCam" title="Switch Camera"><i data-lucide="switch-camera" class="w-5 h-5"></i></button>
+      <button id="btnSpeaker" data-act="toggleSpeaker" title="Speaker"><i data-lucide="volume-2" class="w-5 h-5"></i></button>
+      <button id="btnShare" data-act="shareScreen" title="Share"><i data-lucide="monitor-up" class="w-5 h-5"></i></button>
+      <button data-act="endCall" class="end-red" title="End"><i data-lucide="phone-off" class="w-5 h-5"></i></button>
+    </div>
   </div>
+</div>
+
+<div id="groupCallActive" class="glass">
+  <div id="gcHandle" class="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-5 py-4" style="background:linear-gradient(#000b,transparent);cursor:move;color:#fff">
+    <div class="min-w-0"><div id="gcName" class="font-bold trunc"></div><div id="gcStatus" class="text-sm opacity-80">Calling…</div></div>
+    <span class="text-xs opacity-70 flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i><span id="gcCount">1</span></span>
+  </div>
+  <div id="gcAudios" class="hidden"></div>
+  <div id="gcGrid"></div>
+  <div class="absolute bottom-0 inset-x-0 z-20 flex justify-center gap-3 pb-7 pt-10" style="background:linear-gradient(transparent,#000c)">
+    <button id="gcBtnMute" data-act="gcToggleMute" class="ib glass2" title="Mute" style="width:54px;height:54px;border-radius:50%;color:#fff"><i data-lucide="mic" class="w-6 h-6"></i></button>
+    <button id="gcBtnCam" data-act="gcToggleCam" class="ib glass2" title="Camera On/Off" style="width:54px;height:54px;border-radius:50%;color:#fff"><i data-lucide="video" class="w-6 h-6"></i></button>
+    <button id="gcBtnSwitch" data-act="gcSwitchCam" class="ib glass2" title="Switch Camera" style="width:54px;height:54px;border-radius:50%;color:#fff"><i data-lucide="switch-camera" class="w-6 h-6"></i></button>
+    <button id="gcBtnSpeaker" data-act="gcToggleSpeaker" class="ib glass2" title="Speaker" style="width:54px;height:54px;border-radius:50%;color:#fff"><i data-lucide="volume-2" class="w-6 h-6"></i></button>
+    <button data-act="endGroupCall" class="ib btn-red" title="End Call" style="width:54px;height:54px;border-radius:50%"><i data-lucide="phone-off" class="w-6 h-6"></i></button>
+  </div>
+</div>
+
+<!-- LUDO GAME -->
+<div id="ludoScreen">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="ludo-top relative z-10">
+    <button class="ib" data-act="closeLudo" title="Back"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+    <div class="flex-1 min-w-0">
+      <div class="font-extrabold grad-text text-lg leading-tight">BondhuAdda Ludo</div>
+      <div id="ludoSub" class="text-xs tx2 trunc">2–4 Players · Online &amp; Bot</div>
+    </div>
+    <button id="ludoVoiceBtn" class="hidden btn btn-ghost" style="padding:7px 11px;font-size:12px;border-radius:999px" data-act="ludoToggleVoice"><i data-lucide="mic-off" class="w-4 h-4"></i><span>Voice</span></button>
+    <button id="ludoInviteBtn" class="hidden ib" data-act="ludoInvite" title="Invite Friend"><i data-lucide="user-plus" class="w-5 h-5"></i></button>
+  </div>
+  <div id="ludoAudios" class="hidden"></div>
+  <div id="ludoBody" class="ludo-body relative z-10"></div>
 </div>
 
 <!-- STORY VIEWER -->
@@ -352,7 +459,7 @@ const Snd = {
   get c() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); return this.ctx; },
   tone(f, t0, d, v = .08) { const c = this.c, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; const t = c.currentTime + t0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + .05); },
   blip() { try { this.tone(880, 0, .12); this.tone(1175, .12, .16); } catch (e) {} },
-  ring(incoming) { this.stopRing(); const play = () => { try { if (incoming) { this.tone(660, 0, .35, .12); this.tone(880, .4, .35, .12); } else this.tone(440, 0, .6, .05); } catch (e) {} }; play(); this.ringTimer = setInterval(play, incoming ? 1800 : 2600); },
+  ring(mode) { this.stopRing(); const play = () => { try { if (mode === true || mode === 'incoming') { this.tone(660, 0, .35, .14); this.tone(880, .4, .35, .14); } else if (mode === 'ringing') { this.tone(520, 0, .45, .15); this.tone(660, .48, .45, .15); } else { this.tone(440, 0, .28, .05); this.tone(440, .42, .28, .05); } } catch (e) {} }; play(); this.ringTimer = setInterval(play, mode === true || mode === 'incoming' ? 1800 : mode === 'ringing' ? 2000 : 3200); },
   stopRing() { clearInterval(this.ringTimer); this.ringTimer = null; }
 };
 
@@ -361,7 +468,7 @@ const S = {
   user: null, uid: null, users: new Map(), chats: new Map(), starred: new Map(), stories: [], calls: [],
   tab: 'chats', q: '', activeChatId: null, msgs: [], msgUnsub: null, replyTo: null, editing: null, pendingImage: null,
   chatSearch: '', forceBottom: false, unlocked: new Set(), unsubs: [], typingSeen: {}, audio: null, rec: null,
-  peer: null, peerId: null, call: null, incoming: null, pendingScroll: null, usersReady: false, hb: null, toastShown: false
+  peer: null, peerId: null, call: null, gcall: null, incoming: null, pendingScroll: null, usersReady: false, hb: null, toastShown: false
 };
 const me = () => S.users.get(S.uid) || { uid: S.uid, name: S.user?.displayName || 'Me', avatar: '', bio: '' };
 const online = u => !!(u && !u.hideOnline && u.isOnline && Date.now() - (u.lastSeen || 0) < 100000);
@@ -371,6 +478,23 @@ function lastSeenText(u) {
   return 'last seen ' + new Date(d).toLocaleDateString([], { day: 'numeric', month: 'short' }) + ' at ' + fmtTime(d);
 }
 async function nickTaken(n, except) { try { const q = await getDocs(query(collection(db, 'users'), where('nick', '==', n.trim().toLowerCase()))); return q.docs.some(d => d.id !== except); } catch (e) { return false; } }
+const cleanUsername = v => String(v || '').trim().replace(/^@+/, '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24);
+const fmtUsername = u => u?.username ? '@' + cleanUsername(u.username) : (u?.name ? '@' + cleanUsername(u.name) : '@user');
+async function usernameTaken(u, except) {
+  const c = cleanUsername(u); if (!c) return false;
+  try { const q = await getDocs(query(collection(db, 'users'), where('username', '==', c))); return q.docs.some(d => d.id !== except); } catch (e) { return false; }
+}
+async function suggestUsernames(base) {
+  const b = (cleanUsername(base) || 'user').replace(/_?\d+$/, '').slice(0, 16) || 'user';
+  const out = []; let tries = 0;
+  while (out.length < 3 && tries < 20) {
+    tries++;
+    const num = Math.floor(10 + Math.random() * 9899);
+    const cand = `${b}_${num}`;
+    if (!out.includes(cand) && !(await usernameTaken(cand))) out.push(cand);
+  }
+  return out;
+}
 const gateState = c => { if (!c || c.type === 'group') return ''; const o = c.members.find(x => x !== S.uid), ou = S.users.get(o); if (me().blocked?.includes(o)) return 'blockedByMe'; if (ou?.blocked?.includes(S.uid)) return 'blockedMe'; if (c.status === 'pending') return c.requestedBy === S.uid ? 'sent' : 'incoming'; return ''; };
 const wpGet = id => { try { return JSON.parse(localStorage.getItem('ba_wp_' + id) || '{}'); } catch (e) { return {}; } };
 const wpSet = (id, v) => { try { localStorage.setItem('ba_wp_' + id, JSON.stringify(v)); } catch (e) { toast('Image too large to save'); } applyChatStyle(id, true); };
@@ -424,7 +548,7 @@ function modal(html, { wide = false, onClose } = {}) {
   o.addEventListener('mousedown', e => { if (e.target === o) close(); });
   o.close = close; $('#overlays').appendChild(o); icons(); return o;
 }
-function closeMenus() { $$('.popmenu').forEach(m => m.remove()); }
+function closeMenus() { if ($('#emojiPop')) closeEmojiPicker(false); $$('.popmenu').forEach(m => m.remove()); }
 function placeMenu(el, x, y) {
   document.body.appendChild(el); const r = el.getBoundingClientRect();
   el.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
@@ -433,7 +557,7 @@ function placeMenu(el, x, y) {
 
 /* ============ AUTH ============ */
 let authMode = 'login', signupAvatar = '';
-$('#authLogo').innerHTML = logoSVG(72); $('#railLogo').innerHTML = logoSVG(42); $('#panelLogo').innerHTML = logoSVG(34); $('#emptyLogo').innerHTML = logoSVG(96);
+$('#splashLogo').innerHTML = logoSVG(88); $('#authLogo').innerHTML = logoSVG(72); $('#railLogo').innerHTML = logoSVG(42); $('#panelLogo').innerHTML = logoSVG(34); $('#emptyLogo').innerHTML = logoSVG(96);
 const authErrMap = { 'auth/invalid-credential': 'Wrong email or password.', 'auth/user-not-found': 'No account found with this email.', 'auth/wrong-password': 'Wrong password.', 'auth/email-already-in-use': 'This email is already registered — please log in.', 'auth/weak-password': 'Password must be at least 6 characters.', 'auth/invalid-email': 'Please enter a valid email address.', 'auth/network-request-failed': 'Network error. Check your connection.', 'auth/operation-not-allowed': 'Enable Email/Password sign-in in Firebase Console → Authentication → Sign-in method.', 'auth/too-many-requests': 'Too many attempts. Try again later.' };
 $('#authAvatarInput').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -445,10 +569,23 @@ $('#authForm').addEventListener('submit', async e => {
   try {
     if (authMode === 'signup') {
       const name = $('#fName').value.trim(); if (!name) throw { message: 'Please enter a nickname.' }; if (await nickTaken(name)) throw { message: 'That nickname is already taken — pick another.' };
+      const rawU = $('#fUsername').value.trim();
+      const uname = cleanUsername(rawU);
+      const sugBox = $('#uSuggest');
+      if (sugBox) { sugBox.innerHTML = ''; sugBox.classList.add('hidden'); }
+      if (!uname || uname.length < 3) throw { message: 'Enter a username (min 3 characters, letters/numbers/_).' };
+      if (await usernameTaken(uname)) {
+        const sugs = await suggestUsernames(uname);
+        if (sugBox && sugs.length) {
+          sugBox.innerHTML = `<span class="text-xs tx2 w-full">Try one of these:</span>` + sugs.map(x => `<button type="button" class="usug" data-act="pickUserSug" data-u="${x}">@${x}</button>`).join('');
+          sugBox.classList.remove('hidden');
+        }
+        throw { message: 'Already taken' };
+      }
       S.signingUp = true;
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await updateProfile(cred.user, { displayName: name });
-      await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, name, nick: name.toLowerCase(), email: email.toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: signupAvatar || '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' }, { merge: true });
+      await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, name, nick: name.toLowerCase(), username: uname, email: email.toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: signupAvatar || '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' }, { merge: true });
       S.signingUp = false; boot(cred.user);
     } else await signInWithEmailAndPassword(auth, email, pass);
   } catch (err) { S.signingUp = false; $('#authErr').textContent = authErrMap[err.code] || err.message || 'Something went wrong.'; }
@@ -456,7 +593,7 @@ $('#authForm').addEventListener('submit', async e => {
 });
 onAuthStateChanged(auth, user => {
   if (S.signingUp) return;
-  if (user) boot(user); else { $('#auth').classList.remove('hidden'); $('#app').classList.remove('on'); }
+  if (user) boot(user); else { $('#splash')?.classList.add('hidden'); $('#auth').classList.remove('hidden'); $('#app').classList.remove('on'); }
 });
 
 /* ============ BOOT ============ */
@@ -465,10 +602,20 @@ async function boot(user) {
   S.user = user; S.uid = user.uid;
   try {
     const ref = doc(db, 'users', user.uid), snap = await getDoc(ref);
-    if (!snap.exists()) await setDoc(ref, { uid: user.uid, name: user.displayName || (user.email ? user.email.split('@')[0] : 'Guest'), email: (user.email || '').toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' });
-    else await updateDoc(ref, { isOnline: true, lastSeen: Date.now() });
+    if (!snap.exists()) {
+      const nm = user.displayName || (user.email ? user.email.split('@')[0] : 'Guest');
+      const autoU = (cleanUsername(nm) || 'user').slice(0, 14) + Math.floor(100 + Math.random() * 8999);
+      await setDoc(ref, { uid: user.uid, name: nm, username: autoU, email: (user.email || '').toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' });
+    } else {
+      const d = snap.data(), upd = { isOnline: true, lastSeen: Date.now() };
+      if (!d.username) {
+        const base = (cleanUsername(d.name || user.displayName || 'user') || 'user').slice(0, 14);
+        upd.username = base + Math.floor(100 + Math.random() * 8999);
+      }
+      await updateDoc(ref, upd);
+    }
   } catch (e) { onErr(e); }
-  $('#auth').classList.add('hidden'); $('#app').classList.add('on');
+  $('#splash')?.classList.add('hidden'); $('#auth').classList.add('hidden'); $('#app').classList.add('on');
   S.tab = 'chats'; renderNav(); renderPanel(); renderMeRail(); icons();
   startListeners(); initPeer();
   S.hb = setInterval(() => updateDoc(doc(db, 'users', S.uid), { isOnline: true, lastSeen: Date.now() }).catch(() => {}), 30000);
@@ -504,8 +651,13 @@ function startListeners() {
     S.calls = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     snap.docChanges().forEach(ch => {
       const c = { id: ch.doc.id, ...ch.doc.data() };
-      if (ch.type !== 'removed' && c.calleeId === S.uid && c.status === 'ringing' && Date.now() - c.createdAt < 60000 && !S.call && !S.incoming) showIncoming(c);
-      if (S.incoming && S.incoming.id === c.id && c.status !== 'ringing') hideIncoming();
+      if (ch.type !== 'removed' && c.isGroup) {
+        if (c.callerId !== S.uid && c.status !== 'ended' && !(c.declinedBy || []).includes(S.uid) && !c.activeMembers?.[S.uid] && Date.now() - c.createdAt < 60000 && !S.call && !S.gcall && !S.incoming) showIncoming(c);
+        if (S.incoming && S.incoming.id === c.id && (c.status === 'ended' || (c.declinedBy || []).includes(S.uid))) hideIncoming();
+      } else {
+        if (ch.type !== 'removed' && c.calleeId === S.uid && c.status === 'ringing' && Date.now() - c.createdAt < 60000 && !S.call && !S.gcall && !S.incoming) showIncoming(c);
+        if (S.incoming && S.incoming.id === c.id && c.status !== 'ringing') hideIncoming();
+      }
     });
     if (S.tab === 'calls') renderBody();
   }, onErr));
@@ -527,7 +679,7 @@ function expirySweep() {
 async function doLogout() {
   try { await updateDoc(doc(db, 'users', S.uid), { isOnline: false, lastSeen: Date.now() }); } catch (e) {}
   S.unsubs.forEach(u => u()); S.unsubs = []; clearInterval(S.hb); clearInterval(S.tick); clearInterval(S.exp);
-  closeChat(); if (S.call) cleanupCall(); try { S.peer?.destroy(); } catch (e) {}
+  closeChat(); if (S.call) cleanupCall(); if (S.gcall) cleanupGroupCall(); try { S.peer?.destroy(); } catch (e) {}
   S.peer = null; S.peerId = null; S.users.clear(); S.chats.clear(); S.starred.clear(); S.stories = []; S.calls = []; S.booted = false; S.uid = null; S.unlocked.clear();
   await signOut(auth); $('#overlays').innerHTML = '';
 }
@@ -537,7 +689,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && S.
 /* ============ rendering: nav / panel ============ */
 let rq = 0;
 function scheduleRender() { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; renderBody(); renderNav(); if (S.activeChatId) renderChatHead(); updateTitle(); }); }
-const NAV = [['chats', 'message-circle', 'Chats'], ['status', 'circle-dashed', 'Status'], ['calls', 'phone', 'Calls'], ['settings', 'settings', 'Settings']];
+const NAV = [['chats', 'message-circle', 'Chats'], ['status', 'circle-dashed', 'Status'], ['ludo', 'dices', 'Ludo'], ['calls', 'phone', 'Calls'], ['settings', 'settings', 'Settings']];
 const totalUnread = () => [...S.chats.values()].reduce((n, c) => n + (c.unread?.[S.uid] || 0), 0);
 function updateTitle() { const n = totalUnread(); document.title = (n ? `(${n}) ` : '') + 'BondhuAdda'; }
 const SVG = (() => { const w = b => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`; return {
@@ -577,9 +729,10 @@ function bindChatSelection() {
   lb.addEventListener('contextmenu', e => { const r = e.target.closest('.row[data-act=openChat]'); if (r) { e.preventDefault(); lpCancel(); if (!lpFired) { lpFired = true; selToggle(r.dataset.id); } } });
   lb.addEventListener('click', e => { const r = e.target.closest('.row[data-act=openChat]'); if (!r || e.target.closest('button')) return; if (lpFired) { lpFired = false; e.stopImmediatePropagation(); e.preventDefault(); return; } if (S.sel.size) { e.stopImmediatePropagation(); e.preventDefault(); selToggle(r.dataset.id); } }, true);
 }
+const LUDO_DICE_ICO = `<span class="dice-nav-ico"><svg viewBox="0 0 28 28" width="24" height="24"><defs><linearGradient id="ldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".35" stop-color="#f59e0b"/><stop offset=".7" stop-color="#22c55e"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect x="2" y="2" width="24" height="24" rx="6" fill="url(#ldG)"/><circle cx="9" cy="9" r="2.2" fill="#fff"/><circle cx="19" cy="9" r="2.2" fill="#fff"/><circle cx="14" cy="14" r="2.2" fill="#fff"/><circle cx="9" cy="19" r="2.2" fill="#fff"/><circle cx="19" cy="19" r="2.2" fill="#fff"/></svg></span>`;
 function renderNav() {
   const n = totalUnread();
-  const mk = (cls) => NAV.map(([id, ic, lb]) => `<button class="navb ${S.tab === id ? 'act' : ''}" data-act="setTab" data-t="${id}" title="${lb}">${I(ic, 'w-6 h-6')}${cls ? `<span>${lb}</span>` : ''}${id === 'chats' && n ? `<span class="badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`).join('');
+  const mk = (cls) => NAV.map(([id, ic, lb]) => `<button class="navb ${S.tab === id ? 'act' : ''}" data-act="${id === 'ludo' ? 'openLudo' : 'setTab'}" data-t="${id}" title="${lb}">${id === 'ludo' ? LUDO_DICE_ICO : I(ic, 'w-6 h-6')}${cls ? `<span>${lb}</span>` : ''}${id === 'chats' && n ? `<span class="badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`).join('');
   $('#railNav').innerHTML = mk(false); $('#bottomNav').innerHTML = mk(true); icons();
 }
 function renderMeRail() { const m = me(); $('#railMe').innerHTML = av(m, 42); }
@@ -587,7 +740,7 @@ function renderPanel() {
   const top = $('#panelTop');
   if (S.tab !== 'chats') { S.sel.clear(); S.showArch = false; }
   if (S.tab === 'chats' && S.sel.size) top.innerHTML = selBarHTML();
-  else if (S.tab === 'chats') top.innerHTML = `<div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 tx2">${I('search', 'w-4 h-4')}</span><input id="listSearch" class="inp" style="padding-left:38px;border-radius:16px" placeholder="Search chats or find people by name / email" value="${esc(S.q)}"></div>`;
+  else if (S.tab === 'chats') top.innerHTML = `<div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 tx2">${I('search', 'w-4 h-4')}</span><input id="listSearch" class="inp" style="padding-left:38px;border-radius:16px" placeholder="Search chats or find people by name / @username" value="${esc(S.q)}"></div>`;
   else top.innerHTML = `<div class="text-lg font-bold px-2 pt-1">${{ calls: 'Calls', status: 'Status', settings: 'Settings' }[S.tab]}</div>`;
   renderBody(true); icons();
 }
@@ -624,16 +777,15 @@ function chatListHTML() {
   if (!q && !S.showArch && arch.length) h = `<div class="row" data-act="showArchive"><span class="tx2">${SVG.archive}</span><b class="flex-1">Archived</b><span class="tx2 text-sm">${arch.length}</span></div>` + h;
   if (!q && S.showArch) h = `<div class="row" data-act="showArchive"><span class="tx2">${SVG.back}</span><b class="flex-1">Archived chats</b></div>` + (list.length ? h : '<p class="text-center tx2 py-10">No archived chats</p>');
   if (q) {
-    const people = [...S.users.values()].filter(u => u.uid !== S.uid && ((u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)));
+    const qClean = q.replace(/^@+/, ''); const people = [...S.users.values()].filter(u => u.uid !== S.uid && ((u.name || '').toLowerCase().includes(q) || (u.username || '').toLowerCase().includes(qClean)));
     h += `<div class="px-5 pt-3 pb-1 text-xs font-bold tx2 uppercase tracking-wider">People on BondhuAdda</div>`;
     h += people.length ? people.map(u => userRow(u, 'openUser')).join('') : `<div class="px-5 py-3 tx2 text-sm">No registered user matches “${esc(S.q)}”.</div>`;
-  } else if (!list.length && !S.showArch && !arch.length) {
-    h = `<div class="text-center tx2 px-8 py-14">${I('messages-square', 'w-12 h-12 mx-auto mb-3 opacity-60')}<p class="font-semibold">No chats yet</p><p class="text-sm mt-1">Search a friend by name or email above, or tap the ✎ button to start chatting.</p><button class="btn btn-grad mt-5" data-act="newChat">Start a chat</button></div>`;
   }
   return h;
 }
 function userRow(u, act, extra = '') {
-  return `<div class="row" data-act="${act}" data-uid="${u.uid}"><div class="avw">${av(u, 46)}${online(u) ? '<span class="dot"></span>' : ''}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(u.name)}</b><span class="tx2 text-sm trunc block">${esc(u.bio || u.email || '')}</span></div>${extra}</div>`;
+  const sub = u.username ? `<span style="color:#38bdf8">@${esc(cleanUsername(u.username))}</span>` : esc(u.bio || '');
+  return `<div class="row" data-act="${act}" data-uid="${u.uid}"><div class="avw">${av(u, 46)}${online(u) ? '<span class="dot"></span>' : ''}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(u.name)}</b><span class="tx2 text-sm trunc block">${sub}</span></div>${extra}</div>`;
 }
 function callStatusInfo(c) {
   const mine = c.callerId === S.uid; let st = c.status;
@@ -677,24 +829,138 @@ function openStory(uid) {
   SV.uid = uid; SV.list = list; let i = list.findIndex(s => !(s.viewedBy || []).includes(S.uid)); SV.i = i < 0 ? 0 : i;
   $('#storyViewer').classList.add('on'); playStory();
 }
+/* ============ story music (No-Copyright Library + Audio/Video Extract) ============ */
+const FREE_MUSIC = [
+  { id: 'sunset_lofi', name: 'Sunset Lo-Fi', mood: 'Chill', bpm: 76, notes: [261.63, 329.63, 392.00, 493.88, 220.00, 261.63, 329.63, 392.00], type: 'sine' },
+  { id: 'morning_breeze', name: 'Morning Breeze', mood: 'Acoustic', bpm: 92, notes: [293.66, 369.99, 440.00, 587.33, 246.94, 293.66, 369.99, 440.00], type: 'triangle' },
+  { id: 'neon_drive', name: 'Neon Drive', mood: 'Synth', bpm: 108, notes: [196.00, 246.94, 293.66, 392.00, 220.00, 261.63, 329.63, 440.00], type: 'sawtooth' },
+  { id: 'rainy_cafe', name: 'Rainy Cafe', mood: 'Ambient', bpm: 68, notes: [220.00, 261.63, 329.63, 392.00, 174.61, 220.00, 261.63, 329.63], type: 'sine' },
+  { id: 'starlight_piano', name: 'Starlight Piano', mood: 'Soft Piano', bpm: 80, notes: [329.63, 392.00, 493.88, 659.25, 293.66, 369.99, 440.00, 587.33], type: 'triangle' },
+  { id: 'happy_walk', name: 'Happy Walk', mood: 'Upbeat', bpm: 118, notes: [261.63, 329.63, 392.00, 523.25, 349.23, 440.00, 523.25, 659.25], type: 'triangle' },
+  { id: 'midnight_chill', name: 'Midnight Chill', mood: 'Lo-Fi', bpm: 72, notes: [196.00, 233.08, 293.66, 349.23, 174.61, 220.00, 261.63, 329.63], type: 'sine' },
+  { id: 'ocean_waves', name: 'Ocean Waves', mood: 'Calm', bpm: 64, notes: [246.94, 293.66, 369.99, 493.88, 220.00, 261.63, 329.63, 440.00], type: 'sine' },
+  { id: 'golden_hour', name: 'Golden Hour', mood: 'Warm', bpm: 86, notes: [261.63, 329.63, 440.00, 523.25, 220.00, 293.66, 349.23, 440.00], type: 'triangle' },
+  { id: 'focus_beat', name: 'Focus Beat', mood: 'Study', bpm: 84, notes: [293.66, 349.23, 440.00, 523.25, 261.63, 329.63, 392.00, 493.88], type: 'triangle' },
+  { id: 'sweet_dream', name: 'Sweet Dream', mood: 'Lullaby', bpm: 70, notes: [392.00, 493.88, 587.33, 659.25, 329.63, 392.00, 493.88, 587.33], type: 'sine' },
+  { id: 'city_lights', name: 'City Lights', mood: 'Electronic', bpm: 112, notes: [220.00, 277.18, 329.63, 440.00, 196.00, 246.94, 293.66, 392.00], type: 'triangle' }
+];
+const StoryAudio = {
+  timer: null, el: null, muted: false, curId: null,
+  stop() {
+    clearInterval(this.timer); this.timer = null; this.curId = null;
+    if (this.el) { try { this.el.pause(); this.el.currentTime = 0; } catch (e) {} this.el = null; }
+  },
+  playLib(libId) {
+    this.stop();
+    const tr = FREE_MUSIC.find(x => x.id === libId); if (!tr) return;
+    this.curId = libId;
+    let step = 0;
+    const stepMs = Math.round(60000 / tr.bpm / 2);
+    const playStep = () => {
+      if (this.muted || this.curId !== libId) return;
+      try {
+        const c = Snd.c, o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+        f.type = 'lowpass'; f.frequency.value = tr.type === 'sawtooth' ? 900 : 1800;
+        o.type = tr.type;
+        const freq = tr.notes[step % tr.notes.length];
+        o.frequency.value = freq;
+        const t = c.currentTime, dur = stepMs / 1000 * 1.4;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(tr.type === 'sawtooth' ? 0.045 : 0.075, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(f); f.connect(g); g.connect(c.destination);
+        o.start(t); o.stop(t + dur + 0.05);
+        if (step % 4 === 0) {
+          const b = c.createOscillator(), bg = c.createGain();
+          b.type = 'sine'; b.frequency.value = freq / 2;
+          bg.gain.setValueAtTime(0, t); bg.gain.linearRampToValueAtTime(0.05, t + 0.02);
+          bg.gain.exponentialRampToValueAtTime(0.001, t + dur * 2);
+          b.connect(bg); bg.connect(c.destination);
+          b.start(t); b.stop(t + dur * 2 + 0.05);
+        }
+      } catch (e) {}
+      step++;
+    };
+    playStep();
+    this.timer = setInterval(playStep, stepMs);
+  },
+  playData(src) {
+    this.stop(); if (!src) return;
+    const a = new Audio(src); a.loop = true; a.muted = this.muted; a.volume = 0.9;
+    this.el = a;
+    a.play().catch(() => {});
+  },
+  play(music) {
+    if (!music) { this.stop(); return; }
+    if (music.kind === 'lib') this.playLib(music.libId);
+    else if (music.kind === 'data') this.playData(music.src);
+  },
+  setMuted(m) {
+    this.muted = !!m;
+    if (this.el) this.el.muted = this.muted;
+  }
+};
+function audioBufferToWavDataURL(buf, maxSec = 15, targetRate = 11025) {
+  const len = Math.min(buf.length, Math.floor(buf.sampleRate * maxSec));
+  const outLen = Math.floor(len * targetRate / buf.sampleRate);
+  const ratio = buf.sampleRate / targetRate;
+  const chs = buf.numberOfChannels;
+  const pcm = new Int16Array(outLen);
+  for (let i = 0; i < outLen; i++) {
+    const idx = Math.floor(i * ratio);
+    let sum = 0;
+    for (let c = 0; c < chs; c++) sum += buf.getChannelData(c)[idx] || 0;
+    const v = Math.max(-1, Math.min(1, sum / chs));
+    pcm[i] = v < 0 ? v * 0x8000 : v * 0x7FFF;
+  }
+  const wav = new ArrayBuffer(44 + pcm.length * 2), view = new DataView(wav);
+  const ws = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+  ws(0, 'RIFF'); view.setUint32(4, 36 + pcm.length * 2, true); ws(8, 'WAVE');
+  ws(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true); view.setUint32(24, targetRate, true);
+  view.setUint32(28, targetRate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  ws(36, 'data'); view.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) view.setInt16(44 + i * 2, pcm[i], true);
+  const blob = new Blob([wav], { type: 'audio/wav' });
+  return fileToDataURL(blob);
+}
+async function extractAudioFromFile(file, isVideo = false) {
+  if (!isVideo && file.size <= 350000) return await fileToDataURL(file);
+  const buf = await file.arrayBuffer();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC();
+  try {
+    const ab = await ctx.decodeAudioData(buf);
+    const data = await audioBufferToWavDataURL(ab, 15, 11025);
+    if (data.length <= 650000) return data;
+    return await audioBufferToWavDataURL(ab, 10, 8000);
+  } finally {
+    try { await ctx.close(); } catch (e) {}
+  }
+}
 function playStory() {
   const s = SV.list[SV.i]; if (!s) return closeStory();
+  StoryAudio.stop();
   const u = S.users.get(s.uid) || { name: s.name, avatar: s.avatar }, own = s.uid === S.uid;
   if (!own && !(s.viewedBy || []).includes(S.uid)) updateDoc(doc(db, 'stories', s.id), { viewedBy: arrayUnion(S.uid) }).catch(() => {});
   const viewers = (s.viewedBy || []).map(x => S.users.get(x)?.name).filter(Boolean);
+  SV.dur = s.music ? 12000 : 5000;
   $('#storyBox').innerHTML = `
    <div class="absolute top-0 inset-x-0 z-20 p-3" style="background:linear-gradient(#000b,transparent)">
      <div class="flex gap-1 mb-3">${SV.list.map((_, k) => `<div class="sbar"><i id="sb${k}" style="width:${k < SV.i ? 100 : 0}%"></i></div>`).join('')}</div>
      <div class="flex items-center gap-3 text-white">${av(u, 38)}<div class="flex-1 min-w-0"><b class="trunc block">${esc(own ? 'My status' : u.name)}</b><span class="text-xs opacity-80">${fmtTime(s.createdAt)}</span></div>
-     ${own ? `<button class="ib" data-act="delStory" data-id="${s.id}" style="color:#fff">${I('trash-2', 'w-5 h-5')}</button>` : ''}<button class="ib" data-act="closeStory" style="color:#fff">${I('x', 'w-6 h-6')}</button></div>
+     ${s.music ? `<button class="ib" id="stMuteBtn" data-act="storyMute" style="color:#fff">${I(StoryAudio.muted ? 'volume-x' : 'volume-2', 'w-5 h-5')}</button>` : ''}${own ? `<button class="ib" data-act="delStory" data-id="${s.id}" style="color:#fff">${I('trash-2', 'w-5 h-5')}</button>` : ''}<button class="ib" data-act="closeStory" style="color:#fff">${I('x', 'w-6 h-6')}</button></div>
+     ${s.music ? `<div class="mt-2"><span class="smusic-pill">${I('music', 'w-3.5 h-3.5')}<span class="trunc">${esc(s.music.name || 'Music')}</span></span></div>` : ''}
    </div>
    <div class="absolute inset-0 flex items-center justify-center" style="${s.type === 'text' ? 'background:' + BGS[s.bg || 0] : 'background:#000'}">
      ${s.type === 'text' ? `<p class="text-white text-3xl font-bold text-center p-8" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(s.text)}</p>` : `<img src="${s.image}" class="w-full h-full object-contain">`}
    </div>
    ${s.type === 'image' && s.text ? `<div class="absolute bottom-16 inset-x-0 z-10 text-center text-white px-6 py-3" style="background:linear-gradient(transparent,#000a)">${esc(s.text)}</div>` : ''}
-   <div class="absolute inset-0 z-10 flex" style="top:90px;bottom:70px"><div class="flex-1" data-act="storyPrev"></div><div class="flex-1" data-act="storyNext"></div></div>
+   <div class="absolute inset-0 z-10 flex" style="top:110px;bottom:70px"><div class="flex-1" data-act="storyPrev"></div><div class="flex-1" data-act="storyNext"></div></div>
    ${own ? `<div class="absolute bottom-0 inset-x-0 z-20 p-4 text-white text-sm flex items-center gap-2" style="background:linear-gradient(transparent,#000c)">${I('eye', 'w-4 h-4')}<span class="trunc">${viewers.length ? viewers.length + ' · ' + esc(viewers.join(', ')) : 'No views yet'}</span></div>` : ''}`;
-  icons(); SV.el = 0; SV.last = performance.now(); cancelAnimationFrame(SV.raf);
+  icons();
+  if (s.music) StoryAudio.play(s.music);
+  SV.el = 0; SV.last = performance.now(); cancelAnimationFrame(SV.raf);
   const tick = now => {
     if (!$('#storyViewer').classList.contains('on')) return;
     if (!SV.paused) SV.el += now - SV.last; SV.last = now;
@@ -706,27 +972,101 @@ function playStory() {
 function refreshStoryList() { const g = storyGroups().get(SV.uid) || []; if (!g.length) return closeStory(); const cur = SV.list[SV.i]; if (g.length !== SV.list.length) { SV.list = g; SV.i = Math.min(SV.i, g.length - 1); if (cur) playStory(); } else SV.list = g; }
 function nextStory() { if (SV.i < SV.list.length - 1) { SV.i++; playStory(); } else { const g = storyGroups(), keys = [...g.keys()].filter(k => k !== S.uid); const idx = keys.indexOf(SV.uid); const nx = keys.slice(idx + 1).find(k => g.get(k).some(s => !(s.viewedBy || []).includes(S.uid))); if (nx) openStory(nx); else closeStory(); } }
 function prevStory() { if (SV.i > 0) SV.i--; playStory(); }
-function closeStory() { cancelAnimationFrame(SV.raf); $('#storyViewer').classList.remove('on'); SV.uid = null; if (S.tab === 'status') renderBody(); }
+function closeStory() { StoryAudio.stop(); cancelAnimationFrame(SV.raf); $('#storyViewer').classList.remove('on'); SV.uid = null; if (S.tab === 'status') renderBody(); }
 const pauseStory = v => { SV.paused = v; };
 $('#storyViewer').addEventListener('pointerdown', e => { if (e.target.closest('[data-act=storyPrev],[data-act=storyNext]')) pauseStory(true); });
 addEventListener('pointerup', () => pauseStory(false));
 addEventListener('keydown', e => { if (!$('#storyViewer').classList.contains('on')) return; if (e.key === 'Escape') closeStory(); if (e.key === 'ArrowRight') nextStory(); if (e.key === 'ArrowLeft') prevStory(); });
 
+function openMusicPicker(current, onSelect) {
+  let tab = 'lib', previewId = null;
+  const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold flex items-center gap-2">${I('music', 'w-5 h-5')}Add Music</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
+   <div class="flex gap-1 p-1 rounded-2xl mb-3" style="background:var(--inp)">
+     <button class="tab on" data-mt="lib">Library</button>
+     <button class="tab" data-mt="audio">Phone Audio</button>
+     <button class="tab" data-mt="video">From Video</button>
+   </div>
+   <div id="mpLib" style="max-height:46dvh;overflow:auto">${FREE_MUSIC.map(tr => `<div class="msong ${current?.libId === tr.id ? 'sel' : ''}" data-lid="${tr.id}">
+     <button type="button" class="ib" data-play="${tr.id}" style="width:36px;height:36px;border-radius:50%;background:var(--glass2)">${I('play', 'w-4 h-4')}</button>
+     <div class="flex-1 min-w-0"><b class="trunc block text-sm">${esc(tr.name)}</b><span class="text-xs tx2">${esc(tr.mood)} · No Copyright</span></div>
+     <button type="button" class="btn btn-grad" data-pick="${tr.id}" style="padding:6px 12px;font-size:12px">Select</button>
+   </div>`).join('')}</div>
+   <div id="mpAudio" class="hidden text-center py-6 space-y-3">
+     <p class="tx2 text-sm">Pick an audio file (MP3, M4A, WAV) from your phone Files, Music, or Gallery.</p>
+     <label class="btn btn-grad cursor-pointer">${I('file-audio', 'w-4 h-4')}Choose Audio File<input id="mpAudioFile" type="file" accept="audio/*" class="hidden"></label>
+     <div id="mpAudioStatus" class="text-xs tx2"></div>
+   </div>
+   <div id="mpVideo" class="hidden text-center py-6 space-y-3">
+     <p class="tx2 text-sm">Pick a video from Gallery. Only the audio will be extracted and played on your story (video picture will NOT show).</p>
+     <label class="btn btn-grad cursor-pointer">${I('film', 'w-4 h-4')}Choose Video<input id="mpVideoFile" type="file" accept="video/*" class="hidden"></label>
+     <div id="mpVideoStatus" class="text-xs tx2"></div>
+   </div>
+   ${current ? `<button type="button" class="btn btn-ghost w-full mt-3" id="mpRemove" style="color:#f87171">Remove music</button>` : ''}`, { wide: true, onClose: () => StoryAudio.stop() });
+  $$('[data-mt]', o).forEach(b => b.onclick = () => {
+    StoryAudio.stop(); previewId = null;
+    tab = b.dataset.mt;
+    $$('[data-mt]', o).forEach(x => x.classList.toggle('on', x === b));
+    $('#mpLib', o).classList.toggle('hidden', tab !== 'lib');
+    $('#mpAudio', o).classList.toggle('hidden', tab !== 'audio');
+    $('#mpVideo', o).classList.toggle('hidden', tab !== 'video');
+  });
+  o.addEventListener('click', e => {
+    const pb = e.target.closest('[data-play]');
+    if (pb) {
+      const id = pb.dataset.play;
+      if (previewId === id) { StoryAudio.stop(); previewId = null; pb.innerHTML = I('play', 'w-4 h-4'); }
+      else {
+        $$('[data-play]', o).forEach(x => { x.innerHTML = I('play', 'w-4 h-4'); });
+        previewId = id; StoryAudio.setMuted(false); StoryAudio.playLib(id);
+        pb.innerHTML = I('pause', 'w-4 h-4');
+      }
+      icons(); return;
+    }
+    const sb = e.target.closest('[data-pick]');
+    if (sb) {
+      const tr = FREE_MUSIC.find(x => x.id === sb.dataset.pick);
+      if (tr) { StoryAudio.stop(); onSelect({ kind: 'lib', libId: tr.id, name: tr.name }); o.close(); }
+    }
+  });
+  $('#mpAudioFile', o).onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const st = $('#mpAudioStatus', o); st.textContent = 'Processing audio…';
+    try {
+      const src = await extractAudioFromFile(f, false);
+      const name = (f.name || 'Phone audio').replace(/\.[^.]+$/, '').slice(0, 32);
+      StoryAudio.stop(); onSelect({ kind: 'data', src, name }); o.close();
+    } catch (er) { st.textContent = 'Could not read audio file. Try a smaller MP3/WAV.'; }
+  };
+  $('#mpVideoFile', o).onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const st = $('#mpVideoStatus', o); st.textContent = 'Extracting audio from video…';
+    try {
+      const src = await extractAudioFromFile(f, true);
+      const name = (f.name || 'Video audio').replace(/\.[^.]+$/, '').slice(0, 32) + ' (audio)';
+      StoryAudio.stop(); onSelect({ kind: 'data', src, name }); o.close();
+    } catch (er) { st.textContent = 'Could not extract audio from this video. Try another clip.'; }
+  };
+  const rm = $('#mpRemove', o);
+  if (rm) rm.onclick = () => { StoryAudio.stop(); onSelect(null); o.close(); };
+}
 function addStatusModal() {
-  let mode = 'text', bg = 0, img = '';
+  let mode = 'text', bg = 0, img = '', music = null;
   const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">New status</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
    <div class="flex gap-1 p-1 rounded-2xl mb-4" style="background:var(--inp)"><button class="tab on" data-m="text">Text</button><button class="tab" data-m="image">Photo</button></div>
    <div id="stText"><div class="rounded-2xl p-4 mb-3" id="stPrev" style="background:${BGS[0]};min-height:170px;display:flex"><textarea id="stTxt" class="w-full bg-transparent outline-none text-white text-2xl font-bold text-center resize-none placeholder-white/70" style="margin:auto" rows="4" maxlength="280" placeholder="Type a status…"></textarea></div>
    <div class="sw">${BGS.map((b, k) => `<button data-bg="${k}" class="${k ? '' : 'on'}" style="background:${b}"></button>`).join('')}</div></div>
    <div id="stImage" class="hidden"><label class="block cursor-pointer rounded-2xl text-center p-4 mb-3" style="background:var(--inp);border:1px dashed var(--brd);min-height:170px"><div id="stImgPrev" class="tx2 py-10">${I('image', 'w-10 h-10 mx-auto mb-2')}Tap to choose a photo</div><input id="stFile" type="file" accept="image/*" class="hidden"></label><input id="stCap" class="inp" placeholder="Add a caption (optional)" maxlength="140"></div>
-   <button id="stPost" class="btn btn-grad w-full mt-4">Post status</button>`);
+   <button type="button" id="stMusicBtn" class="btn btn-ghost w-full mt-3">${I('music', 'w-4 h-4')}<span id="stMusicLbl">Add Music</span></button>
+   <button id="stPost" class="btn btn-grad w-full mt-3">Post status</button>`);
   $$('[data-m]', o).forEach(b => b.onclick = () => { mode = b.dataset.m; $$('[data-m]', o).forEach(x => x.classList.toggle('on', x === b)); $('#stText', o).classList.toggle('hidden', mode !== 'text'); $('#stImage', o).classList.toggle('hidden', mode !== 'image'); });
   $$('[data-bg]', o).forEach(b => b.onclick = () => { bg = +b.dataset.bg; $$('[data-bg]', o).forEach(x => x.classList.toggle('on', x === b)); $('#stPrev', o).style.background = BGS[bg]; });
   $('#stFile', o).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { img = await compressImage(f, 900, .7, 600000); $('#stImgPrev', o).innerHTML = `<img src="${img}" style="max-height:260px;margin:auto;border-radius:12px">`; } catch (er) { toast('Could not read that image'); } };
+  $('#stMusicBtn', o).onclick = () => openMusicPicker(music, m => { music = m; $('#stMusicLbl', o).textContent = m ? m.name : 'Add Music'; });
   $('#stPost', o).onclick = async () => {
     const m = me(), now = Date.now(); let data;
     if (mode === 'text') { const t = $('#stTxt', o).value.trim(); if (!t) return toast('Write something first'); data = { type: 'text', text: t, bg }; }
     else { if (!img) return toast('Choose a photo first'); data = { type: 'image', image: img, text: $('#stCap', o).value.trim() }; }
+    if (music) data.music = music;
     try { await setDoc(doc(collection(db, 'stories')), { uid: S.uid, name: m.name, avatar: m.avatar || '', createdAt: now, expiresAt: now + 86400000, viewedBy: [], ...data }); o.close(); toast('Status posted for 24 hours'); } catch (e) { onErr(e); toast('Could not post status'); }
   };
 }
@@ -737,7 +1077,7 @@ function settingsHTML() {
   return `<div class="p-4 space-y-3">
    <div class="glass2 rounded-3xl p-5 text-center">
      <label class="cursor-pointer inline-block relative"><div id="setAv">${av(m, 92)}</div><span class="absolute right-0 bottom-0 rounded-full flex items-center justify-center" style="width:30px;height:30px;background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#fff;line-height:0">${I('camera', 'w-4 h-4')}</span><input type="file" id="setAvInput" accept="image/*" class="hidden"></label>
-     <div class="mt-4 space-y-2 text-left"><label class="text-xs tx2 font-semibold">Name</label><input id="setName" class="inp" maxlength="30" value="${esc(m.name)}"><label class="text-xs tx2 font-semibold">Bio</label><input id="setBio" class="inp" maxlength="80" value="${esc(m.bio || '')}"><div class="text-xs tx2">${esc(m.email || '')}</div></div>
+     <div class="mt-4 space-y-2 text-left"><label class="text-xs tx2 font-semibold">Name</label><input id="setName" class="inp" maxlength="30" value="${esc(m.name)}"><label class="text-xs tx2 font-semibold">Bio</label><input id="setBio" class="inp" maxlength="80" value="${esc(m.bio || '')}"><div class="text-sm font-semibold" style="color:#38bdf8">${esc(fmtUsername(m))}</div><div class="text-xs tx2">${esc(m.email || '')}</div></div>
      <button class="btn btn-grad w-full mt-3" data-act="saveProfile">Save profile</button>
      <div class="mt-3 text-left space-y-1"><label class="flex items-center justify-between py-2"><span>Hide online status</span><input type="checkbox" data-act="togglePriv" data-k="hideOnline" ${m.hideOnline ? 'checked' : ''}></label><label class="flex items-center justify-between py-2"><span>Hide blue ticks (read receipts)</span><input type="checkbox" data-act="togglePriv" data-k="hideTicks" ${m.hideTicks ? 'checked' : ''}></label></div>
    </div>
@@ -822,7 +1162,7 @@ function renderChatHead() {
   const dis = c.disappear ? `<span class="ml-1" title="Disappearing messages">${I('timer', 'w-3.5 h-3.5 inline')}</span>` : '';
   const html = `<button class="ib mob-only" data-act="back">${I('arrow-left', 'w-6 h-6')}</button>
    <div class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer" data-act="chatInfo"><div class="avw">${av(info, 44)}${info.user && online(info.user) ? '<span class="dot"></span>' : ''}</div><div class="min-w-0"><b class="trunc block">${esc(info.name)}${isLocked(c.id) ? ' 🔒' : ''}${dis}</b><span class="text-xs trunc block">${sub}</span></div></div>
-   <button class="ib" data-act="startCall" data-t="video" title="Video call">${I('video', 'w-5 h-5')}</button><button class="ib" data-act="startCall" data-t="audio" title="Audio call">${I('phone', 'w-5 h-5')}</button>
+   <button class="ib" data-act="startCall" data-t="video" title="${c.type === 'group' ? 'Group video call' : 'Video call'}">${I('video', 'w-5 h-5')}</button><button class="ib" data-act="startCall" data-t="audio" title="${c.type === 'group' ? 'Group voice call' : 'Audio call'}">${I('phone', 'w-5 h-5')}</button>
    <button class="ib" data-act="toggleChatSearch" title="Search">${I('search', 'w-5 h-5')}</button><button class="ib" data-act="chatMenu" title="Menu">${I('ellipsis-vertical', 'w-5 h-5')}</button>`;
   const h = $('#chatHead'); if (h.dataset.sig !== html) { h.innerHTML = html; h.dataset.sig = html; icons(); }
 }
@@ -982,8 +1322,8 @@ async function openDirect(uid) { if (uid === S.uid) return; const id = directId(
 function newChatModal() {
   const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">New chat</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
    <div class="row" style="margin:0 0 8px" data-act="newGroup"><div class="av" style="width:46px;height:46px;background:linear-gradient(135deg,#a78bfa,#ec4899)">${I('users', 'w-6 h-6')}</div><b>New group</b></div>
-   <input id="ncSearch" class="inp mb-2" placeholder="Search friends, or find people by name/email"><div id="ncList" style="max-height:48dvh;overflow:auto"></div>`);
-  const draw = () => { const q = $('#ncSearch', o).value.trim().toLowerCase(), fr = friendIds(); const us = q ? [...S.users.values()].filter(u => u.uid !== S.uid && ((u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q))) : [...fr].map(id => S.users.get(id)).filter(Boolean); $('#ncList', o).innerHTML = us.length ? us.map(u => userRow(u, 'openUser')).join('') : `<div class="tx2 text-center py-6 text-sm">${q ? 'No user matches your search.' : 'No friends yet — search a name or email to send a request.'}</div>`; icons(); };
+   <input id="ncSearch" class="inp mb-2" placeholder="Search friends, or find people by name / @username"><div id="ncList" style="max-height:48dvh;overflow:auto"></div>`);
+  const draw = () => { const q = $('#ncSearch', o).value.trim().toLowerCase(), fr = friendIds(); const qClean = q.replace(/^@+/, ''); const us = q ? [...S.users.values()].filter(u => u.uid !== S.uid && ((u.name || '').toLowerCase().includes(q) || (u.username || '').toLowerCase().includes(qClean))) : [...fr].map(id => S.users.get(id)).filter(Boolean); $('#ncList', o).innerHTML = us.length ? us.map(u => userRow(u, 'openUser')).join('') : `<div class="tx2 text-center py-6 text-sm">${q ? 'No user matches your search.' : 'No friends yet — search a name or @username to send a request.'}</div>`; icons(); };
   $('#ncSearch', o).oninput = draw; draw();
 }
 function newGroupModal() {
@@ -992,13 +1332,13 @@ function newGroupModal() {
    <div class="flex items-center gap-3 mb-3"><label class="cursor-pointer"><div id="gAv" class="av" style="width:60px;height:60px;background:var(--inp);color:var(--tx2)">${I('camera', 'w-6 h-6')}</div><input id="gFile" type="file" accept="image/*" class="hidden"></label><input id="gName" class="inp" maxlength="40" placeholder="Group name"></div>
    <input id="gSearch" class="inp mb-2" placeholder="Search friends"><div id="gList" style="max-height:34dvh;overflow:auto"></div>
    <button id="gCreate" class="btn btn-grad w-full mt-3">Create group</button>`, { wide: true });
-  const draw = () => { const q = $('#gSearch', o).value.trim().toLowerCase(), fr = [...friendIds()].map(id => S.users.get(id)).filter(Boolean); const us = fr.filter(u => !q || (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)); if (!us.length) { $('#gList', o).innerHTML = `<div class="tx2 text-center py-6 text-sm">${fr.length ? 'No matching friends' : 'No friends yet'}</div>`; return; } $('#gList', o).innerHTML = us.map(u => userRow(u, 'noop', `<span class="badge" style="${sel.has(u.uid) ? '' : 'background:var(--glass2);color:transparent'}">✓</span>`).replace('data-act="noop"', `data-gsel="${u.uid}"`)).join(''); icons(); };
+  const draw = () => { const q = $('#gSearch', o).value.trim().toLowerCase(), fr = [...friendIds()].map(id => S.users.get(id)).filter(Boolean); const qClean = q.replace(/^@+/, ''); const us = fr.filter(u => !q || (u.name || '').toLowerCase().includes(q) || (u.username || '').toLowerCase().includes(qClean)); if (!us.length) { $('#gList', o).innerHTML = `<div class="tx2 text-center py-6 text-sm">${fr.length ? 'No matching friends' : 'No friends yet'}</div>`; return; } $('#gList', o).innerHTML = us.map(u => userRow(u, 'noop', `<span class="badge" style="${sel.has(u.uid) ? '' : 'background:var(--glass2);color:transparent'}">✓</span>`).replace('data-act="noop"', `data-gsel="${u.uid}"`)).join(''); icons(); };
   o.addEventListener('click', e => { const r = e.target.closest('[data-gsel]'); if (r) { const u = r.dataset.gsel; sel.has(u) ? sel.delete(u) : sel.add(u); draw(); } });
   $('#gSearch', o).oninput = draw; draw();
   $('#gFile', o).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { avatar = await compressImage(f, 160, .8, 40000); $('#gAv', o).outerHTML = `<img id="gAv" src="${avatar}" class="av" style="width:60px;height:60px">`; } catch (er) { toast('Could not read that image'); } };
   $('#gCreate', o).onclick = async () => {
     const name = $('#gName', o).value.trim(); if (!name) return toast('Enter a group name'); if (!sel.size) return toast('Select at least one member');
-    const ref = doc(collection(db, 'chats')), data = { type: 'group', name, avatar, members: [S.uid, ...sel], createdBy: S.uid, createdAt: Date.now(), lastTs: 0 };
+    const ref = doc(collection(db, 'chats')), data = { type: 'group', name, avatar, members: [S.uid, ...sel], ownerId: S.uid, admins: [S.uid], createdBy: S.uid, createdAt: Date.now(), lastTs: 0 };
     try { await setDoc(ref, data); S.chats.set(ref.id, { id: ref.id, ...data }); o.close(); $$('.overlay').forEach(x => x.close()); await sendMessage(ref.id, { type: 'system', text: `${me().name} created the group “${name}”` }, { silent: true }); S.tab = 'chats'; renderNav(); renderPanel(); openChat(ref.id); } catch (e) { onErr(e); toast('Could not create group'); }
   };
 }
@@ -1036,12 +1376,26 @@ const EMO = {
   '🍔': '🍎 🍊 🍋 🍌 🍉 🍇 🍓 🍒 🍑 🥭 🍍 🥥 🥑 🍅 🥕 🌽 🍕 🍔 🍟 🌭 🍿 🍗 🍖 🍜 🍝 🍣 🍤 🍚 🍦 🍩 🍪 🎂 🍰 🍫 🍬 ☕ 🍵 🥤 🍺 🍷',
   '⚽': '⚽ 🏀 🏈 ⚾ 🎾 🏐 🏏 🎱 🏓 🎯 🎮 🎲 🎬 🎤 🎧 📱 💻 📷 📚 ✈️ 🚗 🚲 🏠 🌍 💡 🔔 🎓 💼 💰 🕌 🇧🇩'
 };
+let _emojiOpen = false;
+function closeEmojiPicker(focusInput = false) {
+  const el = $('#emojiPop');
+  _emojiOpen = false;
+  if (!el) return false;
+  el.remove();
+  if (focusInput) { try { $('#msgInput')?.focus(); } catch (e) {} }
+  return true;
+}
 function emojiPicker(x, y) {
-  closeMenus(); const el = document.createElement('div'); el.className = 'popmenu glass'; el.style.width = '330px'; el.dataset.keepmenu = '1';
+  if (_emojiOpen || $('#emojiPop')) { closeEmojiPicker(true); return; }
+  closeMenus();
+  const el = document.createElement('div'); el.id = 'emojiPop'; el.className = 'popmenu glass'; el.style.width = '330px'; el.dataset.keepmenu = '1';
   const keys = Object.keys(EMO);
   const draw = k => { el.innerHTML = `<div class="emtabs">${keys.map(t => `<button data-act="emTab" data-k="${t}" class="${t === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="emgrid">${EMO[k].split(' ').map(e => `<button data-act="emPick" data-e="${e}">${e}</button>`).join('')}</div>`; };
   draw(keys[0]); el._draw = draw; placeMenu(el, x, y);
+  _emojiOpen = true;
 }
+addEventListener('popstate', () => { if (_emojiOpen || $('#emojiPop')) closeEmojiPicker(true); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && (_emojiOpen || $('#emojiPop'))) closeEmojiPicker(true); });
 function insertEmoji(e) { const ta = $('#msgInput'), s = ta.selectionStart ?? ta.value.length, en = ta.selectionEnd ?? s; ta.value = ta.value.slice(0, s) + e + ta.value.slice(en); ta.selectionStart = ta.selectionEnd = s + e.length; ta.focus(); updateSendBtn(); sendTyping(); }
 
 /* ============ modals: forward / poll / info / starred ============ */
@@ -1078,13 +1432,109 @@ function pollModal() {
 }
 function userInfoModal(uid) {
   const u = S.users.get(uid); if (!u) return;
-  modal(`<div class="text-center"><div class="inline-block">${av(u, 110)}</div><h3 class="text-xl font-bold mt-3">${esc(u.name)}</h3><div class="tx2 text-sm">${esc(u.email || '')}</div><div class="text-sm mt-1" style="color:${online(u) ? '#4ade80' : 'var(--tx2)'}">${lastSeenText(u)}</div><p class="mt-3 glass2 rounded-2xl p-3 text-sm">${esc(u.bio || '')}</p>
+  modal(`<div class="text-center"><div class="inline-block">${av(u, 110)}</div><h3 class="text-xl font-bold mt-3">${esc(u.name)}</h3><div class="text-sm font-semibold mt-0.5" style="color:#38bdf8">${esc(fmtUsername(u))}</div><div class="text-sm mt-1" style="color:${online(u) ? '#4ade80' : 'var(--tx2)'}">${lastSeenText(u)}</div><p class="mt-3 glass2 rounded-2xl p-3 text-sm">${esc(u.bio || '')}</p>
    <div class="flex gap-2 mt-4">${reqBtnHTML(uid)}<button class="btn btn-ghost" data-act="callBackClose" data-uid="${uid}" data-t="audio">${I('phone', 'w-4 h-4')}</button><button class="btn btn-ghost" data-act="callBackClose" data-uid="${uid}" data-t="video">${I('video', 'w-4 h-4')}</button></div></div>`);
 }
+const groupOwner = c => c?.ownerId || c?.createdBy || c?.members?.[0] || '';
+const groupAdmins = c => {
+  const ow = groupOwner(c);
+  const arr = Array.isArray(c?.admins) ? [...c.admins] : [];
+  if (ow && !arr.includes(ow)) arr.unshift(ow);
+  return arr;
+};
+const isGroupOwner = (c, uid = S.uid) => groupOwner(c) === uid;
+const isGroupAdmin = (c, uid = S.uid) => isGroupOwner(c, uid) || groupAdmins(c).includes(uid);
+function addGroupMemberModal(chatId) {
+  const c = S.chats.get(chatId); if (!c || !isGroupAdmin(c)) return toast('Only Owner or Admin can add members');
+  const candidates = [...friendIds()].filter(id => !c.members.includes(id)).map(id => S.users.get(id)).filter(Boolean);
+  const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">Add member</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>` +
+    (candidates.length ? `<div style="max-height:48dvh;overflow:auto">${candidates.map(u => `<div class="row" style="margin:0" data-add="${u.uid}"><div class="avw">${av(u, 42)}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(u.name)}</b><span class="text-xs" style="color:#38bdf8">${esc(fmtUsername(u))}</span></div><span class="btn btn-grad" style="padding:6px 12px;font-size:12px">Add</span></div>`).join('')}</div>` : `<p class="tx2 text-sm text-center py-6">No friends available to add.</p>`));
+  o.addEventListener('click', async e => {
+    const r = e.target.closest('[data-add]'); if (!r) return;
+    const uid = r.dataset.add, u = S.users.get(uid);
+    o.close();
+    try {
+      await updateDoc(doc(db, 'chats', chatId), { members: arrayUnion(uid) });
+      if (!c.members.includes(uid)) c.members.push(uid);
+      await sendMessage(chatId, { type: 'system', text: `${me().name} added ${u?.name || 'a member'}` }, { silent: true });
+      toast(`${u?.name || 'Member'} added`);
+      groupInfoModal(S.chats.get(chatId) || c);
+    } catch (err) { onErr(err); toast('Could not add member'); }
+  });
+}
+function groupMemberMenu(chatId, targetUid, btn) {
+  const c = S.chats.get(chatId); if (!c) return;
+  const u = S.users.get(targetUid) || { name: 'Member' };
+  const amOwner = isGroupOwner(c, S.uid), amAdmin = isGroupAdmin(c, S.uid);
+  const tOwner = isGroupOwner(c, targetUid), tAdmin = isGroupAdmin(c, targetUid);
+  if (tOwner || (!amOwner && (!amAdmin || tAdmin))) return;
+  closeMenus();
+  const el = document.createElement('div'); el.className = 'popmenu glass';
+  let h = '';
+  if (amOwner) {
+    h += `<button class="mi" data-gact="${tAdmin ? 'unadmin' : 'admin'}">${I(tAdmin ? 'shield-off' : 'shield')}${tAdmin ? 'Remove Admin' : 'Make Admin'}</button>`;
+    h += `<button class="mi" data-gact="transfer">${I('crown')}Transfer Ownership</button>`;
+  }
+  h += `<button class="mi" data-gact="remove" style="color:#f87171">${I('user-minus')}Remove from group</button>`;
+  el.innerHTML = h;
+  const r = btn.getBoundingClientRect();
+  placeMenu(el, r.right - 210, r.bottom + 4);
+  el.addEventListener('click', async e => {
+    const b = e.target.closest('[data-gact]'); if (!b) return;
+    el.remove();
+    const act = b.dataset.gact;
+    const ref = doc(db, 'chats', chatId);
+    if (act === 'admin') {
+      await updateDoc(ref, { admins: arrayUnion(targetUid) }).catch(onErr);
+      c.admins = [...new Set([...groupAdmins(c), targetUid])];
+      sendMessage(chatId, { type: 'system', text: `${me().name} made ${u.name} an Admin` }, { silent: true });
+      $$('.overlay').forEach(x => x.close()); groupInfoModal(c);
+    } else if (act === 'unadmin') {
+      await updateDoc(ref, { admins: arrayRemove(targetUid) }).catch(onErr);
+      c.admins = groupAdmins(c).filter(x => x !== targetUid);
+      sendMessage(chatId, { type: 'system', text: `${me().name} removed ${u.name} from Admin` }, { silent: true });
+      $$('.overlay').forEach(x => x.close()); groupInfoModal(c);
+    } else if (act === 'transfer') {
+      const cf = modal(`<h3 class="text-lg font-bold mb-2">Transfer Ownership?</h3><p class="tx2 text-sm mb-4">Make <b>${esc(u.name)}</b> the new Group Owner? You will become an Admin.</p><div class="flex gap-2"><button class="btn btn-ghost flex-1" data-act="closeModal">Cancel</button><button class="btn btn-grad flex-1" id="trGo">Transfer</button></div>`);
+      $('#trGo', cf).onclick = async () => {
+        cf.close();
+        try {
+          await updateDoc(ref, { ownerId: targetUid, admins: arrayUnion(S.uid, targetUid) });
+          c.ownerId = targetUid; c.admins = [...new Set([...groupAdmins(c), S.uid, targetUid])];
+          await sendMessage(chatId, { type: 'system', text: `${me().name} transferred Group Ownership to ${u.name}` }, { silent: true });
+          toast(`Ownership transferred to ${u.name}`);
+          $$('.overlay').forEach(x => x.close()); groupInfoModal(c);
+        } catch (err) { onErr(err); toast('Could not transfer ownership'); }
+      };
+    } else if (act === 'remove') {
+      const cf = modal(`<h3 class="text-lg font-bold mb-2">Remove ${esc(u.name)}?</h3><p class="tx2 text-sm mb-4">They will be removed from this group.</p><div class="flex gap-2"><button class="btn btn-ghost flex-1" data-act="closeModal">Cancel</button><button class="btn btn-red flex-1" id="rmGo">Remove</button></div>`);
+      $('#rmGo', cf).onclick = async () => {
+        cf.close();
+        try {
+          await updateDoc(ref, { members: arrayRemove(targetUid), admins: arrayRemove(targetUid) });
+          c.members = c.members.filter(x => x !== targetUid);
+          c.admins = groupAdmins(c).filter(x => x !== targetUid);
+          await sendMessage(chatId, { type: 'system', text: `${me().name} removed ${u.name}` }, { silent: true });
+          toast(`${u.name} removed`);
+          $$('.overlay').forEach(x => x.close()); groupInfoModal(c);
+        } catch (err) { onErr(err); toast('Could not remove member'); }
+      };
+    }
+  });
+}
 function groupInfoModal(c) {
+  const ow = groupOwner(c), adm = groupAdmins(c), amOwner = isGroupOwner(c, S.uid), amAdmin = isGroupAdmin(c, S.uid);
   modal(`<div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold">Group info</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
    <div class="text-center mb-3"><div class="inline-block">${av({ name: c.name, avatar: c.avatar }, 96)}</div><h3 class="text-xl font-bold mt-2">${esc(c.name)}</h3><div class="tx2 text-sm">${c.members.length} members · created ${new Date(c.createdAt || Date.now()).toLocaleDateString()}</div></div>
-   <div class="text-xs font-bold tx2 uppercase tracking-wider px-2 mb-1">Members</div><div style="max-height:34dvh;overflow:auto">${c.members.map(id => { const u = S.users.get(id) || { name: 'User' }; return `<div class="row" style="margin:0" ${id !== S.uid ? `data-act="userInfo" data-uid="${id}"` : ''}><div class="avw">${av(u, 40)}${online(u) ? '<span class="dot"></span>' : ''}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(id === S.uid ? 'You' : u.name)}</b><span class="tx2 text-xs trunc block">${esc(u.bio || '')}</span></div>${c.createdBy === id ? '<span class="text-xs" style="color:var(--acc)">creator</span>' : ''}</div>`; }).join('')}</div>
+   ${amAdmin ? `<button class="btn btn-ghost w-full mb-3" data-act="addGroupMember" data-id="${c.id}">${I('user-plus', 'w-4 h-4')}Add member</button>` : ''}
+   <div class="text-xs font-bold tx2 uppercase tracking-wider px-2 mb-1">Members</div>
+   <div style="max-height:34dvh;overflow:auto">${c.members.map(id => {
+     const u = S.users.get(id) || { name: 'User' };
+     const isOw = id === ow, isAd = !isOw && adm.includes(id);
+     const canManage = id !== S.uid && !isOw && (amOwner || (amAdmin && !isAd));
+     const badge = isOw ? '<span class="gbadge owner">Group Owner</span>' : isAd ? '<span class="gbadge admin">Admin</span>' : '';
+     return `<div class="row" style="margin:0"><div class="avw" ${id !== S.uid ? `data-act="userInfo" data-uid="${id}"` : ''}>${av(u, 40)}${online(u) ? '<span class="dot"></span>' : ''}</div><div class="flex-1 min-w-0" ${id !== S.uid ? `data-act="userInfo" data-uid="${id}"` : ''}><b class="trunc block">${esc(id === S.uid ? 'You' : u.name)}</b><span class="tx2 text-xs trunc block">${esc(u.username ? fmtUsername(u) : (u.bio || ''))}</span></div>${badge}${canManage ? `<button class="ib" style="width:32px;height:32px" data-act="gmMenu" data-id="${c.id}" data-uid="${id}">${I('ellipsis-vertical', 'w-4 h-4')}</button>` : ''}</div>`;
+   }).join('')}</div>
    <button class="btn btn-ghost w-full mt-3" style="color:#f87171" data-act="leaveGroup" data-id="${c.id}">${I('log-out', 'w-4 h-4')}Leave group</button>`);
 }
 function starredModal(chatId) {
@@ -1119,7 +1569,25 @@ function initPeer() {
   if (!S.uid) return; try { S.peer?.destroy(); } catch (e) {}
   const peer = new Peer({ config: ICE, debug: 0 }); S.peer = peer;
   peer.on('open', id => { S.peerId = id; updateDoc(doc(db, 'users', S.uid), { peerId: id }).catch(() => {}); });
-  peer.on('call', call => { if (S.call && S.call.role === 'callee' && !S.call.mediaConn) { S.call.mediaConn = call; call.answer(S.call.stream); bindMedia(call); } else call.close(); });
+  peer.on('call', call => {
+    if (Ludo.roomId && Ludo.voiceOn && Ludo.voiceStream && call.metadata?.ludoRoom === Ludo.roomId) {
+      const uid = call.metadata.uid;
+      if (uid && uid !== S.uid) {
+        const old = Ludo.voiceConns.get(uid); if (old) { try { old.close(); } catch (e) {} }
+        Ludo.voiceConns.set(uid, call); call.answer(Ludo.voiceStream); ludoBindVoice(uid, call);
+      } else call.close();
+      return;
+    }
+    if (S.gcall && call.metadata?.groupCallId === S.gcall.id) {
+      const uid = call.metadata.uid;
+      if (uid && uid !== S.uid) {
+        const old = S.gcall.conns.get(uid); if (old) { try { old.close(); } catch (e) {} }
+        S.gcall.conns.set(uid, call); call.answer(S.gcall.stream); bindGroupMedia(uid, call);
+      } else call.close();
+      return;
+    }
+    if (S.call && S.call.role === 'callee' && !S.call.mediaConn) { S.call.mediaConn = call; call.answer(S.call.stream); bindMedia(call); } else call.close();
+  });
   peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) {} });
   peer.on('close', () => { if (S.uid && S.peer === peer) setTimeout(initPeer, 2000); });
   peer.on('error', err => {
@@ -1134,17 +1602,17 @@ async function getMedia(type) {
   catch (e) { if (type === 'video') { const s = await navigator.mediaDevices.getUserMedia({ audio: true }); toast('Camera unavailable — continuing with audio only'); return s; } throw e; }
 }
 async function startCall(type, uid) {
-  if (S.call) return toast('You are already in a call');
+  if (S.call || S.gcall) return toast('You are already in a call');
   const c = S.chats.get(S.activeChatId);
-  if (!uid) { if (!c) return; if (c.type === 'group') return toast('Calls are available in one-to-one chats'); uid = c.members.find(x => x !== S.uid); }
+  if (!uid) { if (!c) return; if (c.type === 'group') return startGroupCall(type, c); uid = c.members.find(x => x !== S.uid); }
   const other = S.users.get(uid); if (!other) return; if (uid === S.uid) return toast("You can't call yourself"); if (!S.peerId) return toast('Call service is still connecting — try again in a moment');
   if (!other.peerId) return toast(`${other.name} hasn't opened BondhuAdda yet`);
   let stream; try { stream = await getMedia(type); } catch (e) { return toast('Allow microphone' + (type === 'video' ? ' & camera' : '') + ' access to call'); }
   const chatId = directId(S.uid, uid), cc = S.chats.get(chatId); if (!cc || cc.status === 'pending') { stream.getTracks().forEach(t => t.stop()); return toast('Send a friend request first — you can call once they accept'); } const ref = doc(collection(db, 'calls')), m = me();
   const hasVideo = stream.getVideoTracks().length > 0;
   try { await setDoc(ref, { callerId: S.uid, callerName: m.name, calleeId: uid, calleeName: other.name, participants: [S.uid, uid], type, status: 'ringing', callerPeerId: S.peerId, calleePeerId: '', chatId, createdAt: Date.now(), answeredAt: null, endedAt: null, duration: 0 }); } catch (e) { stream.getTracks().forEach(t => t.stop()); onErr(e); return toast('Could not start the call'); }
-  S.call = { id: ref.id, role: 'caller', type, stream, other, hasVideo, accepted: false, connected: false, startedAt: null };
-  showCallUI('Calling…'); Snd.ring(false); watchCall(ref.id);
+  S.call = { id: ref.id, role: 'caller', type, stream, other, hasVideo, facingMode: 'user', accepted: false, connected: false, startedAt: null };
+  const isOn = online(other); showCallUI(isOn ? 'Ringing...' : 'Calling...'); Snd.ring(isOn ? 'ringing' : 'calling'); watchCall(ref.id);
   S.call.ringTimeout = setTimeout(() => { if (S.call && !S.call.accepted) { updateDoc(ref, { status: 'missed', endedAt: Date.now() }).catch(() => {}); } }, 45000);
 }
 function watchCall(id) {
@@ -1175,31 +1643,52 @@ function bindMedia(call) {
 }
 function markConnected() {
   const c = S.call; if (!c || c.connected) return; c.connected = true; c.startedAt = Date.now(); Snd.stopRing();
-  c.timer = setInterval(() => { $('#acStatus').textContent = fmtDur((Date.now() - c.startedAt) / 1000); }, 500); $('#acStatus').textContent = '0:00';
+  $('#acStatus').textContent = 'Connected';
+  setTimeout(() => { if (S.call === c) { $('#acStatus').textContent = fmtDur((Date.now() - c.startedAt) / 1000); c.timer = setInterval(() => { if (S.call === c) $('#acStatus').textContent = fmtDur((Date.now() - c.startedAt) / 1000); }, 500); } }, 800);
 }
 function showIncoming(c) {
   S.incoming = c; const u = S.users.get(c.callerId) || { name: c.callerName };
-  $('#inAv').innerHTML = av(u, 58); $('#inName').textContent = u.name; $('#inType').textContent = c.type === 'video' ? 'Incoming video call…' : 'Incoming audio call…';
+  if (c.isGroup) {
+    const ch = S.chats.get(c.chatId);
+    const info = ch ? { name: ch.name || c.chatName || 'Group', avatar: ch.avatar || '' } : { name: c.chatName || 'Group', avatar: '' };
+    $('#inAv').innerHTML = av(info, 58); $('#inName').textContent = info.name;
+    $('#inType').textContent = `${u.name} · Incoming group ${c.type === 'video' ? 'video' : 'voice'} call…`;
+    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') { try { new Notification(info.name, { body: `${u.name} started a group ${c.type} call` }); } catch (e) {} }
+  } else {
+    $('#inAv').innerHTML = av(u, 58); $('#inName').textContent = u.name; $('#inType').textContent = c.type === 'video' ? 'Incoming video call…' : 'Incoming audio call…';
+    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') { try { new Notification(u.name, { body: 'Incoming ' + c.type + ' call' }); } catch (e) {} }
+  }
   $('#callIncoming').classList.add('on'); Snd.ring(true); icons();
   S.incoming.timeout = setTimeout(hideIncoming, 50000);
-  if (document.hidden && 'Notification' in window && Notification.permission === 'granted') { try { new Notification(u.name, { body: 'Incoming ' + c.type + ' call' }); } catch (e) {} }
 }
 function hideIncoming() { if (S.incoming) clearTimeout(S.incoming.timeout); S.incoming = null; $('#callIncoming').classList.remove('on'); Snd.stopRing(); }
 async function acceptCall() {
-  const c = S.incoming; if (!c) return; if (S.call) return; if (!S.peerId) return toast('Call service is connecting — try again');
+  const c = S.incoming; if (!c) return; if (c.isGroup) return acceptGroupCall(c);
+  if (S.call || S.gcall) return; if (!S.peerId) return toast('Call service is connecting — try again');
   let stream; try { stream = await getMedia(c.type); } catch (e) { toast('Microphone/camera permission is needed to answer'); return declineCall(); }
   hideIncoming(); const other = S.users.get(c.callerId) || { name: c.callerName, uid: c.callerId };
-  S.call = { id: c.id, role: 'callee', type: c.type, stream, other, hasVideo: stream.getVideoTracks().length > 0, accepted: true, connected: false, startedAt: null };
+  S.call = { id: c.id, role: 'callee', type: c.type, stream, other, hasVideo: stream.getVideoTracks().length > 0, facingMode: 'user', accepted: true, connected: false, startedAt: null };
   showCallUI('Connecting…'); watchCall(c.id);
   updateDoc(doc(db, 'calls', c.id), { status: 'accepted', calleePeerId: S.peerId, answeredAt: Date.now() }).catch(onErr);
 }
-function declineCall() { const c = S.incoming; if (!c) return; hideIncoming(); updateDoc(doc(db, 'calls', c.id), { status: 'declined', endedAt: Date.now() }).catch(() => {}); }
+function declineCall() {
+  const c = S.incoming; if (!c) return; hideIncoming();
+  if (c.isGroup) updateDoc(doc(db, 'calls', c.id), { declinedBy: arrayUnion(S.uid) }).catch(() => {});
+  else updateDoc(doc(db, 'calls', c.id), { status: 'declined', endedAt: Date.now() }).catch(() => {});
+}
 function showCallUI(status) {
   const c = S.call, box = $('#callActive'); box.classList.add('on'); box.style.display = 'flex';
   $('#acName').textContent = c.other.name; $('#acStatus').textContent = status; $('#acAvBig').innerHTML = av(c.other, 120);
-  const lv = $('#localVid'); lv.srcObject = c.stream; lv.classList.toggle('hidden', !c.hasVideo); $('#acAvatar').classList.remove('hidden'); $('#remoteVid').srcObject = null;
-  $('#btnCam').classList.toggle('hidden', !c.hasVideo); $('#btnShare').classList.toggle('hidden', !(c.hasVideo && navigator.mediaDevices?.getDisplayMedia));
-  $('#btnMute').innerHTML = I('mic', 'w-6 h-6'); $('#btnCam').innerHTML = I('video', 'w-6 h-6'); icons();
+  const lv = $('#localVid'); lv.srcObject = c.stream; lv.classList.toggle('hidden', !c.hasVideo);
+  lv.style.left = ''; lv.style.bottom = ''; lv.style.right = '14px'; lv.style.top = '86px'; lv.style.transform = 'scaleX(-1)';
+  $('#acAvatar').classList.remove('hidden'); $('#remoteVid').srcObject = null;
+  c.speakerOn = true;
+  $('#btnMute').innerHTML = I('mic', 'w-5 h-5'); $('#btnMute').style.background = '';
+  $('#btnCam').innerHTML = I('video', 'w-5 h-5'); $('#btnCam').style.background = '';
+  $('#btnSpeaker').innerHTML = I('volume-2', 'w-5 h-5'); $('#btnSpeaker').style.background = '';
+  $('#btnSwitchCam').innerHTML = I('switch-camera', 'w-5 h-5'); $('#btnSwitchCam').style.background = '';
+  $('#btnShare').innerHTML = I('monitor-up', 'w-5 h-5'); $('#btnShare').style.background = '';
+  icons();
 }
 async function endCall() {
   const c = S.call; if (!c || c.ending) return; c.ending = true;
@@ -1218,6 +1707,847 @@ function cleanupCall() {
   h.addEventListener('pointermove', e => { if (!on) return; box.style.right = 'auto'; box.style.bottom = 'auto'; box.style.left = Math.max(0, Math.min(innerWidth - box.offsetWidth, ox + e.clientX - sx)) + 'px'; box.style.top = Math.max(0, Math.min(innerHeight - box.offsetHeight, oy + e.clientY - sy)) + 'px'; });
   h.addEventListener('pointerup', () => { on = false; });
 })();
+
+
+(function dragSelfVid() {
+  const lv = $('#localVid'), box = $('#callActive');
+  if (!lv || !box) return;
+  let sx = 0, sy = 0, ox = 0, oy = 0, on = false;
+  lv.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    on = true;
+    const br = box.getBoundingClientRect(), lr = lv.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY; ox = lr.left - br.left; oy = lr.top - br.top;
+    lv.style.right = 'auto'; lv.style.bottom = 'auto';
+    lv.style.left = ox + 'px'; lv.style.top = oy + 'px';
+    try { lv.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  lv.addEventListener('pointermove', e => {
+    if (!on) return;
+    e.preventDefault();
+    const maxX = Math.max(8, box.clientWidth - lv.offsetWidth - 8);
+    const maxY = Math.max(76, box.clientHeight - lv.offsetHeight - 96);
+    const nx = Math.max(8, Math.min(maxX, ox + e.clientX - sx));
+    const ny = Math.max(76, Math.min(maxY, oy + e.clientY - sy));
+    lv.style.left = nx + 'px'; lv.style.top = ny + 'px';
+  });
+  const endDrag = () => {
+    if (!on) return; on = false;
+    const cx = parseFloat(lv.style.left) || 0, cy = parseFloat(lv.style.top) || 86;
+    const snapRight = cx + lv.offsetWidth / 2 > box.clientWidth / 2;
+    const snapBottom = cy + lv.offsetHeight / 2 > (box.clientHeight - 80) / 2;
+    lv.style.left = snapRight ? 'auto' : '12px';
+    lv.style.right = snapRight ? '12px' : 'auto';
+    lv.style.top = snapBottom ? 'auto' : '86px';
+    lv.style.bottom = snapBottom ? '96px' : 'auto';
+  };
+  lv.addEventListener('pointerup', endDrag);
+  lv.addEventListener('pointercancel', endDrag);
+})();
+/* ============ group calls (Mesh WebRTC) ============ */
+async function getVideoTrackForMode(mode) {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { exact: mode }, width: 640, height: 480 } });
+    return s.getVideoTracks()[0];
+  } catch (e) {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: mode } });
+    return s.getVideoTracks()[0];
+  }
+}
+async function switchCameraStream(state, onReplaced) {
+  if (!state?.stream || !state.hasVideo || state._switchingCam) return;
+  state._switchingCam = true;
+  const prevMode = state.facingMode || 'user';
+  const nextMode = prevMode === 'user' ? 'environment' : 'user';
+  const oldTrack = state.stream.getVideoTracks()[0];
+  const wasEnabled = oldTrack ? oldTrack.enabled : true;
+  try {
+    if (oldTrack) { try { oldTrack.stop(); } catch (e) {} state.stream.removeTrack(oldTrack); }
+    const newTrack = await getVideoTrackForMode(nextMode);
+    newTrack.enabled = wasEnabled;
+    state.stream.addTrack(newTrack);
+    state.facingMode = nextMode;
+    await onReplaced(newTrack, nextMode);
+  } catch (e) {
+    toast('Could not switch camera');
+    try {
+      const fb = await getVideoTrackForMode(prevMode);
+      fb.enabled = wasEnabled;
+      state.stream.addTrack(fb);
+      await onReplaced(fb, prevMode);
+    } catch (er) {}
+  } finally {
+    state._switchingCam = false;
+  }
+}
+function updateGcGridLayout() {
+  const grid = $('#gcGrid'); if (!grid) return;
+  const n = grid.children.length;
+  grid.className = n >= 5 ? 'n6' : n === 4 ? 'n4' : n === 3 ? 'n3' : n === 2 ? 'n2' : '';
+  const cnt = $('#gcCount'); if (cnt) cnt.textContent = String(Math.max(1, n));
+}
+function ensureGcTile(uid, info, isLocal) {
+  const grid = $('#gcGrid'); if (!grid) return null;
+  let tile = $('#gct_' + uid);
+  if (!tile) {
+    tile = document.createElement('div');
+    tile.id = 'gct_' + uid;
+    tile.className = 'gc-tile';
+    const u = info || S.users.get(uid) || { name: 'User', avatar: '' };
+    tile.innerHTML = `<video autoplay playsinline muted></video><div class="gc-av">${av(u, 72)}</div><div class="gc-lbl">${esc(isLocal ? 'You' : (u.name || 'User'))}</div>`;
+    grid.appendChild(tile);
+    updateGcGridLayout();
+  }
+  return tile;
+}
+function removeGcPeer(uid) {
+  const gc = S.gcall; if (!gc) return;
+  const mc = gc.conns.get(uid);
+  if (mc) { try { mc.close(); } catch (e) {} gc.conns.delete(uid); }
+  $('#gct_' + uid)?.remove();
+  $('#gca_' + uid)?.remove();
+  gc.streams.delete(uid);
+  updateGcGridLayout();
+}
+function bindGroupMedia(uid, call) {
+  const gc = S.gcall; if (!gc) return;
+  call.on('stream', rs => {
+    if (!S.gcall || S.gcall.id !== gc.id || rs.id === gc.stream?.id) return;
+    gc.streams.set(uid, rs);
+    const info = gc.activeMembers?.[uid] || S.users.get(uid) || { name: 'User' };
+    const tile = ensureGcTile(uid, info, false);
+    if (tile) {
+      const v = $('video', tile);
+      v.muted = true; v.srcObject = rs; v.play().catch(() => {});
+      const hasV = rs.getVideoTracks().length > 0 && rs.getVideoTracks().some(t => t.enabled);
+      $('.gc-av', tile).style.display = hasV ? 'none' : 'flex';
+      v.style.display = hasV ? 'block' : 'none';
+    }
+    let au = $('#gca_' + uid);
+    if (!au) {
+      au = document.createElement('audio');
+      au.id = 'gca_' + uid; au.autoplay = true; au.playsInline = true;
+      $('#gcAudios').appendChild(au);
+    }
+    au.srcObject = rs; au.volume = gc.speakerOn ? 1 : 0.35;
+    au.play().catch(() => {
+      const once = () => { au.play().catch(() => {}); removeEventListener('pointerdown', once, true); };
+      addEventListener('pointerdown', once, true);
+    });
+  });
+  call.on('close', () => { if (S.gcall && S.gcall.id === gc.id && S.gcall.conns.get(uid) === call) removeGcPeer(uid); });
+  call.on('error', () => { if (S.gcall && S.gcall.id === gc.id && S.gcall.conns.get(uid) === call) removeGcPeer(uid); });
+}
+function showGroupCallUI() {
+  const gc = S.gcall; if (!gc) return;
+  const box = $('#groupCallActive');
+  box.classList.add('on'); box.style.display = 'flex';
+  $('#gcName').textContent = gc.chatName;
+  $('#gcStatus').textContent = '0:00';
+  $('#gcGrid').innerHTML = '';
+  $('#gcAudios').innerHTML = '';
+  const localTile = ensureGcTile(S.uid, me(), true);
+  if (localTile) {
+    const lv = $('video', localTile);
+    lv.srcObject = gc.stream;
+    lv.style.transform = gc.facingMode === 'user' ? 'scaleX(-1)' : 'none';
+    lv.style.display = gc.hasVideo ? 'block' : 'none';
+    $('.gc-av', localTile).style.display = gc.hasVideo ? 'none' : 'flex';
+    if (gc.hasVideo) lv.play().catch(() => {});
+  }
+  $('#gcBtnCam').classList.toggle('hidden', !gc.hasVideo);
+  $('#gcBtnSwitch').classList.toggle('hidden', !gc.hasVideo);
+  $('#gcBtnMute').innerHTML = I('mic', 'w-6 h-6'); $('#gcBtnMute').style.background = '';
+  $('#gcBtnCam').innerHTML = I('video', 'w-6 h-6'); $('#gcBtnCam').style.background = '';
+  $('#gcBtnSpeaker').innerHTML = I('volume-2', 'w-6 h-6'); $('#gcBtnSpeaker').style.background = '';
+  icons();
+  clearInterval(gc.timer);
+  gc.timer = setInterval(() => {
+    if (!S.gcall) return;
+    $('#gcStatus').textContent = fmtDur((Date.now() - gc.startedAt) / 1000);
+  }, 500);
+}
+function watchGroupCall(id) {
+  const gc = S.gcall; if (!gc) return;
+  gc.unsub = onSnapshot(doc(db, 'calls', id), snap => {
+    const d = snap.data();
+    if (!S.gcall || S.gcall.id !== id) return;
+    if (!d || d.status === 'ended') {
+      if (!gc.ending) { toast('Group call ended'); gc.ending = true; cleanupGroupCall(); }
+      return;
+    }
+    const am = d.activeMembers || {};
+    gc.activeMembers = am;
+    Object.entries(am).forEach(([uid, info]) => {
+      if (uid === S.uid) return;
+      ensureGcTile(uid, info, false);
+    });
+    for (const uid of [...gc.conns.keys()]) {
+      if (!am[uid]) removeGcPeer(uid);
+    }
+    $$('#gcGrid .gc-tile').forEach(t => {
+      const uid = t.id.replace(/^gct_/, '');
+      if (uid !== S.uid && !am[uid]) t.remove();
+    });
+    updateGcGridLayout();
+  }, onErr);
+}
+function connectExistingGroupPeers(gc, activeMembers) {
+  Object.entries(activeMembers || {}).forEach(([uid, info]) => {
+    if (uid === S.uid || !info?.peerId || gc.conns.has(uid)) return;
+    try {
+      const mc = S.peer.call(info.peerId, gc.stream, { metadata: { groupCallId: gc.id, uid: S.uid, type: gc.type } });
+      if (mc) { gc.conns.set(uid, mc); bindGroupMedia(uid, mc); }
+    } catch (e) { console.warn('group peer dial failed', uid, e); }
+  });
+}
+async function startGroupCall(type, chat) {
+  if (S.call || S.gcall) return toast('You are already in a call');
+  if (!S.peerId) return toast('Call service is still connecting — try again in a moment');
+  let stream; try { stream = await getMedia(type); } catch (e) { return toast('Allow microphone' + (type === 'video' ? ' & camera' : '') + ' access to call'); }
+  const m = me(), ref = doc(collection(db, 'calls')), now = Date.now();
+  const hasVideo = stream.getVideoTracks().length > 0;
+  const activeMembers = { [S.uid]: { peerId: S.peerId, name: m.name, avatar: m.avatar || '', joinedAt: now } };
+  try {
+    await setDoc(ref, {
+      isGroup: true,
+      chatId: chat.id,
+      chatName: chat.name || 'Group',
+      callerId: S.uid,
+      callerName: m.name,
+      callerPeerId: S.peerId,
+      type,
+      participants: [...chat.members],
+      activeMembers,
+      declinedBy: [],
+      status: 'ringing',
+      createdAt: now,
+      endedAt: null,
+      duration: 0
+    });
+  } catch (e) {
+    stream.getTracks().forEach(t => t.stop()); onErr(e); return toast('Could not start group call');
+  }
+  S.gcall = { id: ref.id, chatId: chat.id, chatName: chat.name || 'Group', type, stream, hasVideo, facingMode: 'user', speakerOn: true, startedAt: now, conns: new Map(), streams: new Map(), activeMembers };
+  showGroupCallUI();
+  watchGroupCall(ref.id);
+}
+async function acceptGroupCall(c) {
+  if (S.call || S.gcall) return;
+  if (!S.peerId) return toast('Call service is connecting — try again');
+  let stream; try { stream = await getMedia(c.type); } catch (e) { toast('Microphone/camera permission is needed to answer'); return declineCall(); }
+  hideIncoming();
+  const m = me(), now = Date.now(), hasVideo = stream.getVideoTracks().length > 0;
+  let existing = c.activeMembers || {};
+  try {
+    const snap = await getDoc(doc(db, 'calls', c.id));
+    if (snap.exists()) existing = snap.data().activeMembers || {};
+  } catch (e) {}
+  const activeMembers = { ...existing, [S.uid]: { peerId: S.peerId, name: m.name, avatar: m.avatar || '', joinedAt: now } };
+  S.gcall = { id: c.id, chatId: c.chatId, chatName: c.chatName || 'Group', type: c.type, stream, hasVideo, facingMode: 'user', speakerOn: true, startedAt: now, conns: new Map(), streams: new Map(), activeMembers };
+  showGroupCallUI();
+  watchGroupCall(c.id);
+  try {
+    await updateDoc(doc(db, 'calls', c.id), {
+      status: 'active',
+      [`activeMembers.${S.uid}`]: { peerId: S.peerId, name: m.name, avatar: m.avatar || '', joinedAt: now }
+    });
+  } catch (e) { onErr(e); }
+  connectExistingGroupPeers(S.gcall, existing);
+}
+async function endGroupCall() {
+  const gc = S.gcall; if (!gc || gc.ending) return; gc.ending = true;
+  const others = Object.keys(gc.activeMembers || {}).filter(u => u !== S.uid);
+  try {
+    const upd = { [`activeMembers.${S.uid}`]: deleteField() };
+    if (others.length === 0) { upd.status = 'ended'; upd.endedAt = Date.now(); upd.duration = Math.round((Date.now() - gc.startedAt) / 1000); }
+    await updateDoc(doc(db, 'calls', gc.id), upd);
+  } catch (e) {}
+  cleanupGroupCall();
+}
+function cleanupGroupCall() {
+  const gc = S.gcall; if (!gc) return;
+  clearInterval(gc.timer);
+  if (gc.unsub) gc.unsub();
+  gc.conns.forEach(mc => { try { mc.close(); } catch (e) {} });
+  gc.conns.clear();
+  gc.streams.clear();
+  gc.stream?.getTracks().forEach(t => t.stop());
+  S.gcall = null;
+  const box = $('#groupCallActive');
+  if (box) { box.classList.remove('on'); box.style.display = ''; }
+  const grid = $('#gcGrid'); if (grid) grid.innerHTML = '';
+  const aud = $('#gcAudios'); if (aud) aud.innerHTML = '';
+}
+(function dragGc() {
+  const box = $('#groupCallActive'), h = $('#gcHandle'); let sx, sy, ox, oy, on = false;
+  h.addEventListener('pointerdown', e => { if (innerWidth < 768) return; on = true; const r = box.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top; h.setPointerCapture(e.pointerId); });
+  h.addEventListener('pointermove', e => { if (!on) return; box.style.right = 'auto'; box.style.bottom = 'auto'; box.style.left = Math.max(0, Math.min(innerWidth - box.offsetWidth, ox + e.clientX - sx)) + 'px'; box.style.top = Math.max(0, Math.min(innerHeight - box.offsetHeight, oy + e.clientY - sy)) + 'px'; });
+  h.addEventListener('pointerup', () => { on = false; });
+})();
+
+
+/* ============ BondhuAdda Ludo (Like Ludo King) ============ */
+const LUDO_COLORS = ['#ef4444', '#22c55e', '#eab308', '#3b82f6'];
+const LUDO_NAMES = ['Red', 'Green', 'Yellow', 'Blue'];
+// Standard 52-cell clockwise outer loop coordinates [col, row] on 15x15 grid
+const LUDO_PATH = [
+  [1,6],[2,6],[3,6],[4,6],[5,6],
+  [6,5],[6,4],[6,3],[6,2],[6,1],[6,0],
+  [7,0],[8,0],
+  [8,1],[8,2],[8,3],[8,4],[8,5],
+  [9,6],[10,6],[11,6],[12,6],[13,6],[14,6],
+  [14,7],[14,8],
+  [13,8],[12,8],[11,8],[10,8],[9,8],
+  [8,9],[8,10],[8,11],[8,12],[8,13],[8,14],
+  [7,14],[6,14],
+  [6,13],[6,12],[6,11],[6,10],[6,9],
+  [5,8],[4,8],[3,8],[2,8],[1,8],[0,8],
+  [0,7],[0,6]
+];
+const LUDO_START = [0, 13, 26, 39];
+const LUDO_SAFE_GLOBAL = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+const LUDO_HOME_LANE = [
+  [[1,7],[2,7],[3,7],[4,7],[5,7]],
+  [[7,1],[7,2],[7,3],[7,4],[7,5]],
+  [[13,7],[12,7],[11,7],[10,7],[9,7]],
+  [[7,13],[7,12],[7,11],[7,10],[7,9]]
+];
+const LUDO_BASE = [
+  [[1.8,1.8],[4.2,1.8],[1.8,4.2],[4.2,4.2]],     // Red (top-left)
+  [[10.8,1.8],[13.2,1.8],[10.8,4.2],[13.2,4.2]], // Green (top-right)
+  [[10.8,10.8],[13.2,10.8],[10.8,13.2],[13.2,13.2]], // Yellow (bottom-right)
+  [[1.8,10.8],[4.2,10.8],[1.8,13.2],[4.2,13.2]]  // Blue (bottom-left)
+];
+const LUDO_HOME_CENTER = [[6.6,7.5],[7.5,6.6],[8.4,7.5],[7.5,8.4]];
+const LUDO_QUICK = ['Good Luck!', '😂', '😡 কাটা খাইছো', 'আবার চাল দে'];
+
+const Ludo = {
+  open: false, mode: null, roomId: null, unsub: null, msgUnsub: null,
+  state: null, msgs: [], mySeat: -1, rolling: false, botTimer: null,
+  voiceOn: false, voiceStream: null, voiceConns: new Map(), winnerShown: false, lobbyCount: 4, lobbyMode: 'solo'
+};
+const ludoTeamOf = color => (color === 0 || color === 2) ? 'A' : 'B'; // A: Red+Yellow, B: Green+Blue
+const ludoTeamLabel = t => t === 'A' ? 'Red + Yellow' : 'Blue + Green';
+function ludoPartnerIdx(st, pIdx) {
+  if (st.gameMode !== 'team') return -1;
+  const myT = ludoTeamOf(st.players[pIdx]?.color);
+  return (st.players || []).findIndex((p, i) => i !== pIdx && ludoTeamOf(p.color) === myT);
+}
+function ludoActiveMover(st, pIdx) {
+  if (st.gameMode === 'team' && st.tokens[pIdx]?.every(x => x === 56)) {
+    const pt = ludoPartnerIdx(st, pIdx);
+    if (pt >= 0 && !st.tokens[pt]?.every(x => x === 56)) return pt;
+  }
+  return pIdx;
+}
+function ludoTeamScore(st, team) {
+  let done = 0;
+  (st.players || []).forEach((p, i) => {
+    if (ludoTeamOf(p.color) === team) done += (st.tokens[i] || []).filter(x => x === 56).length;
+  });
+  return done;
+}
+const ludoGlobalPos = (colorIdx, relPos) => (relPos >= 0 && relPos <= 50) ? (LUDO_START[colorIdx] + relPos) % 52 : -1;
+const ludoTokenXY = (colorIdx, tokIdx, relPos) => {
+  if (relPos === -1) return LUDO_BASE[colorIdx][tokIdx];
+  if (relPos >= 0 && relPos <= 50) { const [x, y] = LUDO_PATH[(LUDO_START[colorIdx] + relPos) % 52]; return [x + .5, y + .5]; }
+  if (relPos >= 51 && relPos <= 55) { const [x, y] = LUDO_HOME_LANE[colorIdx][relPos - 51]; return [x + .5, y + .5]; }
+  return LUDO_HOME_CENTER[colorIdx];
+};
+function ludoDiceSVG(v) {
+  const dots = {
+    1: [[24,24]],
+    2: [[14,14],[34,34]],
+    3: [[14,14],[24,24],[34,34]],
+    4: [[14,14],[34,14],[14,34],[34,34]],
+    5: [[14,14],[34,14],[24,24],[14,34],[34,34]],
+    6: [[14,12],[34,12],[14,24],[34,24],[14,36],[34,36]]
+  }[v || 1] || [[24,24]];
+  return `<svg viewBox="0 0 48 48" width="38" height="38">${dots.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4.2" fill="#0f172a"/>`).join('')}</svg>`;
+}
+function ludoCanMove(state, pIdx, tokIdx, dice) {
+  const p = state.players[pIdx]; if (!p) return false;
+  const pos = state.tokens[pIdx][tokIdx];
+  if (pos === 56) return false;
+  if (pos === -1) return dice === 6;
+  return pos + dice <= 56;
+}
+function ludoMovableTokens(state, pIdx, dice) {
+  const out = [];
+  for (let i = 0; i < 4; i++) if (ludoCanMove(state, pIdx, i, dice)) out.push(i);
+  return out;
+}
+function ludoNextTurn(state, fromIdx) {
+  const n = state.players.length;
+  for (let step = 1; step <= n; step++) {
+    const idx = (fromIdx + step) % n;
+    if (state.gameMode === 'team') {
+      const m = ludoActiveMover(state, idx);
+      if (!state.tokens[m].every(x => x === 56)) return idx;
+    } else if (!state.tokens[idx].every(x => x === 56)) return idx;
+  }
+  return fromIdx;
+}
+function ludoGenCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c = ''; for (let i = 0; i < 6; i++) c += chars[Math.floor(Math.random() * chars.length)];
+  return c;
+}
+function ludoLeave() {
+  clearTimeout(Ludo.botTimer);
+  if (Ludo.unsub) { Ludo.unsub(); Ludo.unsub = null; }
+  if (Ludo.msgUnsub) { Ludo.msgUnsub(); Ludo.msgUnsub = null; }
+  ludoStopVoice();
+  Ludo.roomId = null; Ludo.mode = null; Ludo.state = null; Ludo.msgs = []; Ludo.mySeat = -1; Ludo.winnerShown = false;
+  $('#ludoVoiceBtn')?.classList.add('hidden');
+  $('#ludoInviteBtn')?.classList.add('hidden');
+}
+function openLudoScreen() {
+  Ludo.open = true;
+  $('#ludoScreen').classList.add('on');
+  renderLudo();
+}
+function closeLudoScreen() {
+  Ludo.open = false;
+  ludoLeave();
+  $('#ludoScreen').classList.remove('on');
+}
+function ludoStartBotGame(count) {
+  ludoLeave();
+  const gameMode = Ludo.lobbyMode === 'team' ? 'team' : 'solo';
+  if (gameMode === 'team') count = 4;
+  Ludo.mode = 'bot'; Ludo.mySeat = 0; Ludo.winnerShown = false;
+  const players = [];
+  for (let i = 0; i < count; i++) {
+    players.push({
+      uid: i === 0 ? S.uid : 'bot_' + i,
+      name: i === 0 ? (me().name || 'You') : `Bot ${LUDO_NAMES[i]}`,
+      color: i,
+      isBot: i !== 0,
+      voicePeerId: ''
+    });
+  }
+  Ludo.state = {
+    code: 'BOT', status: 'playing', gameMode, maxPlayers: count, players,
+    tokens: players.map(() => [-1, -1, -1, -1]),
+    turn: 0, dice: 6, rolled: false, winner: null, lastText: gameMode === 'team' ? 'Team 2v2: Red+Yellow vs Blue+Green!' : 'Tap dice to roll!'
+  };
+  Ludo.msgs = [{ sender: 'BondhuAdda', text: 'Good Luck! 🎲', color: '#22d3ee', uid: 'sys', ts: Date.now() }];
+  renderLudo();
+}
+async function ludoCreateRoom(count) {
+  if (!S.uid) return toast('Please log in first');
+  ludoLeave();
+  const gameMode = Ludo.lobbyMode === 'team' ? 'team' : 'solo';
+  if (gameMode === 'team') count = 4;
+  const code = ludoGenCode();
+  const players = [{ uid: S.uid, name: me().name || 'Player', color: 0, isBot: false, voicePeerId: Ludo.voiceOn ? (S.peerId || '') : '' }];
+  const data = {
+    code, status: 'waiting', gameMode, maxPlayers: count, hostUid: S.uid,
+    players, tokens: [[-1, -1, -1, -1]], turn: 0, dice: 6, rolled: false,
+    winner: null, lastText: `Room ${code} (${gameMode === 'team' ? 'Team 2v2' : 'Solo'}) created. Waiting for players…`, createdAt: Date.now()
+  };
+  try {
+    await setDoc(doc(db, 'ludoGames', code), data);
+    Ludo.mode = 'online'; Ludo.roomId = code; Ludo.mySeat = 0; Ludo.winnerShown = false;
+    ludoSubscribeRoom(code);
+    toast(`Room ${code} created!`);
+  } catch (e) { onErr(e); toast('Could not create Ludo room'); }
+}
+async function ludoJoinRoom(rawCode) {
+  const code = String(rawCode || '').trim().toUpperCase();
+  if (!code || code.length < 4) return toast('Enter a valid Room Code');
+  ludoLeave();
+  try {
+    const ref = doc(db, 'ludoGames', code);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return toast('Room not found');
+    const d = snap.data();
+    const existingIdx = (d.players || []).findIndex(p => p.uid === S.uid);
+    if (existingIdx >= 0) {
+      Ludo.mode = 'online'; Ludo.roomId = code; Ludo.mySeat = existingIdx; Ludo.winnerShown = false;
+      ludoSubscribeRoom(code); return;
+    }
+    if ((d.players || []).length >= (d.maxPlayers || 4)) return toast('Room is full');
+    if (d.status === 'finished') return toast('This game already finished');
+    const usedColors = new Set((d.players || []).map(p => p.color));
+    let color = 0; while (usedColors.has(color) && color < 4) color++;
+    const players = [...(d.players || []), { uid: S.uid, name: me().name || 'Player', color, isBot: false, voicePeerId: '' }];
+    const tokens = [...(d.tokens || []), [-1, -1, -1, -1]];
+    const status = players.length >= 2 ? 'playing' : 'waiting';
+    await updateDoc(ref, { players, tokens, status, lastText: `${me().name || 'Player'} joined!` });
+    Ludo.mode = 'online'; Ludo.roomId = code; Ludo.mySeat = players.length - 1; Ludo.winnerShown = false;
+    ludoSubscribeRoom(code);
+    toast(`Joined room ${code}`);
+  } catch (e) { onErr(e); toast('Could not join room'); }
+}
+function ludoSubscribeRoom(code) {
+  $('#ludoVoiceBtn')?.classList.remove('hidden');
+  $('#ludoInviteBtn')?.classList.remove('hidden');
+  Ludo.unsub = onSnapshot(doc(db, 'ludoGames', code), snap => {
+    if (!snap.exists()) { toast('Ludo room closed'); ludoLeave(); renderLudo(); return; }
+    Ludo.state = snap.data();
+    const idx = (Ludo.state.players || []).findIndex(p => p.uid === S.uid);
+    if (idx >= 0) Ludo.mySeat = idx;
+    if (Ludo.voiceOn) ludoSyncVoicePeers();
+    renderLudo();
+    if (Ludo.state.winner && !Ludo.winnerShown) { Ludo.winnerShown = true; ludoShowWinner(Ludo.state.winner); }
+  }, onErr);
+  Ludo.msgUnsub = onSnapshot(query(collection(db, 'ludoGames', code, 'messages'), orderBy('ts'), limitToLast(60)), snap => {
+    Ludo.msgs = snap.docs.map(d => d.data());
+    ludoRenderMsgs();
+  }, () => {});
+}
+async function ludoCommitState(next) {
+  if (Ludo.mode === 'online' && Ludo.roomId) {
+    try { await updateDoc(doc(db, 'ludoGames', Ludo.roomId), next); } catch (e) { onErr(e); }
+  } else {
+    Ludo.state = { ...Ludo.state, ...next };
+    renderLudo();
+    if (Ludo.state.winner && !Ludo.winnerShown) { Ludo.winnerShown = true; ludoShowWinner(Ludo.state.winner); return; }
+    ludoMaybeBotPlay();
+  }
+}
+function ludoRollDice() {
+  const st = Ludo.state;
+  if (!st || st.winner || st.rolled || Ludo.rolling) return;
+  if (st.status === 'waiting' && (st.players || []).length < 2) return toast('Wait for at least 2 players to join');
+  if (st.turn !== Ludo.mySeat) return toast('Not your turn');
+  Ludo.rolling = true;
+  const diceEl = $('#ludoDice'); diceEl?.classList.add('spin');
+  setTimeout(async () => {
+    Ludo.rolling = false;
+    const val = 1 + Math.floor(Math.random() * 6);
+    diceEl?.classList.remove('spin');
+    const p = st.players[st.turn];
+    const mover = ludoActiveMover(st, st.turn);
+    const helping = mover !== st.turn;
+    const mov = ludoMovableTokens({ ...st, dice: val }, mover, val);
+    if (!mov.length) {
+      const nextT = val === 6 ? st.turn : ludoNextTurn(st, st.turn);
+      await ludoCommitState({ dice: val, rolled: false, turn: nextT, lastText: `${p.name} rolled ${val} — no move` });
+    } else if (mov.length === 1 && Ludo.mode === 'bot' && p.isBot) {
+      await ludoCommitState({ dice: val, rolled: true, lastText: `${p.name} rolled ${val}` });
+    } else {
+      await ludoCommitState({ dice: val, rolled: true, lastText: `${p.name} rolled ${val}${helping ? ` — help ${st.players[mover].name}!` : ' — tap a token'}` });
+    }
+  }, 420);
+}
+async function ludoMoveToken(tokIdx) {
+  const st = Ludo.state;
+  if (!st || st.winner || !st.rolled || Ludo.rolling) return;
+  const turnIdx = st.turn;
+  const moverIdx = ludoActiveMover(st, turnIdx);
+  if (turnIdx !== Ludo.mySeat && !(Ludo.mode === 'bot' && st.players[turnIdx]?.isBot)) return;
+  if (!ludoCanMove(st, moverIdx, tokIdx, st.dice)) return;
+
+  const turnP = st.players[turnIdx];
+  const p = st.players[moverIdx];
+  const isTeam = st.gameMode === 'team';
+  const tokens = st.tokens.map(arr => [...arr]);
+  const oldPos = tokens[moverIdx][tokIdx];
+  const newPos = oldPos === -1 ? 0 : oldPos + st.dice;
+  tokens[moverIdx][tokIdx] = newPos;
+
+  let cutText = '';
+  let gotCut = false;
+  const gPos = ludoGlobalPos(p.color, newPos);
+  if (gPos >= 0 && !LUDO_SAFE_GLOBAL.has(gPos)) {
+    for (let o = 0; o < st.players.length; o++) {
+      if (o === moverIdx) continue;
+      if (isTeam && ludoTeamOf(st.players[o].color) === ludoTeamOf(p.color)) continue; // partners cannot cut each other
+      for (let t = 0; t < 4; t++) {
+        if (ludoGlobalPos(st.players[o].color, tokens[o][t]) === gPos) {
+          tokens[o][t] = -1;
+          gotCut = true;
+          cutText = ` · Cut ${st.players[o].name}! 😡`;
+          if (Ludo.mode === 'bot') {
+            Ludo.msgs.push({ sender: st.players[o].name, text: '😡 কাটা খাইছো', color: LUDO_COLORS[st.players[o].color], uid: st.players[o].uid, ts: Date.now() });
+          }
+        }
+      }
+    }
+  }
+  const reachedHome = newPos === 56;
+  const myTeam = ludoTeamOf(p.color);
+  const won = isTeam
+    ? ludoTeamScore({ ...st, tokens }, myTeam) === 8
+    : tokens[moverIdx].every(x => x === 56);
+  const extra = st.dice === 6 || gotCut || reachedHome;
+  const nextTurn = won ? turnIdx : (extra ? turnIdx : ludoNextTurn({ ...st, tokens }, turnIdx));
+  const msg = won
+    ? (isTeam ? `🏆 Team ${ludoTeamLabel(myTeam)} WINS!` : `🏆 ${p.name} WINS!`)
+    : `${turnP.name} moved${moverIdx !== turnIdx ? ` (${p.name})` : ''}${cutText}${reachedHome ? ' · Home! 🏠' : ''}${extra ? ' · Extra turn!' : ''}`;
+  await ludoCommitState({
+    tokens, rolled: false, turn: nextTurn,
+    status: won ? 'finished' : st.status,
+    winner: won ? (isTeam ? { team: myTeam, name: `Team ${ludoTeamLabel(myTeam)}`, color: myTeam === 'A' ? 0 : 3 } : { uid: p.uid, name: p.name, color: p.color }) : null,
+    lastText: msg
+  });
+}
+function ludoMaybeBotPlay() {
+  const st = Ludo.state;
+  if (Ludo.mode !== 'bot' || !st || st.winner) return;
+  const p = st.players[st.turn];
+  if (!p?.isBot) return;
+  clearTimeout(Ludo.botTimer);
+  Ludo.botTimer = setTimeout(() => {
+    if (!Ludo.state || Ludo.state.winner) return;
+    if (!Ludo.state.rolled) {
+      const val = 1 + Math.floor(Math.random() * 6);
+      const mover = ludoActiveMover(Ludo.state, Ludo.state.turn);
+      const mp = Ludo.state.players[mover];
+      const mov = ludoMovableTokens({ ...Ludo.state, dice: val }, mover, val);
+      if (!mov.length) {
+        const nextT = val === 6 ? Ludo.state.turn : ludoNextTurn(Ludo.state, Ludo.state.turn);
+        ludoCommitState({ dice: val, rolled: false, turn: nextT, lastText: `${p.name} rolled ${val} — no move` });
+      } else {
+        Ludo.state = { ...Ludo.state, dice: val, rolled: true, lastText: `${p.name} rolled ${val}` };
+        renderLudo();
+        let best = mov[0], bestScore = -999;
+        for (const ti of mov) {
+          const cur = Ludo.state.tokens[mover][ti];
+          const nx = cur === -1 ? 0 : cur + val;
+          let score = nx;
+          if (nx === 56) score += 200;
+          if (cur === -1) score += 80;
+          const gp = ludoGlobalPos(mp.color, nx);
+          if (gp >= 0 && LUDO_SAFE_GLOBAL.has(gp)) score += 35;
+          if (gp >= 0 && !LUDO_SAFE_GLOBAL.has(gp)) {
+            for (let o = 0; o < Ludo.state.players.length; o++) {
+              if (o === mover) continue;
+              if (Ludo.state.gameMode === 'team' && ludoTeamOf(Ludo.state.players[o].color) === ludoTeamOf(mp.color)) continue;
+              if (Ludo.state.tokens[o].some(op => ludoGlobalPos(Ludo.state.players[o].color, op) === gp)) score += 160;
+            }
+          }
+          if (score > bestScore) { bestScore = score; best = ti; }
+        }
+        Ludo.botTimer = setTimeout(() => ludoMoveToken(best), 500);
+      }
+    }
+  }, 650);
+}
+function ludoShowWinner(w) {
+  const col = LUDO_COLORS[w.color || 0];
+  modal(`<div class="text-center py-2">
+    <div style="font-size:56px;line-height:1">🏆</div>
+    <h3 class="text-2xl font-extrabold grad-text mt-2">${esc(w.name)} Wins!</h3>
+    <div class="inline-flex items-center gap-2 mt-2 px-3 py-1 rounded-full text-sm font-bold text-white" style="background:${col}">${w.team ? `${ludoTeamLabel(w.team)} Champions (8/8)` : `${LUDO_NAMES[w.color || 0]} Champion`}</div>
+    <div class="flex gap-2 mt-5">
+      <button class="btn btn-ghost flex-1" data-act="closeModal">Stay</button>
+      <button class="btn btn-grad flex-1" data-act="ludoPlayAgain">Play Again</button>
+    </div>
+  </div>`);
+}
+async function ludoSendChat(text) {
+  text = String(text || '').trim(); if (!text || !Ludo.state) return;
+  const p = Ludo.state.players[Ludo.mySeat] || { uid: S.uid, name: me().name || 'You', color: 0 };
+  const msg = { uid: S.uid, sender: p.name, color: LUDO_COLORS[p.color || 0], text: text.slice(0, 120), ts: Date.now() };
+  if (Ludo.mode === 'online' && Ludo.roomId) {
+    try { await setDoc(doc(collection(db, 'ludoGames', Ludo.roomId, 'messages')), msg); } catch (e) { onErr(e); }
+  } else {
+    Ludo.msgs.push(msg); ludoRenderMsgs();
+  }
+}
+function ludoRenderMsgs() {
+  const box = $('#ludoMsgs'); if (!box) return;
+  box.innerHTML = Ludo.msgs.map(m => `<div class="ludo-msg ${m.uid === S.uid ? 'me' : ''}"><b style="color:${m.color || '#22d3ee'}">${esc(m.sender || 'Player')}</b>${esc(m.text)}</div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function ludoInviteModal() {
+  if (!Ludo.roomId) return toast('Create or join an online room first');
+  const fr = [...friendIds()].map(id => S.users.get(id)).filter(Boolean);
+  const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">Invite Friend to Ludo</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
+    <div class="glass2 rounded-2xl p-3 text-center mb-3"><div class="text-xs tx2">Room Code</div><div class="text-2xl font-extrabold tracking-widest grad-text">${esc(Ludo.roomId)}</div></div>
+    ${fr.length ? `<div style="max-height:40dvh;overflow:auto">${fr.map(u => `<div class="row" style="margin:0" data-inv="${u.uid}"><div class="avw">${av(u, 40)}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(u.name)}</b></div><span class="btn btn-grad" style="padding:6px 12px;font-size:12px">Invite</span></div>`).join('')}</div>` : '<p class="tx2 text-sm text-center py-4">No friends yet to invite.</p>'}`);
+  o.addEventListener('click', async e => {
+    const r = e.target.closest('[data-inv]'); if (!r) return;
+    const uid = r.dataset.inv; o.close();
+    const cid = directId(S.uid, uid);
+    if (S.chats.has(cid)) {
+      await sendMessage(cid, { type: 'text', text: `🎲 Come play Ludo on BondhuAdda! Room Code: ${Ludo.roomId}` });
+      toast('Invite sent!');
+    }
+  });
+}
+/* Voice Chat in Ludo (uses existing PeerJS + ICE) */
+function ludoBindVoice(uid, call) {
+  call.on('stream', rs => {
+    let au = $('#la_' + uid);
+    if (!au) { au = document.createElement('audio'); au.id = 'la_' + uid; au.autoplay = true; au.playsInline = true; $('#ludoAudios')?.appendChild(au); }
+    au.srcObject = rs; au.play().catch(() => {});
+  });
+  call.on('close', () => { $('#la_' + uid)?.remove(); Ludo.voiceConns.delete(uid); });
+}
+function ludoSyncVoicePeers() {
+  if (!Ludo.voiceOn || !Ludo.voiceStream || !Ludo.state) return;
+  (Ludo.state.players || []).forEach(p => {
+    if (p.uid === S.uid || !p.voicePeerId || Ludo.voiceConns.has(p.uid)) return;
+    try {
+      const mc = S.peer.call(p.voicePeerId, Ludo.voiceStream, { metadata: { ludoRoom: Ludo.roomId, uid: S.uid } });
+      if (mc) { Ludo.voiceConns.set(p.uid, mc); ludoBindVoice(p.uid, mc); }
+    } catch (e) {}
+  });
+}
+function ludoStopVoice() {
+  Ludo.voiceOn = false;
+  Ludo.voiceConns.forEach(mc => { try { mc.close(); } catch (e) {} });
+  Ludo.voiceConns.clear();
+  Ludo.voiceStream?.getTracks().forEach(t => t.stop());
+  Ludo.voiceStream = null;
+  const aud = $('#ludoAudios'); if (aud) aud.innerHTML = '';
+  const btn = $('#ludoVoiceBtn');
+  if (btn) { btn.classList.remove('ludo-voice-on'); btn.innerHTML = `${I('mic-off', 'w-4 h-4')}<span>Voice</span>`; icons(); }
+}
+async function ludoToggleVoice() {
+  if (Ludo.mode !== 'online' || !Ludo.roomId) return toast('Voice chat works in Online Ludo rooms');
+  if (Ludo.voiceOn) {
+    ludoStopVoice();
+    if (Ludo.state && Ludo.mySeat >= 0) {
+      const players = Ludo.state.players.map((p, i) => i === Ludo.mySeat ? { ...p, voicePeerId: '' } : p);
+      updateDoc(doc(db, 'ludoGames', Ludo.roomId), { players }).catch(() => {});
+    }
+    return;
+  }
+  if (!S.peerId) return toast('Voice service connecting — try again');
+  try {
+    Ludo.voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    Ludo.voiceOn = true;
+    const btn = $('#ludoVoiceBtn');
+    if (btn) { btn.classList.add('ludo-voice-on'); btn.innerHTML = `${I('mic', 'w-4 h-4')}<span>ON</span>`; icons(); }
+    const players = Ludo.state.players.map((p, i) => i === Ludo.mySeat ? { ...p, voicePeerId: S.peerId } : p);
+    await updateDoc(doc(db, 'ludoGames', Ludo.roomId), { players }).catch(() => {});
+    ludoSyncVoicePeers();
+  } catch (e) { toast('Allow microphone access for Voice Chat'); }
+}
+function buildLudoBoardSVG(st) {
+  let g = `<svg viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">`;
+  // Base background
+  g += `<rect width="15" height="15" fill="#f8fafc"/>`;
+  // 4 home yards
+  const yards = [[0,0,LUDO_COLORS[0]],[9,0,LUDO_COLORS[1]],[9,9,LUDO_COLORS[2]],[0,9,LUDO_COLORS[3]]];
+  yards.forEach(([x,y,c]) => {
+    g += `<rect x="${x}" y="${y}" width="6" height="6" fill="${c}"/>`;
+    g += `<rect x="${x+.8}" y="${y+.8}" width="4.4" height="4.4" rx=".5" fill="#fff"/>`;
+  });
+  // Base circles
+  LUDO_BASE.forEach((arr, ci) => arr.forEach(([bx,by]) => {
+    g += `<circle cx="${bx}" cy="${by}" r=".58" fill="${LUDO_COLORS[ci]}" opacity=".22" stroke="${LUDO_COLORS[ci]}" stroke-width=".1"/>`;
+  }));
+  // Outer path cells
+  LUDO_PATH.forEach(([x,y], i) => {
+    let fill = '#fff';
+    if (i === 0) fill = LUDO_COLORS[0];
+    else if (i === 13) fill = LUDO_COLORS[1];
+    else if (i === 26) fill = LUDO_COLORS[2];
+    else if (i === 39) fill = LUDO_COLORS[3];
+    g += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}" stroke="#cbd5e1" stroke-width=".06"/>`;
+    if (LUDO_SAFE_GLOBAL.has(i)) {
+      const sc = [0,13,26,39].includes(i) ? '#fff' : '#64748b';
+      g += `<text x="${x+.5}" y="${y+.68}" text-anchor="middle" font-size=".58" fill="${sc}">★</text>`;
+    }
+  });
+  // Home lanes
+  LUDO_HOME_LANE.forEach((lane, ci) => lane.forEach(([x,y]) => {
+    g += `<rect x="${x}" y="${y}" width="1" height="1" fill="${LUDO_COLORS[ci]}" stroke="#fff" stroke-width=".06"/>`;
+  }));
+  // Center home triangles
+  g += `<polygon points="6,6 9,6 7.5,7.5" fill="${LUDO_COLORS[1]}"/>`;
+  g += `<polygon points="9,6 9,9 7.5,7.5" fill="${LUDO_COLORS[2]}"/>`;
+  g += `<polygon points="6,9 9,9 7.5,7.5" fill="${LUDO_COLORS[3]}"/>`;
+  g += `<polygon points="6,6 6,9 7.5,7.5" fill="${LUDO_COLORS[0]}"/>`;
+  // Tokens (with slight offset when stacked on same cell)
+  const moverSeat = ludoActiveMover(st, st.turn);
+  const movable = (st.rolled && st.turn === Ludo.mySeat && !st.winner) ? new Set(ludoMovableTokens(st, moverSeat, st.dice)) : new Set();
+  const buckets = {};
+  (st.players || []).forEach((p, pi) => {
+    (st.tokens[pi] || []).forEach((pos, ti) => {
+      const [bx, by] = ludoTokenXY(p.color, ti, pos);
+      const key = `${bx.toFixed(1)},${by.toFixed(1)}`;
+      (buckets[key] = buckets[key] || []).push({ pi, ti, color: p.color, bx, by, mv: st.turn === Ludo.mySeat && pi === moverSeat && movable.has(ti) });
+    });
+  });
+  Object.values(buckets).forEach(list => {
+    list.forEach((tk, k) => {
+      const off = list.length > 1 ? (k - (list.length - 1) / 2) * 0.14 : 0;
+      const cx = tk.bx + off, cy = tk.by + (list.length > 1 && k % 2 ? 0.08 : 0);
+      g += `<g class="ludo-tok ${tk.mv ? 'movable' : ''}" data-act="${tk.mv ? 'ludoMove' : 'noop'}" data-ti="${tk.ti}">`;
+      if (tk.mv) g += `<circle class="tok-ring" cx="${cx}" cy="${cy}" r=".46" fill="none" stroke="#0f172a" stroke-width=".18"/>`;
+      g += `<circle cx="${cx}" cy="${cy}" r=".34" fill="${LUDO_COLORS[tk.color]}" stroke="#fff" stroke-width=".1"/>`;
+      g += `<circle cx="${cx}" cy="${cy}" r=".13" fill="#fff" opacity=".85"/>`;
+      g += `</g>`;
+    });
+  });
+  g += `</svg>`;
+  return g;
+}
+function renderLudo() {
+  const body = $('#ludoBody'); if (!body) return;
+  if (!Ludo.state) {
+    $('#ludoSub').textContent = '2–4 Players · Online & Bot';
+    body.innerHTML = `<div class="ludo-lobby glass">
+      <div class="text-center">
+        <div style="font-size:48px;line-height:1">🎲</div>
+        <h3 class="text-2xl font-extrabold grad-text mt-2">BondhuAdda Ludo</h3>
+        <p class="tx2 text-sm mt-1">Play online with friends or against Bot with live chat &amp; voice</p>
+      </div>
+      <div>
+        <div class="text-xs tx2 font-semibold mb-1.5 text-center">Game Mode</div>
+        <div class="flex gap-2">
+          <button class="tab ${Ludo.lobbyMode === 'solo' ? 'on' : ''}" data-act="ludoMode" data-m="solo">Solo</button>
+          <button class="tab ${Ludo.lobbyMode === 'team' ? 'on' : ''}" data-act="ludoMode" data-m="team">Team 2 vs 2</button>
+        </div>
+        ${Ludo.lobbyMode === 'team' ? `<div class="text-xs text-center mt-1.5 tx2">Red + Yellow vs Blue + Green</div>` : ''}
+      </div>
+      ${Ludo.lobbyMode === 'solo' ? `<div>
+        <div class="text-xs tx2 font-semibold mb-1.5 text-center">Number of Players</div>
+        <div class="flex gap-2">
+          ${[2,3,4].map(n => `<button class="tab ${Ludo.lobbyCount === n ? 'on' : ''}" data-act="ludoCount" data-n="${n}">${n} Players</button>`).join('')}
+        </div>
+      </div>` : ''}
+      <button class="btn btn-grad w-full" data-act="ludoPlayBot">${I('bot', 'w-5 h-5')}Play with Bot</button>
+      <button class="btn btn-ghost w-full" data-act="ludoCreateRoom">${I('users', 'w-5 h-5')}Create Online Room</button>
+      <div class="flex gap-2 pt-1">
+        <input id="ludoCodeInp" class="inp" placeholder="Enter Room Code" maxlength="8" style="text-transform:uppercase">
+        <button class="btn btn-grad" data-act="ludoJoinRoom" style="flex:none">Join</button>
+      </div>
+    </div>`;
+    icons(); return;
+  }
+  const st = Ludo.state;
+  const curP = st.players[st.turn] || st.players[0];
+  const myTurn = st.turn === Ludo.mySeat && !st.winner && !(st.status === 'waiting' && st.players.length < 2);
+  $('#ludoSub').textContent = Ludo.mode === 'online' ? `Room: ${st.code} · ${st.players.length}/${st.maxPlayers} players` : `Bot Match · ${st.players.length} players`;
+  const teamBar = st.gameMode === 'team' ? `<div class="ludo-tscore glass"><span class="ts"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[0]}"></span><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[2]};margin-left:-3px"></span><span>Red+Yellow: ${ludoTeamScore(st,'A')}/8</span></span><span class="tx2">VS</span><span class="ts"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[3]}"></span><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[1]};margin-left:-3px"></span><span>Blue+Green: ${ludoTeamScore(st,'B')}/8</span></span></div>` : '';
+  body.innerHTML = `
+    ${teamBar}
+    <div class="ludo-board-wrap">${buildLudoBoardSVG(st)}</div>
+    <div class="ludo-ctrl glass">
+      <div class="flex-1 min-w-0">
+        <div class="flex flex-wrap gap-1 mb-1">
+          ${(st.players || []).map((p, i) => `<span class="ludo-pcard ${i === st.turn ? 'act' : ''}"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[p.color]};flex:none"></span><span class="trunc" style="max-width:72px">${esc(p.name)}</span></span>`).join('')}
+        </div>
+        <div class="text-xs tx2 trunc">${esc(st.lastText || (myTurn ? 'Your turn — tap dice!' : `${curP?.name || ''}'s turn`))}</div>
+      </div>
+      <button id="ludoDice" class="ludo-dice ${myTurn && !st.rolled ? 'ready' : ''}" data-act="ludoRoll" title="Roll dice">${ludoDiceSVG(st.dice)}</button>
+    </div>
+    <div class="ludo-chat glass">
+      <div id="ludoMsgs" class="ludo-msgs"></div>
+      <div class="ludo-quick">${LUDO_QUICK.map(q => `<button data-act="ludoQuick" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+      <form id="ludoChatForm" class="flex gap-1.5">
+        <input id="ludoChatInp" class="inp" style="padding:7px 12px;font-size:13px;border-radius:999px" placeholder="Message players…" maxlength="120">
+        <button type="submit" class="ib btn-grad" style="width:36px;height:36px;border-radius:50%;color:#fff">${I('send', 'w-4 h-4')}</button>
+      </form>
+    </div>`;
+  ludoRenderMsgs();
+  $('#ludoChatForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = $('#ludoChatInp');
+    if (inp && inp.value.trim()) { ludoSendChat(inp.value); inp.value = ''; }
+  });
+  icons();
+}
 
 /* ============ action dispatcher ============ */
 const A = {
@@ -1263,7 +2593,7 @@ const A = {
     a.play().catch(() => toast('Cannot play this voice note')); updateAudioUI();
   },
   vote(d) { const m = findMsg(d.id); if (!m) return; const k = +d.k, cur = m.votes?.[S.uid] || []; let nx; if (m.multi) nx = cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k]; else nx = cur.includes(k) ? [] : [k]; updateDoc(msgRef(d.id), { [`votes.${S.uid}`]: nx }).catch(onErr); },
-  emoji(d, t) { const r = t.getBoundingClientRect(); emojiPicker(r.left, r.top - 290); },
+  emoji(d, t, e) { e?.stopPropagation?.(); const r = t.getBoundingClientRect(); emojiPicker(r.left, r.top - 290); },
   emTab(d, t) { const el = t.closest('.popmenu'); el._draw(d.k); },
   emPick(d) { insertEmoji(d.e); },
   attach(d, t) { const r = t.getBoundingClientRect(), el = document.createElement('div'); el.className = 'popmenu glass'; el.innerHTML = `<button class="mi" data-act="pickImage">${I('image')}Photo</button><button class="mi" data-act="poll">${I('list-checks')}Poll</button><button class="mi" data-act="sendLoc">${I('map-pin')}Location</button><button class="mi" data-act="pickImageVO">${I('eye')}View-once photo</button><button class="mi" data-act="schedule">${I('clock')}Schedule message</button>`; placeMenu(el, r.left, r.top - 230); },
@@ -1274,8 +2604,60 @@ const A = {
   startCall(d) { startCall(d.t); },
   callBack(d) { startCall(d.t, d.uid); }, callBackClose(d, t) { t.closest('.overlay')?.close(); startCall(d.t, d.uid); },
   acceptCall() { acceptCall(); }, declineCall() { declineCall(); }, endCall() { endCall(); },
-  toggleMute(d, t) { const c = S.call; if (!c) return; const tr = c.stream.getAudioTracks()[0]; if (!tr) return; tr.enabled = !tr.enabled; t.innerHTML = I(tr.enabled ? 'mic' : 'mic-off', 'w-6 h-6'); t.style.background = tr.enabled ? '' : '#ef4444'; icons(); },
-  toggleCam(d, t) { const c = S.call; if (!c) return; const tr = c.stream.getVideoTracks()[0]; if (!tr) return; tr.enabled = !tr.enabled; t.innerHTML = I(tr.enabled ? 'video' : 'video-off', 'w-6 h-6'); t.style.background = tr.enabled ? '' : '#ef4444'; icons(); },
+  toggleMute(d, t) { const c = S.call; if (!c) return; const tr = c.stream.getAudioTracks()[0]; if (!tr) return; tr.enabled = !tr.enabled; t.innerHTML = I(tr.enabled ? 'mic' : 'mic-off', 'w-5 h-5'); t.style.background = tr.enabled ? '' : '#ef4444'; icons(); },
+  toggleCam(d, t) { const c = S.call; if (!c) return; const tr = c.stream.getVideoTracks()[0]; if (!tr) return; tr.enabled = !tr.enabled; t.innerHTML = I(tr.enabled ? 'video' : 'video-off', 'w-5 h-5'); t.style.background = tr.enabled ? '' : '#ef4444'; icons(); },
+  pickUserSug(d) {
+    const inp = $('#fUsername'); if (inp) { inp.value = '@' + d.u; inp.focus(); }
+    const box = $('#uSuggest'); if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
+    $('#authErr').textContent = '';
+  },
+  toggleSpeaker(d, t) {
+    const c = S.call; if (!c) return;
+    c.speakerOn = !c.speakerOn;
+    const au = $('#remoteAud'); if (au) au.volume = c.speakerOn ? 1 : 0.35;
+    t.innerHTML = I(c.speakerOn ? 'volume-2' : 'volume-1', 'w-5 h-5');
+    t.style.background = c.speakerOn ? '' : 'rgba(255,255,255,.28)';
+    toast(c.speakerOn ? 'Speaker on' : 'Speaker low');
+    icons();
+  },
+  async switchCam() {
+    const c = S.call; if (!c || !c.hasVideo) return;
+    if (c.sharing) c.stopShare?.();
+    await switchCameraStream(c, async (newTrack, mode) => {
+      const lv = $('#localVid');
+      if (lv) { lv.srcObject = c.stream; lv.style.transform = mode === 'user' ? 'scaleX(-1)' : 'none'; }
+      const sn = c.mediaConn?.peerConnection?.getSenders().find(x => x.track?.kind === 'video');
+      if (sn) await sn.replaceTrack(newTrack).catch(() => {});
+    });
+  },
+  gcToggleMute(d, t) { const gc = S.gcall; if (!gc) return; const tr = gc.stream.getAudioTracks()[0]; if (!tr) return; tr.enabled = !tr.enabled; t.innerHTML = I(tr.enabled ? 'mic' : 'mic-off', 'w-6 h-6'); t.style.background = tr.enabled ? '' : '#ef4444'; icons(); },
+  gcToggleCam(d, t) {
+    const gc = S.gcall; if (!gc) return; const tr = gc.stream.getVideoTracks()[0]; if (!tr) return;
+    tr.enabled = !tr.enabled; t.innerHTML = I(tr.enabled ? 'video' : 'video-off', 'w-6 h-6'); t.style.background = tr.enabled ? '' : '#ef4444';
+    const lt = $('#gct_' + S.uid); if (lt) { $('video', lt).style.display = tr.enabled ? 'block' : 'none'; $('.gc-av', lt).style.display = tr.enabled ? 'none' : 'flex'; }
+    icons();
+  },
+  async gcSwitchCam() {
+    const gc = S.gcall; if (!gc || !gc.hasVideo) return;
+    await switchCameraStream(gc, async (newTrack, mode) => {
+      const lt = $('#gct_' + S.uid);
+      if (lt) { const lv = $('video', lt); lv.srcObject = gc.stream; lv.style.transform = mode === 'user' ? 'scaleX(-1)' : 'none'; }
+      for (const mc of gc.conns.values()) {
+        const sn = mc.peerConnection?.getSenders().find(x => x.track?.kind === 'video');
+        if (sn) await sn.replaceTrack(newTrack).catch(() => {});
+      }
+    });
+  },
+  gcToggleSpeaker(d, t) {
+    const gc = S.gcall; if (!gc) return;
+    gc.speakerOn = !gc.speakerOn;
+    $$('#gcAudios audio').forEach(a => { a.volume = gc.speakerOn ? 1 : 0.35; });
+    t.innerHTML = I(gc.speakerOn ? 'volume-2' : 'volume-1', 'w-6 h-6');
+    t.style.background = gc.speakerOn ? '' : 'rgba(255,255,255,.22)';
+    toast(gc.speakerOn ? 'Speaker on' : 'Speaker low');
+    icons();
+  },
+  endGroupCall() { endGroupCall(); },
   chatInfo() { const c = S.chats.get(S.activeChatId); if (!c) return; c.type === 'group' ? groupInfoModal(c) : userInfoModal(chatInfo(c).uid); },
   toggleChatSearch() { const b = $('#chatSearchBar'); b.classList.toggle('hidden'); if (b.classList.contains('hidden')) { S.chatSearch = ''; $('#chatSearchInp').value = ''; renderMessages(true); } else $('#chatSearchInp').focus(); },
   chatMenu(d, t) {
@@ -1287,10 +2669,32 @@ const A = {
   lockToggle() { const id = S.activeChatId; isLocked(id) ? removeLock(id) : setLock(id); },
   starredChat() { starredModal(S.activeChatId); }, starredList() { starredModal(); },
   clearChat() { const id = S.activeChatId; const o = modal(`<h3 class="text-lg font-bold mb-2">Clear this chat?</h3><p class="tx2 text-sm mb-4">Messages will be removed for you only.</p><div class="flex gap-2"><button class="btn btn-ghost flex-1" data-act="closeModal">Cancel</button><button class="btn btn-red flex-1" id="ccGo">Clear</button></div>`); $('#ccGo', o).onclick = () => { o.close(); updateDoc(doc(db, 'chats', id), { [`clearedAt.${S.uid}`]: Date.now() }).catch(onErr); }; },
-  leaveGroup(d, t) { const o = t.closest('.overlay'); const id = d.id; o.close(); const c = S.chats.get(id); const go = modal(`<h3 class="text-lg font-bold mb-2">Leave group?</h3><div class="flex gap-2 mt-4"><button class="btn btn-ghost flex-1" data-act="closeModal">Cancel</button><button class="btn btn-red flex-1" id="lgGo">Leave</button></div>`); $('#lgGo', go).onclick = async () => { go.close(); await sendMessage(id, { type: 'system', text: `${me().name} left` }, { silent: true }); await updateDoc(doc(db, 'chats', id), { members: arrayRemove(S.uid) }).catch(onErr); S.chats.delete(id); closeChat(); }; },
+  addGroupMember(d, t) { t.closest('.overlay')?.close(); addGroupMemberModal(d.id); },
+  gmMenu(d, t, e) { e?.stopPropagation?.(); groupMemberMenu(d.id, d.uid, t); },
+  leaveGroup(d, t) {
+    const o = t.closest('.overlay'), id = d.id; o.close(); const c = S.chats.get(id);
+    const go = modal(`<h3 class="text-lg font-bold mb-2">Leave group?</h3><div class="flex gap-2 mt-4"><button class="btn btn-ghost flex-1" data-act="closeModal">Cancel</button><button class="btn btn-red flex-1" id="lgGo">Leave</button></div>`);
+    $('#lgGo', go).onclick = async () => {
+      go.close();
+      const rem = (c?.members || []).filter(u => u !== S.uid);
+      const upd = { members: arrayRemove(S.uid), admins: arrayRemove(S.uid) };
+      if (c && isGroupOwner(c, S.uid) && rem.length) {
+        const nextOwner = rem[0];
+        const nextName = S.users.get(nextOwner)?.name || 'a member';
+        upd.ownerId = nextOwner;
+        await updateDoc(doc(db, 'chats', id), { ...upd, admins: arrayUnion(nextOwner) }).catch(onErr);
+        await updateDoc(doc(db, 'chats', id), { admins: arrayRemove(S.uid) }).catch(() => {});
+        await sendMessage(id, { type: 'system', text: `${me().name} left. ${nextName} is now the Group Owner.` }, { silent: true });
+      } else {
+        await sendMessage(id, { type: 'system', text: `${me().name} left` }, { silent: true });
+        await updateDoc(doc(db, 'chats', id), upd).catch(onErr);
+      }
+      S.chats.delete(id); closeChat();
+    };
+  },
   addStatus() { addStatusModal(); },
   openStory(d, t, e) { if (e.target.closest('[data-act=addStatus]') && d.uid === S.uid) return addStatusModal(); openStory(d.uid); },
-  closeStory() { closeStory(); }, storyNext() { nextStory(); }, storyPrev() { prevStory(); },
+  closeStory() { closeStory(); }, storyNext() { nextStory(); }, storyPrev() { prevStory(); }, storyMute(d, t) { StoryAudio.setMuted(!StoryAudio.muted); t.innerHTML = I(StoryAudio.muted ? 'volume-x' : 'volume-2', 'w-5 h-5'); icons(); },
   delStory(d) { deleteDoc(doc(db, 'stories', d.id)).then(() => toast('Status deleted')).catch(onErr); },
   async saveProfile() {
     const name = $('#setName').value.trim(), bio = $('#setBio').value.trim(); if (!name) return toast('Name cannot be empty'); if (await nickTaken(name, S.uid)) return toast('That nickname is already taken');
@@ -1371,18 +2775,31 @@ const A = {
     $('#wpCol', o).oninput = e => set({ c1: e.target.value + 'cc', c2: e.target.value });
     $('#wpReset', o).onclick = () => { try { localStorage.removeItem('ba_wp_' + id); } catch (e) {} applyChatStyle(id, true); o.close(); };
   },
+  openLudo() { openLudoScreen(); },
+  closeLudo() { closeLudoScreen(); },
+  ludoMode(d) { Ludo.lobbyMode = d.m === 'team' ? 'team' : 'solo'; if (Ludo.lobbyMode === 'team') Ludo.lobbyCount = 4; renderLudo(); },
+  ludoCount(d) { Ludo.lobbyCount = +d.n || 4; renderLudo(); },
+  ludoPlayBot() { ludoStartBotGame(Ludo.lobbyCount); },
+  ludoCreateRoom() { ludoCreateRoom(Ludo.lobbyCount); },
+  ludoJoinRoom() { ludoJoinRoom($('#ludoCodeInp')?.value); },
+  ludoRoll() { ludoRollDice(); },
+  ludoMove(d) { ludoMoveToken(+d.ti); },
+  ludoQuick(d) { ludoSendChat(d.q); },
+  ludoInvite() { ludoInviteModal(); },
+  ludoToggleVoice() { ludoToggleVoice(); },
+  ludoPlayAgain(d, t) { t.closest('.overlay')?.close(); if (Ludo.mode === 'bot') ludoStartBotGame(Ludo.lobbyCount); else ludoCreateRoom(Ludo.state?.maxPlayers || Ludo.lobbyCount); },
   noop() {}
 };
 document.addEventListener('click', e => {
   if (!e.target.closest('.popmenu') && !e.target.closest('[data-act=emoji],[data-act=attach],[data-act=chatMenu],[data-act=msgmenu]')) closeMenus();
   const t = e.target.closest('[data-act]'); if (!t) return; const fn = A[t.dataset.act]; if (!fn) return;
   const inMenu = t.closest('.popmenu'), keep = t.closest('[data-keepmenu]');
-  if (!keep && (['emoji', 'attach', 'chatMenu', 'msgmenu'].includes(t.dataset.act))) closeMenus();
+  if (!keep && (['attach', 'chatMenu', 'msgmenu'].includes(t.dataset.act))) closeMenus();
   fn(t.dataset, t, e);
   if (inMenu && !keep) inMenu.remove();
 });
 bindChatSelection();
-addEventListener('beforeunload', () => { if (S.call) { try { updateDoc(doc(db, 'calls', S.call.id), { status: S.call.accepted ? 'ended' : 'canceled', endedAt: Date.now() }); } catch (e) {} } });
+addEventListener('beforeunload', () => { if (S.call) { try { updateDoc(doc(db, 'calls', S.call.id), { status: S.call.accepted ? 'ended' : 'canceled', endedAt: Date.now() }); } catch (e) {} } if (S.gcall) { try { const others = Object.keys(S.gcall.activeMembers || {}).filter(u => u !== S.uid); const upd = { [`activeMembers.${S.uid}`]: deleteField() }; if (!others.length) { upd.status = 'ended'; upd.endedAt = Date.now(); } updateDoc(doc(db, 'calls', S.gcall.id), upd); } catch (e) {} } });
 icons();
 </script>
 </body>
