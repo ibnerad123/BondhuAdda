@@ -218,6 +218,32 @@ input,textarea{font:inherit;color:inherit}
 
 .ludo-tscore{width:100%;max-width:430px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:14px;font-size:12px;font-weight:700;flex:none}
 .ludo-tscore .ts{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--inp);border:1px solid var(--brd)}
+
+.bottomnav .navb.ludo-nav{margin-top:-18px;padding:6px 10px 4px;border-radius:20px;color:#fff;font-weight:800;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(236,72,153,.35));border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(168,85,247,.45)}
+.bottomnav .navb.ludo-nav .dice-nav-ico{width:34px;height:34px;border-radius:12px;box-shadow:0 4px 14px rgba(236,72,153,.45)}
+.bottomnav .navb.ludo-nav.act,.rail .navb.ludo-nav.act{background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 0 26px rgba(236,72,153,.7);color:#fff}
+.rail .navb.ludo-nav{width:54px;height:54px;border-radius:18px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(236,72,153,.28))}
+.rail .navb.ludo-nav .dice-nav-ico{width:30px;height:30px}
+.ludo-board-wrap{background:#0b0e1c!important;border:2.5px solid rgba(255,255,255,.22)!important;box-shadow:0 20px 48px rgba(0,0,0,.65),0 0 24px rgba(139,92,246,.25)!important}
+.ludo-pcard.act{border-color:#22d3ee!important;box-shadow:0 0 16px rgba(34,211,238,.7),inset 0 0 8px rgba(34,211,238,.25)!important;color:#fff;transform:scale(1.04)}
+.ludo-dice.spin{animation:diceShake .42s ease-in-out infinite!important}
+@keyframes diceShake{0%{transform:rotate(-14deg) scale(1.08)}25%{transform:rotate(14deg) scale(.95)}50%{transform:rotate(-12deg) scale(1.06)}75%{transform:rotate(12deg) scale(.96)}100%{transform:rotate(0deg) scale(1)}}
+.ludo-fx{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:48px;font-weight:900;text-shadow:0 6px 24px rgba(0,0,0,.75);animation:ludoFxPop .9s ease forwards}
+@keyframes ludoFxPop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.25)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.4) translateY(-20px)}}
+.confetti-layer{position:fixed;inset:0;z-index:130;pointer-events:none;overflow:hidden}
+.confetti-p{position:absolute;top:-16px;width:9px;height:14px;border-radius:3px;animation:cfFall linear forwards}
+@keyframes cfFall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+.call-bub{display:flex;align-items:center;gap:10px;min-width:190px;padding:6px 8px;border-radius:12px;cursor:pointer}
+.call-bub.ok{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.38)}
+.call-bub.miss{background:rgba(148,163,184,.18);border:1px solid rgba(148,163,184,.3)}
+.call-bub .cico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.call-bub.ok .cico{background:rgba(34,197,94,.25);color:#4ade80}
+.call-bub.miss .cico{background:rgba(239,68,68,.22);color:#f87171}
+
+.ludo-board-wrap{position:relative;contain:layout paint}
+.ludo-board-wrap svg.ludo-tokens{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.ludo-dice{will-change:transform}
+.ludo-dice.spin{animation:diceShake .38s ease-in-out infinite!important}
 </style>
 <link rel="manifest" id="pwaManifest">
 <script>
@@ -435,6 +461,7 @@ function listTime(ts) {
   return new Date(ts).toLocaleDateString([], { day: '2-digit', month: '2-digit', year: '2-digit' });
 }
 const fmtDur = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const fmtCallDurExact = sec => { sec = Math.max(0, Math.round(sec || 0)); if (sec < 60) return `${sec} sec`; const m = Math.floor(sec / 60), r = sec % 60; return `${m} min ${String(r).padStart(2, '0')} sec`; };
 const linkify = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" class="lnk">$1</a>');
 function fileToDataURL(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); }); }
 function compressImage(file, max = 900, q = .72, limit = 600000) {
@@ -460,7 +487,12 @@ const Snd = {
   tone(f, t0, d, v = .08) { const c = this.c, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; const t = c.currentTime + t0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + .05); },
   blip() { try { this.tone(880, 0, .12); this.tone(1175, .12, .16); } catch (e) {} },
   ring(mode) { this.stopRing(); const play = () => { try { if (mode === true || mode === 'incoming') { this.tone(660, 0, .35, .14); this.tone(880, .4, .35, .14); } else if (mode === 'ringing') { this.tone(520, 0, .45, .15); this.tone(660, .48, .45, .15); } else { this.tone(440, 0, .28, .05); this.tone(440, .42, .28, .05); } } catch (e) {} }; play(); this.ringTimer = setInterval(play, mode === true || mode === 'incoming' ? 1800 : mode === 'ringing' ? 2000 : 3200); },
-  stopRing() { clearInterval(this.ringTimer); this.ringTimer = null; }
+  stopRing() { clearInterval(this.ringTimer); this.ringTimer = null; },
+  dice() { try { [280, 360, 440, 320, 500].forEach((f, i) => this.tone(f, i * 0.055, 0.06, 0.07)); } catch (e) {} },
+  step() { try { this.tone(520, 0, 0.05, 0.06); } catch (e) {} },
+  boom() { try { this.tone(160, 0, 0.25, 0.16); this.tone(95, 0.06, 0.3, 0.18); } catch (e) {} },
+  sparkle() { try { [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, i * 0.07, 0.14, 0.08)); } catch (e) {} },
+  win() { try { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => this.tone(f, i * 0.11, 0.22, 0.12)); } catch (e) {} }
 };
 
 /* ============ state ============ */
@@ -521,7 +553,7 @@ function chatInfo(c) {
   const oid = c.members.find(x => x !== S.uid) || S.uid; const u = S.users.get(oid);
   return { name: friendNick(oid) || u?.name || 'User', avatar: u?.avatar || '', user: u, uid: oid };
 }
-const previewText = m => m.deletedAll ? '🚫 This message was deleted' : m.type === 'image' ? '📷 ' + (m.text || 'Photo') : m.type === 'audio' ? '🎤 Voice message (' + fmtDur(m.duration || 0) + ')' : m.type === 'poll' ? '📊 ' + m.pollQuestion : (m.text || '');
+const previewText = m => m.deletedAll ? '🚫 This message was deleted' : m.type === 'call' ? (m.durationSec > 0 ? `📞 ${m.callType === 'video' ? 'Video' : 'Voice'} call - ${fmtCallDurExact(m.durationSec)}` : `📞 ${m.senderId === S.uid ? 'No answer' : 'Missed ' + (m.callType === 'video' ? 'video' : 'voice') + ' call'}`) : m.type === 'image' ? '📷 ' + (m.text || 'Photo') : m.type === 'audio' ? '🎤 Voice message (' + fmtDur(m.duration || 0) + ')' : m.type === 'poll' ? '📊 ' + m.pollQuestion : (m.text || '');
 function toast(msg, onclick) {
   const t = document.createElement('div'); t.className = 'toast glass2'; t.textContent = msg; document.body.appendChild(t);
   if (onclick) t.onclick = () => { onclick(); t.remove(); }; else t.onclick = () => t.remove();
@@ -729,10 +761,10 @@ function bindChatSelection() {
   lb.addEventListener('contextmenu', e => { const r = e.target.closest('.row[data-act=openChat]'); if (r) { e.preventDefault(); lpCancel(); if (!lpFired) { lpFired = true; selToggle(r.dataset.id); } } });
   lb.addEventListener('click', e => { const r = e.target.closest('.row[data-act=openChat]'); if (!r || e.target.closest('button')) return; if (lpFired) { lpFired = false; e.stopImmediatePropagation(); e.preventDefault(); return; } if (S.sel.size) { e.stopImmediatePropagation(); e.preventDefault(); selToggle(r.dataset.id); } }, true);
 }
-const LUDO_DICE_ICO = `<span class="dice-nav-ico"><svg viewBox="0 0 28 28" width="24" height="24"><defs><linearGradient id="ldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".35" stop-color="#f59e0b"/><stop offset=".7" stop-color="#22c55e"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect x="2" y="2" width="24" height="24" rx="6" fill="url(#ldG)"/><circle cx="9" cy="9" r="2.2" fill="#fff"/><circle cx="19" cy="9" r="2.2" fill="#fff"/><circle cx="14" cy="14" r="2.2" fill="#fff"/><circle cx="9" cy="19" r="2.2" fill="#fff"/><circle cx="19" cy="19" r="2.2" fill="#fff"/></svg></span>`;
+const LUDO_DICE_ICO = `<span class="dice-nav-ico"><svg viewBox="0 0 36 36" width="32" height="32"><clipPath id="ldClip"><rect x="2" y="2" width="32" height="32" rx="8"/></clipPath><g clip-path="url(#ldClip)"><rect x="2" y="2" width="16" height="16" fill="#ef4444"/><rect x="18" y="2" width="16" height="16" fill="#22c55e"/><rect x="2" y="18" width="16" height="16" fill="#3b82f6"/><rect x="18" y="18" width="16" height="16" fill="#facc15"/></g><rect x="2" y="2" width="32" height="32" rx="8" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/><circle cx="11" cy="11" r="2.8" fill="#fff"/><circle cx="25" cy="11" r="2.8" fill="#fff"/><circle cx="18" cy="18" r="3" fill="#fff" stroke="#0f172a" stroke-width=".6"/><circle cx="11" cy="25" r="2.8" fill="#fff"/><circle cx="25" cy="25" r="2.8" fill="#0f172a"/></svg></span>`;
 function renderNav() {
   const n = totalUnread();
-  const mk = (cls) => NAV.map(([id, ic, lb]) => `<button class="navb ${S.tab === id ? 'act' : ''}" data-act="${id === 'ludo' ? 'openLudo' : 'setTab'}" data-t="${id}" title="${lb}">${id === 'ludo' ? LUDO_DICE_ICO : I(ic, 'w-6 h-6')}${cls ? `<span>${lb}</span>` : ''}${id === 'chats' && n ? `<span class="badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`).join('');
+  const mk = (cls) => NAV.map(([id, ic, lb]) => `<button class="navb ${id === 'ludo' ? 'ludo-nav' : ''} ${S.tab === id || (id === 'ludo' && Ludo.open) ? 'act' : ''}" data-act="${id === 'ludo' ? 'openLudo' : 'setTab'}" data-t="${id}" title="${lb}">${id === 'ludo' ? LUDO_DICE_ICO : I(ic, 'w-6 h-6')}${cls ? `<span style="${id === 'ludo' ? 'font-weight:800' : ''}">${lb}</span>` : ''}${id === 'chats' && n ? `<span class="badge">${n > 99 ? '99+' : n}</span>` : ''}</button>`).join('');
   $('#railNav').innerHTML = mk(false); $('#bottomNav').innerHTML = mk(true); icons();
 }
 function renderMeRail() { const m = me(); $('#railMe').innerHTML = av(m, 42); }
@@ -791,7 +823,7 @@ function callStatusInfo(c) {
   const mine = c.callerId === S.uid; let st = c.status;
   if (st === 'ringing' && Date.now() - c.createdAt > 60000) st = 'missed';
   let label, ic, bad = false;
-  if (st === 'ended') { label = (mine ? 'Outgoing' : 'Incoming') + (c.duration ? ' • ' + fmtDur(c.duration) : ''); ic = mine ? 'phone-outgoing' : 'phone-incoming'; }
+  if (st === 'ended') { label = (mine ? 'Outgoing' : 'Incoming') + (c.duration ? ' - ' + fmtCallDurExact(c.duration) : ' - No answer'); ic = mine ? 'phone-outgoing' : 'phone-incoming'; }
   else if (st === 'missed') { label = mine ? 'No answer' : 'Missed'; ic = mine ? 'phone-outgoing' : 'phone-missed'; bad = !mine; }
   else if (st === 'declined') { label = mine ? 'Declined' : 'You declined'; ic = 'phone-missed'; bad = !mine ? false : true; }
   else if (st === 'canceled') { label = mine ? 'Cancelled' : 'Missed'; ic = mine ? 'phone-outgoing' : 'phone-missed'; bad = !mine; }
@@ -1198,6 +1230,17 @@ function msgHTML(m, i, arr, ticks, chat) {
       const votes = m.votes || {}, voters = Object.values(votes).filter(a => a && a.length), total = voters.length, my = votes[S.uid] || [];
       body += `<div class="poll"><b>📊 ${esc(m.pollQuestion)}</b><div class="text-xs tx2">${m.multi ? 'Select one or more' : 'Select one'}</div>` +
         (m.pollOptions || []).map((o, k) => { const n = voters.filter(a => a.includes(k)).length, pct = total ? Math.round(n / total * 100) : 0; return `<button class="popt ${my.includes(k) ? 'mine' : ''}" data-act="vote" data-id="${m.id}" data-k="${k}"><div class="pbar" style="width:${pct}%"></div><span><span>${my.includes(k) ? '✓ ' : ''}${esc(o)}</span><b>${n}</b></span></button>`; }).join('') + `<div class="text-xs tx2 mt-1">${total} vote${total === 1 ? '' : 's'}</div></div>`;
+    } else if (m.type === 'call') {
+      const vt = m.callType === 'video' ? 'Video' : 'Voice';
+      const dur = Number(m.durationSec || 0);
+      const oid = (chat.members || []).find(x => x !== S.uid) || '';
+      if (dur > 0) {
+        body += `<div class="call-bub ok" data-act="callBack" data-uid="${oid}" data-t="${m.callType || 'audio'}"><span class="cico">${I(m.callType === 'video' ? 'video' : 'phone', 'w-4 h-4')}</span><div class="min-w-0"><b class="block text-sm">${vt} call - ${fmtCallDurExact(dur)}</b><span class="text-xs tx2">Tap to call back</span></div></div>`;
+      } else if (mine) {
+        body += `<div class="call-bub ok" data-act="callBack" data-uid="${oid}" data-t="${m.callType || 'audio'}"><span class="cico">${I(m.callType === 'video' ? 'video' : 'phone', 'w-4 h-4')}</span><div class="min-w-0"><b class="block text-sm">${vt} call</b><span class="text-xs tx2">No answer</span></div></div>`;
+      } else {
+        body += `<div class="call-bub miss" data-act="callBack" data-uid="${oid}" data-t="${m.callType || 'audio'}"><span class="cico">${I('phone-missed', 'w-4 h-4')}</span><div class="min-w-0"><b class="block text-sm" style="color:#f87171">Missed ${vt.toLowerCase()} call</b><span class="text-xs tx2">Tap to call back</span></div></div>`;
+      }
     } else body += `<div class="txt">${linkify(m.text)}</div>`;
   }
   const rc = {}; Object.entries(m.reactions || {}).forEach(([u, e]) => { (rc[e] = rc[e] || []).push(u); });
@@ -1611,7 +1654,7 @@ async function startCall(type, uid) {
   const chatId = directId(S.uid, uid), cc = S.chats.get(chatId); if (!cc || cc.status === 'pending') { stream.getTracks().forEach(t => t.stop()); return toast('Send a friend request first — you can call once they accept'); } const ref = doc(collection(db, 'calls')), m = me();
   const hasVideo = stream.getVideoTracks().length > 0;
   try { await setDoc(ref, { callerId: S.uid, callerName: m.name, calleeId: uid, calleeName: other.name, participants: [S.uid, uid], type, status: 'ringing', callerPeerId: S.peerId, calleePeerId: '', chatId, createdAt: Date.now(), answeredAt: null, endedAt: null, duration: 0 }); } catch (e) { stream.getTracks().forEach(t => t.stop()); onErr(e); return toast('Could not start the call'); }
-  S.call = { id: ref.id, role: 'caller', type, stream, other, hasVideo, facingMode: 'user', accepted: false, connected: false, startedAt: null };
+  S.call = { id: ref.id, role: 'caller', chatId, callerId: S.uid, type, stream, other, hasVideo, facingMode: 'user', accepted: false, connected: false, startedAt: null, callStartTime: null };
   const isOn = online(other); showCallUI(isOn ? 'Ringing...' : 'Calling...'); Snd.ring(isOn ? 'ringing' : 'calling'); watchCall(ref.id);
   S.call.ringTimeout = setTimeout(() => { if (S.call && !S.call.accepted) { updateDoc(ref, { status: 'missed', endedAt: Date.now() }).catch(() => {}); } }, 45000);
 }
@@ -1642,7 +1685,7 @@ function bindMedia(call) {
   watchIce();
 }
 function markConnected() {
-  const c = S.call; if (!c || c.connected) return; c.connected = true; c.startedAt = Date.now(); Snd.stopRing();
+  const c = S.call; if (!c || c.connected) return; c.connected = true; c.startedAt = Date.now(); c.callStartTime = Date.now(); Snd.stopRing();
   $('#acStatus').textContent = 'Connected';
   setTimeout(() => { if (S.call === c) { $('#acStatus').textContent = fmtDur((Date.now() - c.startedAt) / 1000); c.timer = setInterval(() => { if (S.call === c) $('#acStatus').textContent = fmtDur((Date.now() - c.startedAt) / 1000); }, 500); } }, 800);
 }
@@ -1667,7 +1710,7 @@ async function acceptCall() {
   if (S.call || S.gcall) return; if (!S.peerId) return toast('Call service is connecting — try again');
   let stream; try { stream = await getMedia(c.type); } catch (e) { toast('Microphone/camera permission is needed to answer'); return declineCall(); }
   hideIncoming(); const other = S.users.get(c.callerId) || { name: c.callerName, uid: c.callerId };
-  S.call = { id: c.id, role: 'callee', type: c.type, stream, other, hasVideo: stream.getVideoTracks().length > 0, facingMode: 'user', accepted: true, connected: false, startedAt: null };
+  S.call = { id: c.id, role: 'callee', chatId: c.chatId || directId(S.uid, c.callerId), callerId: c.callerId, type: c.type, stream, other, hasVideo: stream.getVideoTracks().length > 0, facingMode: 'user', accepted: true, connected: false, startedAt: null, callStartTime: null };
   showCallUI('Connecting…'); watchCall(c.id);
   updateDoc(doc(db, 'calls', c.id), { status: 'accepted', calleePeerId: S.peerId, answeredAt: Date.now() }).catch(onErr);
 }
@@ -1692,8 +1735,15 @@ function showCallUI(status) {
 }
 async function endCall() {
   const c = S.call; if (!c || c.ending) return; c.ending = true;
-  const dur = c.startedAt ? Math.round((Date.now() - c.startedAt) / 1000) : 0, status = c.role === 'caller' && !c.accepted ? 'canceled' : 'ended';
-  updateDoc(doc(db, 'calls', c.id), { status, endedAt: Date.now(), duration: dur }).catch(() => {}); cleanupCall();
+  const dur = c.callStartTime ? Math.round((Date.now() - c.callStartTime) / 1000) : (c.startedAt ? Math.round((Date.now() - c.startedAt) / 1000) : 0);
+  const status = c.role === 'caller' && !c.accepted ? 'canceled' : 'ended';
+  updateDoc(doc(db, 'calls', c.id), { status, endedAt: Date.now(), duration: dur }).catch(() => {});
+  if (c.chatId && S.chats.has(c.chatId)) {
+    const vt = c.type === 'video' ? 'Video' : 'Voice';
+    const label = dur > 0 ? `${vt} call - ${fmtCallDurExact(dur)}` : `${vt} call - No answer`;
+    sendMessage(c.chatId, { type: 'call', callType: c.type, callerId: c.callerId || S.uid, durationSec: dur, status, text: label }, { silent: true }).catch(() => {});
+  }
+  cleanupCall();
 }
 function cleanupCall() {
   const c = S.call; Snd.stopRing(); if (!c) return;
@@ -2137,23 +2187,40 @@ function ludoStartBotGame(count) {
   renderLudo();
 }
 async function ludoCreateRoom(count) {
-  if (!S.uid) return toast('Please log in first');
+  if (!S.uid) { toast('Please login first'); return; }
   ludoLeave();
   const gameMode = Ludo.lobbyMode === 'team' ? 'team' : 'solo';
-  if (gameMode === 'team') count = 4;
-  const code = ludoGenCode();
-  const players = [{ uid: S.uid, name: me().name || 'Player', color: 0, isBot: false, voicePeerId: Ludo.voiceOn ? (S.peerId || '') : '' }];
+  const maxPlayers = gameMode === 'team' ? 4 : (Number(count) || 4);
+  const roomCode = ludoGenCode();
   const data = {
-    code, status: 'waiting', gameMode, maxPlayers: count, hostUid: S.uid,
-    players, tokens: [[-1, -1, -1, -1]], turn: 0, dice: 6, rolled: false,
-    winner: null, lastText: `Room ${code} (${gameMode === 'team' ? 'Team 2v2' : 'Solo'}) created. Waiting for players…`, createdAt: Date.now()
+    roomCode,
+    code: roomCode,
+    hostId: String(S.uid),
+    hostName: String(me().name || 'Player'),
+    players: [{ uid: String(S.uid), name: String(me().name || 'Player'), color: 0 }],
+    tokens: [[-1, -1, -1, -1]],
+    turn: 0,
+    dice: 6,
+    rolled: false,
+    status: 'waiting',
+    createdAt: Date.now(),
+    maxPlayers,
+    gameMode,
+    teamMode: gameMode === 'team',
+    winner: null,
+    lastText: `Room ${roomCode} created. Waiting for players…`
   };
-  try {
-    await setDoc(doc(db, 'ludoGames', code), data);
-    Ludo.mode = 'online'; Ludo.roomId = code; Ludo.mySeat = 0; Ludo.winnerShown = false;
-    ludoSubscribeRoom(code);
-    toast(`Room ${code} created!`);
-  } catch (e) { onErr(e); toast('Could not create Ludo room'); }
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await setDoc(doc(db, 'ludoGames', roomCode), data);
+      Ludo.mode = 'online'; Ludo.roomId = roomCode; Ludo.mySeat = 0; Ludo.winnerShown = false;
+      ludoSubscribeRoom(roomCode);
+      toast(`Room ${roomCode} created!`);
+      return;
+    } catch (e) { lastErr = e; }
+  }
+  alert('LUDO ERROR: ' + (lastErr?.code || 'unknown') + ' | ' + (lastErr?.message || String(lastErr)));
 }
 async function ludoJoinRoom(rawCode) {
   const code = String(rawCode || '').trim().toUpperCase();
@@ -2214,7 +2281,7 @@ function ludoRollDice() {
   if (!st || st.winner || st.rolled || Ludo.rolling) return;
   if (st.status === 'waiting' && (st.players || []).length < 2) return toast('Wait for at least 2 players to join');
   if (st.turn !== Ludo.mySeat) return toast('Not your turn');
-  Ludo.rolling = true;
+  Ludo.rolling = true; Snd.dice();
   const diceEl = $('#ludoDice'); diceEl?.classList.add('spin');
   setTimeout(async () => {
     Ludo.rolling = false;
@@ -2261,7 +2328,7 @@ async function ludoMoveToken(tokIdx) {
         if (ludoGlobalPos(st.players[o].color, tokens[o][t]) === gPos) {
           tokens[o][t] = -1;
           gotCut = true;
-          cutText = ` · Cut ${st.players[o].name}! 😡`;
+          cutText = ` · Cut ${st.players[o].name}! 😡`; Snd.boom(); ludoShowFX('💥 BOOM!', '#ef4444');
           if (Ludo.mode === 'bot') {
             Ludo.msgs.push({ sender: st.players[o].name, text: '😡 কাটা খাইছো', color: LUDO_COLORS[st.players[o].color], uid: st.players[o].uid, ts: Date.now() });
           }
@@ -2270,6 +2337,7 @@ async function ludoMoveToken(tokIdx) {
     }
   }
   const reachedHome = newPos === 56;
+  if (reachedHome) { Snd.sparkle(); ludoShowFX('✨ HOME!', '#facc15'); } else if (!gotCut) Snd.step();
   const myTeam = ludoTeamOf(p.color);
   const won = isTeam
     ? ludoTeamScore({ ...st, tokens }, myTeam) === 8
@@ -2328,11 +2396,31 @@ function ludoMaybeBotPlay() {
     }
   }, 650);
 }
+function ludoShowFX(text, color = '#fff') {
+  const wrap = $('.ludo-board-wrap'); if (!wrap) return;
+  const el = document.createElement('div'); el.className = 'ludo-fx'; el.style.color = color; el.textContent = text;
+  wrap.appendChild(el); setTimeout(() => el.remove(), 950);
+}
+function ludoConfetti() {
+  const layer = document.createElement('div'); layer.className = 'confetti-layer';
+  const cols = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#a855f7', '#22d3ee'];
+  for (let i = 0; i < 65; i++) {
+    const p = document.createElement('div'); p.className = 'confetti-p';
+    p.style.left = (Math.random() * 100) + 'vw';
+    p.style.background = cols[i % cols.length];
+    p.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+    p.style.animationDelay = (Math.random() * 0.5) + 's';
+    layer.appendChild(p);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 5000);
+}
 function ludoShowWinner(w) {
+  Snd.win(); ludoConfetti();
   const col = LUDO_COLORS[w.color || 0];
   modal(`<div class="text-center py-2">
     <div style="font-size:56px;line-height:1">🏆</div>
-    <h3 class="text-2xl font-extrabold grad-text mt-2">${esc(w.name)} Wins!</h3>
+    <h3 class="text-2xl font-extrabold grad-text mt-2">YOU WIN! ${esc(w.name)}</h3>
     <div class="inline-flex items-center gap-2 mt-2 px-3 py-1 rounded-full text-sm font-bold text-white" style="background:${col}">${w.team ? `${ludoTeamLabel(w.team)} Champions (8/8)` : `${LUDO_NAMES[w.color || 0]} Champion`}</div>
     <div class="flex gap-2 mt-5">
       <button class="btn btn-ghost flex-1" data-act="closeModal">Stay</button>
@@ -2421,21 +2509,19 @@ async function ludoToggleVoice() {
     ludoSyncVoicePeers();
   } catch (e) { toast('Allow microphone access for Voice Chat'); }
 }
-function buildLudoBoardSVG(st) {
-  let g = `<svg viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">`;
-  // Base background
-  g += `<rect width="15" height="15" fill="#f8fafc"/>`;
-  // 4 home yards
+function buildLudoStaticBoardSVG() {
+  let g = `<svg class="ludo-static" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg"><defs>
+    <filter id="starGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>`;
+  g += `<rect width="15" height="15" fill="#0b0e1c"/>`;
   const yards = [[0,0,LUDO_COLORS[0]],[9,0,LUDO_COLORS[1]],[9,9,LUDO_COLORS[2]],[0,9,LUDO_COLORS[3]]];
   yards.forEach(([x,y,c]) => {
     g += `<rect x="${x}" y="${y}" width="6" height="6" fill="${c}"/>`;
     g += `<rect x="${x+.8}" y="${y+.8}" width="4.4" height="4.4" rx=".5" fill="#fff"/>`;
   });
-  // Base circles
   LUDO_BASE.forEach((arr, ci) => arr.forEach(([bx,by]) => {
     g += `<circle cx="${bx}" cy="${by}" r=".58" fill="${LUDO_COLORS[ci]}" opacity=".22" stroke="${LUDO_COLORS[ci]}" stroke-width=".1"/>`;
   }));
-  // Outer path cells
   LUDO_PATH.forEach(([x,y], i) => {
     let fill = '#fff';
     if (i === 0) fill = LUDO_COLORS[0];
@@ -2444,20 +2530,24 @@ function buildLudoBoardSVG(st) {
     else if (i === 39) fill = LUDO_COLORS[3];
     g += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}" stroke="#cbd5e1" stroke-width=".06"/>`;
     if (LUDO_SAFE_GLOBAL.has(i)) {
-      const sc = [0,13,26,39].includes(i) ? '#fff' : '#64748b';
-      g += `<text x="${x+.5}" y="${y+.68}" text-anchor="middle" font-size=".58" fill="${sc}">★</text>`;
+      const sc = [0,13,26,39].includes(i) ? '#fef08a' : '#f59e0b';
+      g += `<text x="${x+.5}" y="${y+.74}" text-anchor="middle" font-size=".72" fill="${sc}" filter="url(#starGlow)">★</text>`;
     }
   });
-  // Home lanes
   LUDO_HOME_LANE.forEach((lane, ci) => lane.forEach(([x,y]) => {
     g += `<rect x="${x}" y="${y}" width="1" height="1" fill="${LUDO_COLORS[ci]}" stroke="#fff" stroke-width=".06"/>`;
   }));
-  // Center home triangles
   g += `<polygon points="6,6 9,6 7.5,7.5" fill="${LUDO_COLORS[1]}"/>`;
   g += `<polygon points="9,6 9,9 7.5,7.5" fill="${LUDO_COLORS[2]}"/>`;
   g += `<polygon points="6,9 9,9 7.5,7.5" fill="${LUDO_COLORS[3]}"/>`;
   g += `<polygon points="6,6 6,9 7.5,7.5" fill="${LUDO_COLORS[0]}"/>`;
-  // Tokens (with slight offset when stacked on same cell)
+  g += `</svg>`;
+  return g;
+}
+function buildLudoTokensInner(st) {
+  let g = `<defs>
+    ${LUDO_COLORS.map((c, ci) => `<radialGradient id="tokG${ci}" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/><stop offset="35%" stop-color="${c}"/><stop offset="100%" stop-color="#0f172a" stop-opacity=".75"/></radialGradient>`).join('')}
+  </defs>`;
   const moverSeat = ludoActiveMover(st, st.turn);
   const movable = (st.rolled && st.turn === Ludo.mySeat && !st.winner) ? new Set(ludoMovableTokens(st, moverSeat, st.dice)) : new Set();
   const buckets = {};
@@ -2474,12 +2564,11 @@ function buildLudoBoardSVG(st) {
       const cx = tk.bx + off, cy = tk.by + (list.length > 1 && k % 2 ? 0.08 : 0);
       g += `<g class="ludo-tok ${tk.mv ? 'movable' : ''}" data-act="${tk.mv ? 'ludoMove' : 'noop'}" data-ti="${tk.ti}">`;
       if (tk.mv) g += `<circle class="tok-ring" cx="${cx}" cy="${cy}" r=".46" fill="none" stroke="#0f172a" stroke-width=".18"/>`;
-      g += `<circle cx="${cx}" cy="${cy}" r=".34" fill="${LUDO_COLORS[tk.color]}" stroke="#fff" stroke-width=".1"/>`;
-      g += `<circle cx="${cx}" cy="${cy}" r=".13" fill="#fff" opacity=".85"/>`;
+      g += `<circle cx="${cx}" cy="${cy}" r=".36" fill="url(#tokG${tk.color})" stroke="#fff" stroke-width=".09"/>`;
+      g += `<circle cx="${cx-.09}" cy="${cy-.1}" r=".1" fill="#fff" opacity=".8"/>`;
       g += `</g>`;
     });
   });
-  g += `</svg>`;
   return g;
 }
 function renderLudo() {
@@ -2519,34 +2608,57 @@ function renderLudo() {
   const curP = st.players[st.turn] || st.players[0];
   const myTurn = st.turn === Ludo.mySeat && !st.winner && !(st.status === 'waiting' && st.players.length < 2);
   $('#ludoSub').textContent = Ludo.mode === 'online' ? `Room: ${st.code} · ${st.players.length}/${st.maxPlayers} players` : `Bot Match · ${st.players.length} players`;
-  const teamBar = st.gameMode === 'team' ? `<div class="ludo-tscore glass"><span class="ts"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[0]}"></span><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[2]};margin-left:-3px"></span><span>Red+Yellow: ${ludoTeamScore(st,'A')}/8</span></span><span class="tx2">VS</span><span class="ts"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[3]}"></span><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[1]};margin-left:-3px"></span><span>Blue+Green: ${ludoTeamScore(st,'B')}/8</span></span></div>` : '';
-  body.innerHTML = `
-    ${teamBar}
-    <div class="ludo-board-wrap">${buildLudoBoardSVG(st)}</div>
-    <div class="ludo-ctrl glass">
-      <div class="flex-1 min-w-0">
-        <div class="flex flex-wrap gap-1 mb-1">
-          ${(st.players || []).map((p, i) => `<span class="ludo-pcard ${i === st.turn ? 'act' : ''}"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[p.color]};flex:none"></span><span class="trunc" style="max-width:72px">${esc(p.name)}</span></span>`).join('')}
-        </div>
-        <div class="text-xs tx2 trunc">${esc(st.lastText || (myTurn ? 'Your turn — tap dice!' : `${curP?.name || ''}'s turn`))}</div>
+
+  // Mount game shell ONCE — never tear down the board or chat on dice rolls / moves!
+  if (!$('#ludoBoardWrap')) {
+    body.innerHTML = `
+      <div id="ludoTeamSlot"></div>
+      <div id="ludoBoardWrap" class="ludo-board-wrap">
+        ${buildLudoStaticBoardSVG()}
+        <svg id="ludoTokensLayer" class="ludo-tokens" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
-      <button id="ludoDice" class="ludo-dice ${myTurn && !st.rolled ? 'ready' : ''}" data-act="ludoRoll" title="Roll dice">${ludoDiceSVG(st.dice)}</button>
-    </div>
-    <div class="ludo-chat glass">
-      <div id="ludoMsgs" class="ludo-msgs"></div>
-      <div class="ludo-quick">${LUDO_QUICK.map(q => `<button data-act="ludoQuick" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-      <form id="ludoChatForm" class="flex gap-1.5">
-        <input id="ludoChatInp" class="inp" style="padding:7px 12px;font-size:13px;border-radius:999px" placeholder="Message players…" maxlength="120">
-        <button type="submit" class="ib btn-grad" style="width:36px;height:36px;border-radius:50%;color:#fff">${I('send', 'w-4 h-4')}</button>
-      </form>
-    </div>`;
-  ludoRenderMsgs();
-  $('#ludoChatForm')?.addEventListener('submit', e => {
-    e.preventDefault();
-    const inp = $('#ludoChatInp');
-    if (inp && inp.value.trim()) { ludoSendChat(inp.value); inp.value = ''; }
-  });
-  icons();
+      <div class="ludo-ctrl glass">
+        <div class="flex-1 min-w-0">
+          <div id="ludoPlayersRow" class="flex flex-wrap gap-1 mb-1"></div>
+          <div id="ludoLastText" class="text-xs tx2 trunc"></div>
+        </div>
+        <button id="ludoDice" class="ludo-dice" data-act="ludoRoll" title="Roll dice"></button>
+      </div>
+      <div class="ludo-chat glass">
+        <div id="ludoMsgs" class="ludo-msgs"></div>
+        <div class="ludo-quick">${LUDO_QUICK.map(q => `<button data-act="ludoQuick" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+        <form id="ludoChatForm" class="flex gap-1.5">
+          <input id="ludoChatInp" class="inp" style="padding:7px 12px;font-size:13px;border-radius:999px" placeholder="Message players…" maxlength="120">
+          <button type="submit" class="ib btn-grad" style="width:36px;height:36px;border-radius:50%;color:#fff">${I('send', 'w-4 h-4')}</button>
+        </form>
+      </div>`;
+    $('#ludoChatForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = $('#ludoChatInp');
+      if (inp && inp.value.trim()) { ludoSendChat(inp.value); inp.value = ''; }
+    });
+    ludoRenderMsgs();
+    icons();
+  }
+
+  // Incremental in-place updates only (board stays visible 100% of the time!)
+  const tSlot = $('#ludoTeamSlot');
+  if (tSlot) {
+    tSlot.innerHTML = st.gameMode === 'team' ? `<div class="ludo-tscore glass"><span class="ts"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[0]}"></span><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[2]};margin-left:-3px"></span><span>Red+Yellow: ${ludoTeamScore(st,'A')}/8</span></span><span class="tx2">VS</span><span class="ts"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[3]}"></span><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[1]};margin-left:-3px"></span><span>Blue+Green: ${ludoTeamScore(st,'B')}/8</span></span></div>` : '';
+  }
+  const tokLayer = $('#ludoTokensLayer');
+  if (tokLayer) tokLayer.innerHTML = buildLudoTokensInner(st);
+  const pRow = $('#ludoPlayersRow');
+  if (pRow) pRow.innerHTML = (st.players || []).map((p, i) => `<span class="ludo-pcard ${i === st.turn ? 'act' : ''}"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[p.color]};flex:none"></span><span class="trunc" style="max-width:72px">${esc(p.name)}</span></span>`).join('');
+  const lt = $('#ludoLastText');
+  if (lt) lt.textContent = st.lastText || (myTurn ? 'Your turn — tap dice!' : `${curP?.name || ''}'s turn`);
+  const dBtn = $('#ludoDice');
+  if (dBtn) {
+    if (!Ludo.rolling) dBtn.classList.remove('spin');
+    dBtn.classList.toggle('ready', !!(myTurn && !st.rolled));
+    const face = String(st.dice || 1);
+    if (dBtn.dataset.face !== face) { dBtn.innerHTML = ludoDiceSVG(st.dice); dBtn.dataset.face = face; }
+  }
 }
 
 /* ============ action dispatcher ============ */
