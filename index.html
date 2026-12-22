@@ -199,9 +199,9 @@ input,textarea{font:inherit;color:inherit}
 .ludo-tok.movable circle.tok-ring{animation:ludoPulse .95s ease-in-out infinite}
 @keyframes ludoPulse{0%,100%{stroke-opacity:1;stroke-width:0.22;r:0.46}50%{stroke-opacity:.35;stroke-width:0.34;r:0.56}}
 .ludo-status-bar{width:100%;max-width:430px;height:32px;line-height:32px;padding:0 12px;border-radius:12px;font-size:12.5px;font-weight:700;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:0 0 32px;color:#fff}
-.ludo-dice-float{position:absolute;z-index:30;width:58px;height:58px;border-radius:15px;background:linear-gradient(155deg,#ffffff 0%,#f8fafc 52%,#e2e8f0 100%);color:#0f172a;display:grid;place-items:center;border:2px solid #ffffff;box-shadow:0 10px 22px rgba(0,0,0,.42),0 5px 0 #94a3b8,0 6px 8px rgba(0,0,0,.22),inset 0 3px 4px rgba(255,255,255,1),inset 0 -4px 7px rgba(100,116,139,.18);cursor:pointer;transition:left .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1),box-shadow .25s ease;will-change:left,top,transform;overflow:hidden;padding:0}
+.ludo-dice-float{position:absolute;z-index:30;width:42px;height:42px;border-radius:11px;background:linear-gradient(155deg,#ffffff 0%,#f8fafc 52%,#e2e8f0 100%);color:#0f172a;display:grid;place-items:center;border:1.5px solid #ffffff;box-shadow:0 7px 16px rgba(0,0,0,.42),0 3px 0 #94a3b8,0 4px 6px rgba(0,0,0,.22),inset 0 2px 3px rgba(255,255,255,1),inset 0 -3px 5px rgba(100,116,139,.18);cursor:pointer;transition:left .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1),box-shadow .25s ease;will-change:left,top,transform;overflow:hidden;padding:0}
 .ludo-dice-float::before{content:'';position:absolute;top:2px;left:5px;right:5px;height:38%;border-radius:10px 10px 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.08));pointer-events:none}
-.ludo-dice-float svg{position:relative;z-index:1;width:50px;height:50px;display:block}
+.ludo-dice-float svg{position:relative;z-index:1;width:34px;height:34px;display:block}
 .ludo-dice-float:active{transform:scale(.93)}
 .ludo-dice-float.ready{box-shadow:0 0 0 3px #facc15,0 0 24px rgba(250,204,21,.95),0 10px 24px rgba(0,0,0,.45),0 5px 0 #ca8a04,inset 0 2px 4px rgba(255,255,255,.95);animation:diceGoldGlow 1.1s ease-in-out infinite alternate}
 @keyframes diceGoldGlow{from{box-shadow:0 0 0 3px rgba(250,204,21,.8),0 0 14px rgba(250,204,21,.75),0 10px 22px rgba(0,0,0,.45),0 5px 0 #ca8a04,inset 0 2px 4px rgba(255,255,255,.95)}to{box-shadow:0 0 0 4px #fde047,0 0 32px rgba(253,224,71,1),0 10px 24px rgba(0,0,0,.45),0 5px 0 #ca8a04,inset 0 2px 4px rgba(255,255,255,.95)}}
@@ -2222,7 +2222,7 @@ function ludoDiceSVG(v) {
     6: [[17,14],[43,14],[17,30],[43,30],[17,46],[43,46]]
   }[n];
   const r = n === 1 ? 6.8 : 5.4;
-  return `<svg viewBox="0 0 60 60" width="50" height="50">${dots.map(([x,y]) => `<circle cx="${x}" cy="${y + 0.8}" r="${r}" fill="rgba(0,0,0,.18)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#0f172a"/><circle cx="${x - r*0.26}" cy="${y - r*0.28}" r="${r*0.26}" fill="rgba(255,255,255,.3)"/>`).join('')}</svg>`;
+  return `<svg viewBox="0 0 60 60" width="34" height="34">${dots.map(([x,y]) => `<circle cx="${x}" cy="${y + 0.8}" r="${r}" fill="rgba(0,0,0,.18)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#0f172a"/><circle cx="${x - r*0.26}" cy="${y - r*0.28}" r="${r*0.26}" fill="rgba(255,255,255,.3)"/>`).join('')}</svg>`;
 }
 function ludoPickDiceValue(st) {
   const moverIdx = ludoActiveMover(st, st.turn);
@@ -3010,10 +3010,10 @@ function ludoPositionDice(st) {
   const color = curP ? curP.color : 0;
   // Classic Ludo King layout: Red(0)=TL, Green(1)=TR, Blue(3)=BL, Yellow(2)=BR
   const posMap = {
-    0: { left: 'calc(50% - 36px)', top: '5px' },
-    1: { left: 'calc(50% - 22px)', top: '5px' },
-    3: { left: 'calc(50% - 36px)', top: 'calc(100% - 63px)' },
-    2: { left: 'calc(50% - 22px)', top: 'calc(100% - 63px)' }
+    0: { left: 'calc(50% - 28px)', top: '13px' },
+    1: { left: 'calc(50% - 14px)', top: '13px' },
+    3: { left: 'calc(50% - 28px)', top: 'calc(100% - 55px)' },
+    2: { left: 'calc(50% - 14px)', top: 'calc(100% - 55px)' }
   };
   const target = posMap[color] || posMap[0];
   dBtn.style.left = target.left;
@@ -3035,7 +3035,19 @@ function ludoRenderCards(st) {
     const act = i === st.turn && !st.winner;
     return `<div class="lcard-wrap" id="lcardWrap_${ci}"><div class="lcard ${act ? 'act' : ''}" style="--c:${col}"><div class="lc-av">${av(face, 32)}</div><div class="lc-info"><b>${esc(p.name)}</b><small>Lv ${Number(u.level) || 1} · 🪙 ${Number(u.coins) >= 0 && u.coins !== undefined ? Number(u.coins) : 1000}</small></div></div></div>`;
   };
-  const top = `${card(0)}${card(1)}`, bot = `${card(3)}${card(2)}`;
+  let top, bot;
+  if (st.oneVsBot) {
+    const myP = (st.players || []).find(pl => !pl.isBot && pl.uid === S.uid) || (st.players || [])[0];
+    const botP = (st.players || []).find(pl => pl.isBot) || (st.players || [])[1];
+    const myC = myP ? myP.color : 2;
+    const botC = botP ? botP.color : 0;
+    const blank = ci => `<div class="lcard-wrap" id="lcardWrap_b${ci}"><div class="lcard off"></div></div>`;
+    top = `${card(botC)}${blank(botC)}`;
+    bot = `${blank(myC)}${card(myC)}`;
+  } else {
+    top = `${card(0)}${card(1)}`;
+    bot = `${card(3)}${card(2)}`;
+  }
   const tEl = $('#ludoCardsTop'), bEl = $('#ludoCardsBot');
   if (tEl && tEl.dataset.sig !== top) { tEl.innerHTML = top; tEl.dataset.sig = top; }
   if (bEl && bEl.dataset.sig !== bot) { bEl.innerHTML = bot; bEl.dataset.sig = bot; }
