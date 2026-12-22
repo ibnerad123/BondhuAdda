@@ -267,12 +267,10 @@ input,textarea{font:inherit;color:inherit}
 .lcard.empty{opacity:.45}
 .lcard.off{visibility:hidden}
 .lcard-wrap{position:relative;min-width:0;overflow:visible}
-.ludo-bubble{position:absolute;left:50%;transform:translateX(-50%) scale(.92);background:#ffffff;color:#0f172a;font-size:12px;font-weight:700;padding:6px 11px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.42);white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;z-index:45;pointer-events:none;opacity:0;transition:opacity .28s ease,transform .28s ease}
-.ludo-bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
-.ludo-bubble.is-bot{bottom:calc(100% + 9px)}
-.ludo-bubble.is-bot::after{content:'';position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#ffffff}
-.ludo-bubble.is-top{bottom:calc(100% + 5px)}
-.ludo-bubble.is-top::after{content:'';position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#ffffff}
+.ludo-bubble{position:fixed;background:#ffffff;color:#0f172a;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.5);border:1px solid rgba(15,23,42,.08);white-space:normal;word-break:break-word;max-width:min(220px,78vw);text-align:center;line-height:1.25;z-index:9999;pointer-events:none;opacity:0;transform:scale(.9);transition:opacity .25s ease,transform .25s ease}
+.ludo-bubble.show{opacity:1;transform:scale(1)}
+.ludo-bubble::after{content:'';position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#ffffff}
+.ludo-bubble.arrow-up::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#ffffff}
 .ludo-chat-fab{position:fixed;right:16px;bottom:18px;z-index:90;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.35);cursor:pointer;transition:transform .15s}
 .ludo-chat-fab:active{transform:scale(.9)}
 .ludo-chat-pop{position:fixed;right:14px;bottom:78px;z-index:91;width:min(300px,calc(100vw - 28px));border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 16px 40px rgba(0,0,0,.6);animation:pop .18s ease}
@@ -2305,17 +2303,90 @@ function ludoLeave() {
   $('#ludoVoiceBtn')?.classList.add('hidden');
   $('#ludoInviteBtn')?.classList.add('hidden');
 }
+function ludoExpiredSet() {
+  try { return new Set(JSON.parse(localStorage.getItem('ba_expired_ludo') || '[]')); } catch (e) { return new Set(); }
+}
+function ludoMarkCodeExpired(code) {
+  const c = String(code || '').trim().toUpperCase();
+  if (!c || c === 'BOT') return;
+  try {
+    const s = ludoExpiredSet();
+    s.add(c);
+    localStorage.setItem('ba_expired_ludo', JSON.stringify([...s].slice(-100)));
+  } catch (e) {}
+}
+function ludoCopyText(text) {
+  const str = String(text || '');
+  if (navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(str).catch(() => ludoCopyFallback(str));
+  }
+  return Promise.resolve(ludoCopyFallback(str));
+}
+function ludoCopyFallback(str) {
+  const ta = document.createElement('textarea');
+  ta.value = str;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+}
+function ludoPushBackGuard() {
+  try {
+    if (!history.state?.ludoGuard) history.pushState({ ludoGuard: true }, '');
+  } catch (e) {}
+}
+function ludoDoExit() {
+  Ludo.exitApproved = true;
+  if (Ludo.mode === 'online' && Ludo.roomId) {
+    const code = Ludo.roomId;
+    ludoMarkCodeExpired(code);
+    updateDoc(doc(db, 'ludoGames', code), { status: 'closed', closedAt: Date.now(), lastText: 'Room closed' }).catch(() => {});
+  }
+  Ludo.open = false;
+  ludoLeave();
+  $$('.ludo-inv-ov,.ludo-exit-ov').forEach(x => x.close());
+  $$('.ludo-bubble').forEach(b => b.remove());
+  $('#ludoScreen').classList.remove('on');
+  setTimeout(() => { Ludo.exitApproved = false; }, 200);
+}
+function ludoConfirmExit() {
+  if ($('.ludo-exit-ov')) return;
+  const o = modal(`<div class="text-center py-1">
+    <h3 class="text-lg font-extrabold mb-2">Game chere jabe?</h3>
+    <p class="tx2 text-sm mb-4">Exit korle ei game bondho hoye jabe.</p>
+    <div class="flex gap-3">
+      <button type="button" id="ludoStayBtn" class="btn flex-1" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;font-weight:800">STAY</button>
+      <button type="button" id="ludoExitBtn" class="btn flex-1" style="background:#ef4444;color:#ffffff;font-weight:800">EXIT</button>
+    </div>
+  </div>`);
+  o.classList.add('ludo-exit-ov');
+  $('#ludoStayBtn', o).onclick = () => { o.close(); ludoPushBackGuard(); };
+  $('#ludoExitBtn', o).onclick = () => { o.close(); ludoDoExit(); };
+}
 function openLudoScreen() {
   Ludo.open = true;
+  Ludo.exitApproved = false;
   $('#ludoScreen').classList.add('on');
+  ludoPushBackGuard();
   renderLudo();
 }
 function closeLudoScreen() {
-  Ludo.open = false;
-  ludoLeave();
-  $$('.ludo-inv-ov').forEach(x => x.close());
-  $('#ludoScreen').classList.remove('on');
+  if (Ludo.state) { ludoConfirmExit(); return; }
+  ludoDoExit();
 }
+addEventListener('popstate', () => {
+  if (Ludo.open && !Ludo.exitApproved) {
+    if (Ludo.state) {
+      ludoPushBackGuard();
+      ludoConfirmExit();
+    } else {
+      ludoDoExit();
+    }
+  }
+});
 function ludoStartBotGame(count) {
   ludoLeave();
   const gameMode = Ludo.lobbyMode === 'team' ? 'team' : 'solo';
@@ -2403,12 +2474,14 @@ async function ludoCreateRoom(count) {
 async function ludoJoinRoom(rawCode) {
   const code = String(rawCode || '').trim().toUpperCase();
   if (!code || code.length < 4) return toast('Enter a valid Room Code');
+  if (ludoExpiredSet().has(code)) return toast('Code Expired / Room Closed');
   ludoLeave();
   try {
     const ref = doc(db, 'ludoGames', code);
     const snap = await getDoc(ref);
-    if (!snap.exists()) return toast('Room not found');
+    if (!snap.exists()) return toast('Code Expired / Room Closed');
     const d = ludoFromDoc(snap.data());
+    if (d.status === 'closed') { ludoMarkCodeExpired(code); return toast('Code Expired / Room Closed'); }
     const existingIdx = (d.players || []).findIndex(p => p.uid === S.uid);
     if (existingIdx >= 0) {
       Ludo.mode = 'online'; Ludo.roomId = code; Ludo.mySeat = existingIdx; Ludo.winnerShown = false;
@@ -2438,8 +2511,9 @@ function ludoSubscribeRoom(code) {
   $('#ludoInviteBtn')?.classList.remove('hidden');
   let firstSnap = true;
   Ludo.unsub = onSnapshot(doc(db, 'ludoGames', code), async snap => {
-    if (!snap.exists()) { toast('Ludo room closed'); ludoLeave(); renderLudo(); return; }
+    if (!snap.exists()) { ludoMarkCodeExpired(code); toast('Code Expired / Room Closed'); ludoLeave(); renderLudo(); return; }
     const nextSt = ludoFromDoc(snap.data());
+    if (nextSt.status === 'closed') { ludoMarkCodeExpired(code); toast('Code Expired / Room Closed'); ludoLeave(); renderLudo(); return; }
     const idx = (nextSt.players || []).findIndex(p => p.uid === S.uid);
     if (idx >= 0) Ludo.mySeat = idx;
     if (firstSnap) {
@@ -2881,18 +2955,31 @@ function ludoShowBubble(colorIdx, text) {
   const vc = ludoVisColor(colorIdx, Ludo.state);
   const wrap = $(`#lcardWrap_v${vc}`);
   if (!wrap || !text) return;
-  const old = wrap.querySelector('.ludo-bubble');
+  const old = $(`#ludoBub_${vc}`);
   if (old) old.remove();
   clearTimeout(Ludo.bubbleTimers[vc]);
-  const isTop = (vc === 0 || vc === 1);
   const b = document.createElement('div');
-  b.className = `ludo-bubble ${isTop ? 'is-top' : 'is-bot'}`;
-  b.textContent = String(text).slice(0, 60);
-  wrap.appendChild(b);
+  b.id = `ludoBub_${vc}`;
+  b.className = 'ludo-bubble';
+  b.textContent = String(text).slice(0, 80);
+  document.body.appendChild(b);
+  // Position on document.body at z-index 9999 so NEVER hidden behind header/skin/cards
+  const r = wrap.getBoundingClientRect();
+  const br = b.getBoundingClientRect();
+  const headerBottom = ($('.ludo-top')?.getBoundingClientRect().bottom) || 52;
+  let left = r.left + r.width / 2 - br.width / 2;
+  left = Math.max(8, Math.min(innerWidth - br.width - 8, left));
+  let top = r.top - br.height - 9;
+  if (top < headerBottom + 4) {
+    top = r.bottom + 9;
+    b.classList.add('arrow-up');
+  }
+  b.style.left = `${Math.round(left)}px`;
+  b.style.top = `${Math.round(top)}px`;
   requestAnimationFrame(() => b.classList.add('show'));
-  Ludo.bubbleTimers[colorIdx] = setTimeout(() => {
+  Ludo.bubbleTimers[vc] = setTimeout(() => {
     b.classList.remove('show');
-    setTimeout(() => b.remove(), 320);
+    setTimeout(() => b.remove(), 280);
   }, 3000);
 }
 async function ludoSendChat(text) {
@@ -2917,9 +3004,21 @@ function ludoInviteModal() {
   if (!roomCode) return toast('Create or join an online room first');
   const fr = [...friendIds()].map(id => S.users.get(id)).filter(Boolean);
   const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">Invite Friend to Ludo</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
-    <div class="glass2 rounded-2xl p-3 text-center mb-3"><div class="text-xs tx2">Room Code</div><div class="text-2xl font-extrabold tracking-widest grad-text">${esc(roomCode)}</div></div>
+    <div class="glass2 rounded-2xl p-3 mb-3 flex items-center justify-between gap-3">
+      <div class="min-w-0 text-left"><div class="text-xs tx2">Room Code</div><div class="text-2xl font-extrabold tracking-widest grad-text">${esc(roomCode)}</div></div>
+      <button type="button" id="ludoCopyCodeBtn" class="btn btn-grad" style="padding:8px 16px;font-size:13px;flex:none">COPY</button>
+    </div>
     ${fr.length ? `<div style="max-height:40dvh;overflow:auto">${fr.map(u => `<div class="row" style="margin:0" data-inv="${u.uid}" data-name="${esc(u.name || 'Friend')}"><div class="avw">${av(u, 40)}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(u.name)}</b></div><span class="btn btn-grad" style="padding:6px 12px;font-size:12px">Invite</span></div>`).join('')}</div>` : '<p class="tx2 text-sm text-center py-4">No friends yet to invite.</p>'}`);
   o.classList.add('ludo-inv-ov');
+  const cpBtn = $('#ludoCopyCodeBtn', o);
+  if (cpBtn) {
+    cpBtn.onclick = async () => {
+      await ludoCopyText(roomCode);
+      cpBtn.textContent = 'Code Copied! ✅';
+      cpBtn.disabled = true;
+      setTimeout(() => { if (cpBtn.isConnected) { cpBtn.textContent = 'COPY'; cpBtn.disabled = false; } }, 1000);
+    };
+  }
   o.addEventListener('click', async e => {
     const r = e.target.closest('[data-inv]'); if (!r) return;
     const uid = r.dataset.inv;
