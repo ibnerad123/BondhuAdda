@@ -267,6 +267,20 @@ input,textarea{font:inherit;color:inherit}
 @keyframes lcGlow{from{box-shadow:0 0 0 2px rgba(250,204,21,.35),0 0 12px #facc15,inset 0 0 8px rgba(250,204,21,.2)}to{box-shadow:0 0 0 3px rgba(250,204,21,.7),0 0 28px #fde047,inset 0 0 14px rgba(250,204,21,.4)}}
 .lcard.empty{opacity:.45}
 .lcard.off{visibility:hidden}
+.lcard-wrap{position:relative;min-width:0;overflow:visible}
+.ludo-bubble{position:absolute;left:50%;transform:translateX(-50%) scale(.92);background:#ffffff;color:#0f172a;font-size:12px;font-weight:700;padding:6px 11px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.42);white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;z-index:45;pointer-events:none;opacity:0;transition:opacity .28s ease,transform .28s ease}
+.ludo-bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
+.ludo-bubble.is-bot{bottom:calc(100% + 9px)}
+.ludo-bubble.is-bot::after{content:'';position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#ffffff}
+.ludo-bubble.is-top{bottom:calc(100% + 5px)}
+.ludo-bubble.is-top::after{content:'';position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#ffffff}
+.ludo-chat-fab{position:fixed;right:16px;bottom:18px;z-index:90;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.35);cursor:pointer;transition:transform .15s}
+.ludo-chat-fab:active{transform:scale(.9)}
+.ludo-chat-pop{position:fixed;right:14px;bottom:78px;z-index:91;width:min(300px,calc(100vw - 28px));border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 16px 40px rgba(0,0,0,.6);animation:pop .18s ease}
+.ludo-chat-pop.hidden{display:none!important}
+.ludo-quick-grid{display:flex;flex-wrap:wrap;gap:5px}
+.ludo-quick-grid button{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--glass2);border:1px solid var(--brd);color:var(--tx);cursor:pointer}
+.ludo-quick-grid button:hover{background:rgba(34,211,238,.25)}
 .ludo-tok.movable .pin-in{animation:pinBob .52s ease-in-out infinite}
 @keyframes pinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.16px)}}
 </style>
@@ -483,7 +497,8 @@ function listTime(ts) {
   if (!ts) return ''; const n = Date.now();
   if (sameDay(ts, n)) return fmtTime(ts);
   const y = new Date(); y.setDate(y.getDate() - 1); if (sameDay(ts, y)) return 'Yesterday';
-  return new Date(ts).toLocaleDateString([], { day: '2-digit', month: '2-digit', year: '2-digit' });
+  const d = new Date(ts);
+  return `${d.getMonth() + 1}/${d.getDate()}`;
 }
 const fmtDur = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const fmtCallDurExact = sec => { sec = Math.max(0, Math.round(sec || 0)); if (sec < 60) return `${sec} sec`; const m = Math.floor(sec / 60), r = sec % 60; return `${m} min ${String(r).padStart(2, '0')} sec`; };
@@ -578,7 +593,7 @@ function chatInfo(c) {
   const oid = c.members.find(x => x !== S.uid) || S.uid; const u = S.users.get(oid);
   return { name: friendNick(oid) || u?.name || 'User', avatar: u?.avatar || '', user: u, uid: oid };
 }
-const previewText = m => m.deletedAll ? '🚫 This message was deleted' : m.type === 'call' ? (m.durationSec > 0 ? `📞 ${m.callType === 'video' ? 'Video' : 'Voice'} call - ${fmtCallDurExact(m.durationSec)}` : `📞 ${m.senderId === S.uid ? 'No answer' : 'Missed ' + (m.callType === 'video' ? 'video' : 'voice') + ' call'}`) : m.type === 'image' ? '📷 ' + (m.text || 'Photo') : m.type === 'audio' ? '🎤 Voice message (' + fmtDur(m.duration || 0) + ')' : m.type === 'poll' ? '📊 ' + m.pollQuestion : (m.text || '');
+const previewText = m => m.deletedAll ? '🚫 This message was deleted' : m.type === 'call' ? (m.durationSec > 0 ? `📞 ${m.callType === 'video' ? 'Video' : 'Voice'} call - ${fmtCallDurExact(m.durationSec)}` : `📞 ${m.senderId === S.uid ? 'No answer' : 'Missed ' + (m.callType === 'video' ? 'video' : 'voice') + ' call'}`) : m.type === 'image' ? (m.text ? '📷 ' + m.text : '📷 Photo') : m.type === 'audio' ? '🎤 Voice' : m.type === 'poll' ? '📊 ' + m.pollQuestion : (m.text || '');
 function toast(msg, onclick) {
   const t = document.createElement('div'); t.className = 'toast glass2'; t.textContent = msg; document.body.appendChild(t);
   if (onclick) t.onclick = () => { onclick(); t.remove(); }; else t.onclick = () => t.remove();
@@ -803,10 +818,10 @@ function renderPanel() {
 }
 function renderBody(force) {
   const el = $('#listBody'); if (!el || !S.uid) return;
-  if (S.tab === 'chats') { if (document.activeElement?.id === 'listSearch' || true) el.innerHTML = chatListHTML(); }
-  else if (S.tab === 'calls') el.innerHTML = callsHTML();
-  else if (S.tab === 'status') el.innerHTML = statusHTML();
-  else if (S.tab === 'settings') { if (force) el.innerHTML = settingsHTML(); }
+  if (S.tab === 'chats') { const h = chatListHTML(); if (el.dataset.sig !== h) { el.innerHTML = h; el.dataset.sig = h; } }
+  else if (S.tab === 'calls') { el.dataset.sig = ''; el.innerHTML = callsHTML(); }
+  else if (S.tab === 'status') { el.dataset.sig = ''; el.innerHTML = statusHTML(); }
+  else if (S.tab === 'settings') { el.dataset.sig = ''; if (force) el.innerHTML = settingsHTML(); }
   icons();
 }
 function lastMsgPreview(c) {
@@ -820,16 +835,16 @@ function lastMsgPreview(c) {
 function chatListHTML() {
   const q = S.q.trim().toLowerCase();
   const pins = me().pinnedChats || [], mut = me().mutedChats || [], arch = me().archivedChats || [];
-  let list = [...S.chats.values()].filter(c => (c.lastMsg || c.id === S.activeChatId) && (c.id === S.activeChatId || !((c.clearedAt?.[S.uid] || 0) && c.clearedAt[S.uid] >= (c.lastTs || 0))) && (S.showArch ? arch.includes(c.id) : !arch.includes(c.id)))
-    .sort((a, b) => (pins.includes(b.id) ? pins.indexOf(b.id) + 1 : 0) - (pins.includes(a.id) ? pins.indexOf(a.id) + 1 : 0) || (b.lastTs || 0) - (a.lastTs || 0));
+  const chatSortTs = c => Number(c.lastMsg?.ts || c.lastTs || chatInfo(c).user?.createdAt || c.createdAt || 0);
+  let list = [...S.chats.values()].filter(c => (c.lastMsg || c.id === S.activeChatId) && (c.id === S.activeChatId || !((c.clearedAt?.[S.uid] || 0) && c.clearedAt[c.uid] >= (c.lastTs || 0))) && (S.showArch ? arch.includes(c.id) : !arch.includes(c.id)))
+    .sort((a, b) => chatSortTs(b) - chatSortTs(a) || (pins.includes(b.id) ? pins.indexOf(b.id) + 1 : 0) - (pins.includes(a.id) ? pins.indexOf(a.id) + 1 : 0));
   if (q) list = list.filter(c => chatInfo(c).name.toLowerCase().includes(q));
   let h = list.map(c => {
-    const info = chatInfo(c), un = c.unread?.[S.uid] || 0, lm = c.lastMsg;
-    const tick = lm && lm.sender === S.uid && lm.type !== 'system' ? '' : '';
+    const info = chatInfo(c), un = c.unread?.[S.uid] || 0, lm = c.lastMsg, ts = c.lastMsg?.ts || c.lastTs;
     return `<div class="row ${S.activeChatId === c.id ? 'sel' : ''} ${S.sel.has(c.id) ? 'picked' : ''}" data-act="openChat" data-id="${c.id}">
       <div class="avw">${av(info, 50)}${info.user && online(info.user) && !S.sel.has(c.id) ? '<span class="dot"></span>' : ''}${S.sel.has(c.id) ? `<span class="tickbadge">${SVG.check}</span>` : ''}</div>
-      <div class="flex-1 min-w-0"><div class="flex justify-between gap-2"><b class="trunc">${esc(info.name)}${isLocked(c.id) ? ' 🔒' : ''}</b><span class="text-xs ${un ? '' : 'tx2'}" style="${un ? 'color:var(--acc)' : ''}">${listTime(c.lastTs)}</span></div>
-      <div class="flex justify-between gap-2 items-center text-sm"><span class="trunc">${lastMsgPreview(c)}</span><span class="flex items-center gap-1 tx2">${mut.includes(c.id) ? SVG.bellOff.replace('width="24" height="24"', 'width="15" height="15"') : ''}${pins.includes(c.id) ? SVG.pin.replace('width="24" height="24"', 'width="15" height="15"') : ''}${un ? `<span class="badge">${un > 99 ? '99+' : un}</span>` : ''}</span></div>${reqRowHTML(c)}</div></div>`;
+      <div class="flex-1 min-w-0"><div class="flex justify-between gap-2"><span class="trunc" style="font-weight:${un ? '800' : '600'}">${esc(info.name)}${isLocked(c.id) ? ' 🔒' : ''}</span><span class="text-xs ${un ? '' : 'tx2'}" style="${un ? 'color:#22c55e;font-weight:700' : ''}">${listTime(ts)}</span></div>
+      <div class="flex justify-between gap-2 items-center text-sm"><span class="trunc" style="${un ? 'font-weight:600;color:var(--tx)' : ''}">${lastMsgPreview(c)}</span><span class="flex items-center gap-1 tx2">${mut.includes(c.id) ? SVG.bellOff.replace('width="24" height="24"', 'width="15" height="15"') : ''}${pins.includes(c.id) ? SVG.pin.replace('width="24" height="24"', 'width="15" height="15"') : ''}${un ? `<span class="badge" style="background:#22c55e;color:#fff;min-width:21px;height:21px;border-radius:999px">${un > 99 ? '99+' : un}</span>` : ''}</span></div>${reqRowHTML(c)}</div></div>`;
   }).join('');
   if (!q && !S.showArch && arch.length) h = `<div class="row" data-act="showArchive"><span class="tx2">${SVG.archive}</span><b class="flex-1">Archived</b><span class="tx2 text-sm">${arch.length}</span></div>` + h;
   if (!q && S.showArch) h = `<div class="row" data-act="showArchive"><span class="tx2">${SVG.back}</span><b class="flex-1">Archived chats</b></div>` + (list.length ? h : '<p class="text-center tx2 py-10">No archived chats</p>');
@@ -1334,6 +1349,10 @@ async function sendMessage(chatId, payload, opts = {}) {
   if (chat.disappear && !opts.silent) msg.expireAt = ts + chat.disappear * 1000;
   const upd = { lastMsg: { id: mref.id, text: previewText(msg), sender: S.uid, senderName: m.name, type: msg.type, ts }, lastTs: ts, [`typing.${S.uid}`]: 0 };
   if (!opts.silent) chat.members.filter(u => u !== S.uid).forEach(u => { upd[`unread.${u}`] = increment(1); });
+  // Optimistic local update so sender's chat moves to top instantly without flicker
+  chat.lastMsg = upd.lastMsg;
+  chat.lastTs = ts;
+  scheduleRender();
   const b = writeBatch(db); b.set(mref, msg); b.update(doc(db, 'chats', chatId), upd);
   if (chatId === S.activeChatId) S.forceBottom = true;
   try { await b.commit(); } catch (e) { onErr(e); toast('Message failed to send'); }
@@ -2156,7 +2175,7 @@ function ludoPatchForDoc(next) {
   });
   return out;
 }
-const LUDO_QUICK = ['Good Luck!', '😂', '😡 কাটা খাইছো', 'আবার চাল দে'];
+const LUDO_QUICK = ['Good Luck! 🍀', 'Haha! 😂', 'Abar kata khaili! 🔥', 'Hurry Up! ⏰', 'Nice Move! 👏', '😡 😭 😍'];
 
 const Ludo = {
   open: false, mode: null, roomId: null, unsub: null, msgUnsub: null,
@@ -2279,12 +2298,15 @@ function ludoStartBotGame(count) {
   const gameMode = Ludo.lobbyMode === 'team' ? 'team' : 'solo';
   if (gameMode === 'team') count = 4;
   Ludo.mode = 'bot'; Ludo.mySeat = 0; Ludo.winnerShown = false;
+  // Player ALWAYS Yellow (2, bottom-left). Opponents clockwise: Blue(3, TL), Red(0, TR), Green(1, BR).
+  const colorOrder = count === 2 ? [2, 0] : count === 3 ? [2, 3, 0] : [2, 3, 0, 1];
   const players = [];
   for (let i = 0; i < count; i++) {
+    const ci = colorOrder[i];
     players.push({
       uid: i === 0 ? S.uid : 'bot_' + i,
-      name: i === 0 ? (me().name || 'You') : `Bot ${LUDO_NAMES[i]}`,
-      color: i,
+      name: i === 0 ? (me().name || 'You') : `Bot ${LUDO_NAMES[ci]}`,
+      color: ci,
       isBot: i !== 0,
       voicePeerId: ''
     });
@@ -2293,25 +2315,25 @@ function ludoStartBotGame(count) {
     code: 'BOT', status: 'playing', gameMode, maxPlayers: count, players,
     tokens: players.map(() => [-1, -1, -1, -1]),
     turn: 0, dice: 6, rolled: false, winner: null, sixStreak: 0, startTurns: [0, 0, 0, 0],
-    lastText: gameMode === 'team' ? 'Team 2v2: Red+Yellow vs Blue+Green!' : 'Tap dice to roll!'
+    lastText: gameMode === 'team' ? 'Team 2v2: Yellow+Red vs Blue+Green!' : 'Tap dice to roll!'
   };
-  Ludo.msgs = [{ sender: 'BondhuAdda', text: 'Good Luck! 🎲', color: '#22d3ee', uid: 'sys', ts: Date.now() }];
+  Ludo.msgs = [{ sender: 'BondhuAdda', text: 'Good Luck! 🍀', color: '#22d3ee', uid: 'sys', ts: Date.now() }];
   renderLudo();
 }
 function ludoStartBot1v1() {
   ludoLeave();
   Ludo.mode = 'bot'; Ludo.mySeat = 0; Ludo.winnerShown = false;
   const players = [
-    { uid: S.uid, name: me().name || 'You', color: 0, isBot: false, voicePeerId: '' },   // Me = RED
-    { uid: 'bot_1', name: 'Bot', color: 2, isBot: true, voicePeerId: '' }                // Bot = YELLOW
+    { uid: S.uid, name: me().name || 'You', color: 2, isBot: false, voicePeerId: '' },   // Me = YELLOW (always bottom!)
+    { uid: 'bot_1', name: 'Bot', color: 0, isBot: true, voicePeerId: '' }                // Bot = RED (always top!)
   ];
   Ludo.state = {
     code: 'BOT', status: 'playing', gameMode: 'solo', oneVsBot: true, maxPlayers: 2, players,
     tokens: players.map(() => [-1, -1, -1, -1]),
     turn: 0, dice: 6, rolled: false, winner: null, sixStreak: 0, startTurns: [0, 0, 0, 0],
-    lastText: 'You = Red 🔴 vs Bot = Yellow 🟡 — tap dice to roll!'
+    lastText: 'You = Yellow 🟡 (Bottom) vs Bot = Red 🔴 (Top)'
   };
-  Ludo.msgs = [{ sender: 'BondhuAdda', text: 'Good Luck! 🎲', color: '#22d3ee', uid: 'sys', ts: Date.now() }];
+  Ludo.msgs = [{ sender: 'BondhuAdda', text: 'Good Luck! 🍀', color: '#22d3ee', uid: 'sys', ts: Date.now() }];
   renderLudo();
 }
 async function ludoCreateRoom(count) {
@@ -2326,8 +2348,8 @@ async function ludoCreateRoom(count) {
     code: roomCode,
     hostId: String(S.uid),
     hostName,
-    players: { red: { uid: String(S.uid), name: hostName, color: 0, seat: 0, isBot: false, voicePeerId: '' } },
-    pos_red_0: -1, pos_red_1: -1, pos_red_2: -1, pos_red_3: -1,
+    players: { yellow: { uid: String(S.uid), name: hostName, color: 2, seat: 0, isBot: false, voicePeerId: '' } },
+    pos_yellow_0: -1, pos_yellow_1: -1, pos_yellow_2: -1, pos_yellow_3: -1,
     turn: 0,
     dice: 6,
     rolled: false,
@@ -2397,8 +2419,22 @@ function ludoSubscribeRoom(code) {
     renderLudo();
     if (Ludo.state.winner && !Ludo.winnerShown) { Ludo.winnerShown = true; ludoShowWinner(Ludo.state.winner); }
   }, onErr);
+  let ludoFirstMsgs = true;
   Ludo.msgUnsub = onSnapshot(query(collection(db, 'ludoGames', code, 'messages'), orderBy('ts'), limitToLast(60)), snap => {
     Ludo.msgs = snap.docs.map(d => d.data());
+    if (!ludoFirstMsgs) {
+      snap.docChanges().forEach(ch => {
+        if (ch.type === 'added') {
+          const dm = ch.doc.data();
+          if (dm.uid && dm.uid !== S.uid && Ludo.state) {
+            const sp = (Ludo.state.players || []).find(pl => pl.uid === dm.uid);
+            const ci = typeof dm.colorIdx === 'number' ? dm.colorIdx : (sp ? sp.color : 0);
+            ludoShowBubble(ci, dm.text);
+          }
+        }
+      });
+    }
+    ludoFirstMsgs = false;
     ludoRenderMsgs();
   }, () => {});
 }
@@ -2605,7 +2641,8 @@ async function ludoMoveToken(tokIdx) {
         await ludoAnimateFly(vEl, vx, vy, hx, hy, 500, 0.85, 1.15);
         tokens[v.o][v.t] = -1;
         if (Ludo.mode === 'bot') {
-          Ludo.msgs.push({ sender: st.players[v.o].name, text: '😡 কাটা খাইছো', color: LUDO_COLORS[v.color], uid: st.players[v.o].uid, ts: Date.now() });
+          Ludo.msgs.push({ sender: st.players[v.o].name, text: 'Abar kata khaili! 🔥', color: LUDO_COLORS[v.color], uid: st.players[v.o].uid, ts: Date.now() });
+          ludoShowBubble(v.color, 'Abar kata khaili! 🔥');
         }
       }
     }
@@ -2732,10 +2769,30 @@ function ludoShowWinner(w) {
     </div>
   </div>`);
 }
+Ludo.bubbleTimers = {};
+function ludoShowBubble(colorIdx, text) {
+  const wrap = $(`#lcardWrap_${colorIdx}`);
+  if (!wrap || !text) return;
+  const old = wrap.querySelector('.ludo-bubble');
+  if (old) old.remove();
+  clearTimeout(Ludo.bubbleTimers[colorIdx]);
+  const isTop = (colorIdx === 3 || colorIdx === 0);
+  const b = document.createElement('div');
+  b.className = `ludo-bubble ${isTop ? 'is-top' : 'is-bot'}`;
+  b.textContent = String(text).slice(0, 60);
+  wrap.appendChild(b);
+  requestAnimationFrame(() => b.classList.add('show'));
+  Ludo.bubbleTimers[colorIdx] = setTimeout(() => {
+    b.classList.remove('show');
+    setTimeout(() => b.remove(), 320);
+  }, 3000);
+}
 async function ludoSendChat(text) {
   text = String(text || '').trim(); if (!text || !Ludo.state) return;
-  const p = Ludo.state.players[Ludo.mySeat] || { uid: S.uid, name: me().name || 'You', color: 0 };
-  const msg = { uid: S.uid, sender: p.name, color: LUDO_COLORS[p.color || 0], text: text.slice(0, 120), ts: Date.now() };
+  const p = Ludo.state.players[Ludo.mySeat] || { uid: S.uid, name: me().name || 'You', color: 2 };
+  const msg = { uid: S.uid, sender: p.name, color: LUDO_COLORS[p.color ?? 2], colorIdx: p.color ?? 2, text: text.slice(0, 120), ts: Date.now() };
+  ludoShowBubble(msg.colorIdx, msg.text);
+  $('#ludoChatPop')?.classList.add('hidden');
   if (Ludo.mode === 'online' && Ludo.roomId) {
     try { await setDoc(doc(collection(db, 'ludoGames', Ludo.roomId, 'messages')), msg); } catch (e) { onErr(e); }
   } else {
@@ -2947,14 +3004,14 @@ function ludoRenderCards(st) {
     const hit = present.get(ci);
     const col = LUDO_COLORS[ci];
     if (!hit) {
-      if (st.oneVsBot) return `<div class="lcard off" style="--c:${col}"></div>`;
-      return `<div class="lcard empty" style="--c:${col}"><div class="lc-av">${av({ name: '?' }, 32)}</div><div class="lc-info"><b>Waiting…</b><small>${LUDO_NAMES[ci]}</small></div></div>`;
+      if (st.oneVsBot) return `<div class="lcard-wrap" id="lcardWrap_${ci}"><div class="lcard off" style="--c:${col}"></div></div>`;
+      return `<div class="lcard-wrap" id="lcardWrap_${ci}"><div class="lcard empty" style="--c:${col}"><div class="lc-av">${av({ name: '?' }, 32)}</div><div class="lc-info"><b>Waiting…</b><small>${LUDO_NAMES[ci]}</small></div></div></div>`;
     }
     const { p, i } = hit;
     const u = S.users.get(p.uid) || { name: p.name, avatar: '' };
     const face = p.isBot ? { name: '🤖', avatar: '' } : { name: p.name, avatar: u.avatar || '' };
     const act = i === st.turn && !st.winner;
-    return `<div class="lcard ${act ? 'act' : ''}" style="--c:${col}"><div class="lc-av">${av(face, 32)}</div><div class="lc-info"><b>${esc(p.name)}</b><small>Lv ${Number(u.level) || 1} · 🪙 ${Number(u.coins) >= 0 && u.coins !== undefined ? Number(u.coins) : 1000}</small></div></div>`;
+    return `<div class="lcard-wrap" id="lcardWrap_${ci}"><div class="lcard ${act ? 'act' : ''}" style="--c:${col}"><div class="lc-av">${av(face, 32)}</div><div class="lc-info"><b>${esc(p.name)}</b><small>Lv ${Number(u.level) || 1} · 🪙 ${Number(u.coins) >= 0 && u.coins !== undefined ? Number(u.coins) : 1000}</small></div></div></div>`;
   };
   const top = `${card(3)}${card(0)}`, bot = `${card(2)}${card(1)}`;
   const tEl = $('#ludoCardsTop'), bEl = $('#ludoCardsBot');
@@ -3014,11 +3071,13 @@ function renderLudo() {
         <button id="ludoDice" class="ludo-dice-float" data-act="ludoRoll" title="Roll dice"></button>
       </div>
       <div id="ludoLastText" class="ludo-status-bar glass"></div>
-      <div class="ludo-chat glass">
+      <button id="ludoChatFab" class="ludo-chat-fab" data-act="ludoToggleChat" title="Chat">💬</button>
+      <div id="ludoChatPop" class="ludo-chat-pop glass hidden">
+        <div class="flex items-center justify-between"><b class="text-xs tx2">Quick Chat</b><button class="ib" style="width:26px;height:26px" data-act="ludoToggleChat">${I('x', 'w-4 h-4')}</button></div>
+        <div class="ludo-quick-grid">${LUDO_QUICK.map(q => `<button data-act="ludoQuick" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
         <div id="ludoMsgs" class="ludo-msgs"></div>
-        <div class="ludo-quick">${LUDO_QUICK.map(q => `<button data-act="ludoQuick" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
         <form id="ludoChatForm" class="flex gap-1.5">
-          <input id="ludoChatInp" class="inp" style="padding:7px 12px;font-size:13px;border-radius:999px" placeholder="Message players…" maxlength="120">
+          <input id="ludoChatInp" class="inp" style="padding:7px 12px;font-size:13px;border-radius:999px" placeholder="Type message…" maxlength="120">
           <button type="submit" class="ib btn-grad" style="width:36px;height:36px;border-radius:50%;color:#fff">${I('send', 'w-4 h-4')}</button>
         </form>
       </div>`;
@@ -3329,6 +3388,7 @@ const A = {
   ludoJoinRoom() { ludoJoinRoom($('#ludoCodeInp')?.value); },
   ludoRoll() { ludoRollDice(); },
   ludoMove(d) { ludoMoveToken(+d.ti); },
+  ludoToggleChat() { $('#ludoChatPop')?.classList.toggle('hidden'); },
   ludoQuick(d) { ludoSendChat(d.q); },
   ludoInvite() { ludoInviteModal(); },
   ludoToggleVoice() { ludoToggleVoice(); },
