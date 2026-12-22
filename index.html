@@ -98,7 +98,7 @@ input,textarea{font:inherit;color:inherit}
 .popmenu .mi{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:11px;text-align:left;font-size:14px}
 .popmenu .mi:hover{background:var(--glass2)}.popmenu .mi svg{width:18px;height:18px;color:var(--tx2)}
 .rxbar{display:flex;gap:2px;padding:4px 4px 6px}.rxbar button{font-size:22px;width:36px;height:36px;border-radius:50%;transition:.15s}.rxbar button:hover{background:var(--glass2);transform:scale(1.2)}
-.overlay{position:fixed;inset:0;z-index:92;background:rgba(2,2,10,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .15s}
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(2,2,10,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .15s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .modal{width:100%;max-width:440px;max-height:90dvh;overflow:auto;border-radius:26px;padding:20px;animation:pop .2s}
 .modal.wide{max-width:520px}
@@ -246,18 +246,58 @@ input,textarea{font:inherit;color:inherit}
 .ludo-dice.spin{animation:diceShake .38s ease-in-out infinite!important}
 /* ===== Ludo King look ===== */
 #ludoScreen{background-color:#0a1d5e!important;background-image:radial-gradient(ellipse at 50% -10%,rgba(96,165,250,.45),transparent 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 2l20 20-20 20L2 22z' fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.5'/%3E%3Ccircle cx='22' cy='22' r='2.2' fill='%23ffffff' fill-opacity='.11'/%3E%3C/svg%3E"),linear-gradient(180deg,#10307f 0%,#08174d 100%)!important}
-.ludo-cards{width:100%;max-width:430px;display:flex;justify-content:space-between;gap:8px;flex:none}
-.lcard{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:14px;background:rgba(6,16,60,.78);border:2px solid var(--c,#fff);color:#fff;transition:box-shadow .2s,transform .2s,border-color .2s}
+.ludo-stage{position:relative;width:100%;max-width:430px;flex:none;display:flex;flex-direction:column;gap:2px}
+.ludo-cards{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:92px;flex:none}
+.lcard{flex:none;width:88px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;border-radius:14px;background:rgba(6,16,60,.82);border:2px solid var(--c,#fff);color:#fff;transition:box-shadow .2s,transform .2s,border-color .2s;overflow:hidden}
 .lcard .lc-av{flex:none;border-radius:50%;padding:2px;background:var(--c,#fff);display:grid}
-.lcard .lc-info{min-width:0;display:flex;flex-direction:column;line-height:1.2}
-.lcard .lc-info b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lcard .lc-info small{font-size:10.5px;color:#fde68a;white-space:nowrap}
+.lcard b{font-size:11.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.lcard small{font-size:9.5px;color:#fde68a;white-space:nowrap;line-height:1.1}
 .lcard.act{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.5),0 0 22px #facc15,inset 0 0 12px rgba(250,204,21,.3);animation:lcGlow 1s ease-in-out infinite alternate;transform:scale(1.03)}
 @keyframes lcGlow{from{box-shadow:0 0 0 2px rgba(250,204,21,.35),0 0 12px #facc15,inset 0 0 8px rgba(250,204,21,.2)}to{box-shadow:0 0 0 3px rgba(250,204,21,.7),0 0 28px #fde047,inset 0 0 14px rgba(250,204,21,.4)}}
 .lcard.empty{opacity:.45}
 .lcard.off{visibility:hidden}
 .ludo-tok.movable .pin-in{animation:pinBob .55s ease-in-out infinite}
 @keyframes pinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.12px)}}
+.pin-pos.walk{transform:translate(var(--tx),var(--ty));animation:pinStep .15s linear}
+@keyframes pinStep{from{transform:translate(var(--fx),var(--fy))}to{transform:translate(var(--tx),var(--ty))}}
+.pin-in.hop{animation:pinHop .15s ease-out}
+@keyframes pinHop{0%{transform:translateY(0)}45%{transform:translateY(-.34px)}100%{transform:translateY(0)}}
+/* ===== 3D Ludo King dice ===== */
+.ldie-host{position:absolute;left:0;top:0;width:70px;height:70px;z-index:30;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;will-change:transform}
+.ldie-body{position:absolute;inset:0;perspective:460px}
+.ldie{position:absolute;inset:0;transform-style:preserve-3d}
+.ldie-face{position:absolute;inset:0;border-radius:12px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:11px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(145deg,#ffffff 0%,#f4f6fa 40%,#d5dbe6 100%);box-shadow:inset 0 0 0 1.5px rgba(148,163,184,.6),inset 4px 4px 9px rgba(255,255,255,.95),inset -5px -6px 11px rgba(100,116,139,.38)}
+.ldie-face::before{content:"";position:absolute;inset:3px 3px 45% 3px;border-radius:10px 10px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}
+.ldie-face.f1{transform:translateZ(35px)}
+.ldie-face.f6{transform:rotateY(180deg) translateZ(35px)}
+.ldie-face.f3{transform:rotateY(90deg) translateZ(35px)}
+.ldie-face.f4{transform:rotateY(-90deg) translateZ(35px)}
+.ldie-face.f2{transform:rotateX(90deg) translateZ(35px)}
+.ldie-face.f5{transform:rotateX(-90deg) translateZ(35px)}
+.pip{display:block;width:13px;height:13px;margin:auto;border-radius:50%;background:radial-gradient(circle at 34% 30%,#5b6070 0%,#15171f 45%,#000 100%);box-shadow:0 1.5px 2px rgba(0,0,0,.5),inset 0 -1px 1px rgba(255,255,255,.2)}
+.pip.red{background:radial-gradient(circle at 34% 30%,#ff8a8a 0%,#e11d1d 45%,#7f0a0a 100%);box-shadow:0 1.5px 2px rgba(120,0,0,.55),inset 0 -1px 1px rgba(255,255,255,.25)}
+.ldie-shadow{position:absolute;left:6px;right:6px;bottom:-15px;height:16px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 70%);filter:blur(2px);pointer-events:none}
+.ldie-ring{position:absolute;inset:-7px;border-radius:20px;border:3px solid #facc15;box-shadow:0 0 18px 4px rgba(250,204,21,.75),inset 0 0 12px rgba(250,204,21,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.ldie-host.ready .ldie-ring{opacity:1;animation:ldieRing 1s ease-in-out infinite}
+@keyframes ldieRing{0%,100%{transform:scale(1);box-shadow:0 0 12px 2px rgba(250,204,21,.6),inset 0 0 8px rgba(250,204,21,.35)}50%{transform:scale(1.08);box-shadow:0 0 26px 7px rgba(253,224,71,.95),inset 0 0 16px rgba(250,204,21,.6)}}
+.ldie-host.rolling .ldie-body{animation:ldieRoll .32s linear infinite;filter:blur(1.3px)}
+.ldie-host.rolling .ldie-shadow{animation:ldieShadow .32s linear infinite}
+@keyframes ldieRoll{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-3px,-14px) rotate(-6deg)}40%{transform:translate(3px,0) rotate(5deg)}60%{transform:translate(-2px,-10px) rotate(-4deg)}80%{transform:translate(2px,0) rotate(4deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes ldieShadow{0%,40%,100%{transform:scale(1);opacity:1}20%,60%{transform:scale(.7);opacity:.55}}
+.ldie-body.pop{animation:ldiePop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ldiePop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-18px) scale(1.18)}70%{transform:translateY(0) scale(.94)}100%{transform:translateY(0) scale(1)}}
+/* ===== stable board: fixed sizes, no layout shift, own GPU layer ===== */
+.ludo-body{overflow-anchor:none}
+.ludo-stage{isolation:isolate}
+.ludo-board-wrap{transform:translateZ(0);flex:none;aspect-ratio:1/1;height:auto}
+.ludo-cards{height:92px;min-height:92px;flex:none}
+.ludo-ctrl{height:56px;min-height:56px;overflow:hidden}
+.ludo-msgs{height:115px;min-height:115px;max-height:115px}
+#ludoLastText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ludoScreen .ludo-ctrl,#ludoScreen .ludo-chat,#ludoScreen .ludo-top,#ludoScreen .ludo-tscore{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,16,60,.72)}
+.pin-pos{transition:transform .15s linear;will-change:transform}
+.ludo-tok .ring-bg,.ludo-tok .tok-ring{display:none}
+.ludo-tok.movable .ring-bg,.ludo-tok.movable .tok-ring{display:inline}
 </style>
 <link rel="manifest" id="pwaManifest">
 <script>
@@ -281,30 +321,14 @@ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.ser
       <h1 class="text-3xl font-extrabold grad-text mt-3">BondhuAdda</h1>
       <p class="tx2 text-sm mt-1">Chat, call &amp; share with your friends</p>
     </div>
-    <div class="flex gap-1 p-1 rounded-2xl mb-5" style="background:var(--inp)">
-      <button class="tab on" id="tabLogin" data-act="authTab" data-t="login">Log in</button>
-      <button class="tab" id="tabSignup" data-act="authTab" data-t="signup">Sign up</button>
+    <div class="space-y-4">
+      <p class="text-center tx2 text-sm">Sign in with your real Google account to continue</p>
+      <button type="button" id="googleBtn" class="btn w-full" data-act="googleSignIn" style="padding:14px 16px;font-size:16px;font-weight:700;gap:12px;background:#fff;color:#1f2937;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.28)">
+        <svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.300 0 11.600-2.100 15.500-5.700l-7.500-5.800c-2.100 1.400-4.800 2.300-8 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
+        <span>Continue with Google</span>
+      </button>
+      <p id="authErr" class="text-sm text-red-400 min-h-[18px] text-center"></p>
     </div>
-    <form id="authForm" class="space-y-3" autocomplete="on">
-      <div id="signupOnly" class="hidden space-y-3">
-        <div class="flex items-center gap-4">
-          <label class="cursor-pointer relative" title="Choose avatar">
-            <div id="authAvatar" class="av" style="width:68px;height:68px;background:var(--inp);color:var(--tx2)"><i data-lucide="camera" class="w-6 h-6"></i></div>
-            <input type="file" id="authAvatarInput" accept="image/*" class="hidden">
-          </label>
-          <input id="fName" class="inp" placeholder="Nickname" maxlength="30">
-        </div>
-        <div>
-          <input id="fUsername" class="inp" placeholder="Username (e.g. @fayaz or @fayaz_123)" maxlength="26" autocomplete="off">
-          <div id="uSuggest" class="mt-1.5 flex flex-wrap gap-1 hidden"></div>
-        </div>
-      </div>
-      <input id="fEmail" type="email" class="inp" placeholder="Email address" autocomplete="email" required>
-      <input id="fPass" type="password" class="inp" placeholder="Password (min 6 characters)" autocomplete="current-password" required>
-      <p id="authErr" class="text-sm text-red-400 min-h-[18px]"></p>
-      <button type="submit" id="authBtn" class="btn btn-grad w-full">Log in</button>
-      <button type="button" class="w-full text-sm tx2 hover:underline" data-act="forgot">Forgot password?</button>
-    </form>
   </div>
 </div>
 
@@ -428,12 +452,12 @@ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.ser
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, getDocs, collection, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, arrayUnion, arrayRemove, increment, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCsCtJvG3EA8Xlu_6TuXeJM5nrx5-1wxH8",
-  authDomain: "firebaseapp.com",
+  authDomain: "whatschat-88c0e.firebaseapp.com",
   projectId: "whatschat-88c0e",
   storageBucket: "whatschat-88c0e.firebasestorage.app",
   messagingSenderId: "396162192943",
@@ -441,7 +465,7 @@ const firebaseConfig = {
   measurementId: "G-Z3QYFK1H66"
 };
 const fbApp = initializeApp(firebaseConfig);
-const auth = initializeAuth(fbApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
+const auth = initializeAuth(fbApp, { persistence: [indexedDBLocalPersistence, browserLocalPersistence], popupRedirectResolver: browserPopupRedirectResolver });
 const db = getFirestore(fbApp);
 
 /* ============ helpers ============ */
@@ -454,7 +478,7 @@ const grads = [['#22d3ee', '#6366f1'], ['#a78bfa', '#ec4899'], ['#34d399', '#06b
 const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 function av(o, size = 44, extra = '') {
   const name = o?.name || '?';
-  if (o?.avatar) return `<img src="${o.avatar}" class="av ${extra}" style="width:${size}px;height:${size}px" alt="">`;
+  if (o?.avatar) return `<img src="${o.avatar}" class="av ${extra}" style="width:${size}px;height:${size}px" alt="" referrerpolicy="no-referrer">`;
   const g = grads[hash(name) % grads.length];
   return `<div class="av ${extra}" style="width:${size}px;height:${size}px;background:linear-gradient(135deg,${g[0]},${g[1]});font-size:${Math.round(size * .42)}px">${esc((name.trim()[0] || '?').toUpperCase())}</div>`;
 }
@@ -604,42 +628,28 @@ function placeMenu(el, x, y) {
 /* ============ AUTH ============ */
 let authMode = 'login', signupAvatar = '';
 $('#splashLogo').innerHTML = logoSVG(88); $('#authLogo').innerHTML = logoSVG(72); $('#railLogo').innerHTML = logoSVG(42); $('#panelLogo').innerHTML = logoSVG(34); $('#emptyLogo').innerHTML = logoSVG(96);
-const authErrMap = { 'auth/invalid-credential': 'Wrong email or password.', 'auth/user-not-found': 'No account found with this email.', 'auth/wrong-password': 'Wrong password.', 'auth/email-already-in-use': 'This email is already registered — please log in.', 'auth/weak-password': 'Password must be at least 6 characters.', 'auth/invalid-email': 'Please enter a valid email address.', 'auth/network-request-failed': 'Network error. Check your connection.', 'auth/operation-not-allowed': 'Enable Email/Password sign-in in Firebase Console → Authentication → Sign-in method.', 'auth/too-many-requests': 'Too many attempts. Try again later.' };
-$('#authAvatarInput').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try { signupAvatar = await compressImage(f, 160, .8, 40000); $('#authAvatar').outerHTML = `<img id="authAvatar" src="${signupAvatar}" class="av" style="width:68px;height:68px">`; } catch (err) { toast('Could not read that image'); }
-});
-$('#authForm').addEventListener('submit', async e => {
-  e.preventDefault(); const email = $('#fEmail').value.trim(), pass = $('#fPass').value, btn = $('#authBtn'); $('#authErr').textContent = '';
-  btn.disabled = true; btn.style.opacity = .7;
+const authErrMap = { 'auth/network-request-failed': 'Network error. Check your connection.', 'auth/operation-not-allowed': 'Enable Google sign-in in Firebase Console → Authentication → Sign-in method.', 'auth/unauthorized-domain': 'This domain is not authorized. Add it in Firebase Console → Authentication → Settings → Authorized domains.', 'auth/popup-blocked': 'Popup was blocked by the browser. Allow popups for this site and try again.', 'auth/too-many-requests': 'Too many attempts. Try again later.', 'auth/account-exists-with-different-credential': 'This email is already registered with another sign-in method.' };
+async function doGoogleSignIn() {
+  const btn = $('#googleBtn'), err = $('#authErr'); if (err) err.textContent = '';
+  if (btn) { btn.disabled = true; btn.style.opacity = .7; }
   try {
-    if (authMode === 'signup') {
-      const name = $('#fName').value.trim(); if (!name) throw { message: 'Please enter a nickname.' }; if (await nickTaken(name)) throw { message: 'That nickname is already taken — pick another.' };
-      const rawU = $('#fUsername').value.trim();
-      const uname = cleanUsername(rawU);
-      const sugBox = $('#uSuggest');
-      if (sugBox) { sugBox.innerHTML = ''; sugBox.classList.add('hidden'); }
-      if (!uname || uname.length < 3) throw { message: 'Enter a username (min 3 characters, letters/numbers/_).' };
-      if (await usernameTaken(uname)) {
-        const sugs = await suggestUsernames(uname);
-        if (sugBox && sugs.length) {
-          sugBox.innerHTML = `<span class="text-xs tx2 w-full">Try one of these:</span>` + sugs.map(x => `<button type="button" class="usug" data-act="pickUserSug" data-u="${x}">@${x}</button>`).join('');
-          sugBox.classList.remove('hidden');
-        }
-        throw { message: 'Already taken' };
-      }
-      S.signingUp = true;
-      const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      await updateProfile(cred.user, { displayName: name });
-      await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, name, nick: name.toLowerCase(), username: uname, email: email.toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: signupAvatar || '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' }, { merge: true });
-      S.signingUp = false; boot(cred.user);
-    } else await signInWithEmailAndPassword(auth, email, pass);
-  } catch (err) { S.signingUp = false; $('#authErr').textContent = authErrMap[err.code] || err.message || 'Something went wrong.'; }
-  btn.disabled = false; btn.style.opacity = 1;
-});
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    await signInWithPopup(auth, provider); // real Google account only — onAuthStateChanged boots the app
+  } catch (e) {
+    if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request' && err) err.textContent = authErrMap[e.code] || e.message || 'Google sign-in failed.';
+  }
+  if (btn) { btn.disabled = false; btn.style.opacity = 1; }
+}
+function showLoginOnly() {
+  try { if (Ludo.open) closeLudoScreen(); } catch (e) {}
+  $('#splash')?.classList.add('hidden'); $('#auth').classList.remove('hidden'); $('#app').classList.remove('on');
+}
 onAuthStateChanged(auth, user => {
-  if (S.signingUp) return;
-  if (user) boot(user); else { $('#splash')?.classList.add('hidden'); $('#auth').classList.remove('hidden'); $('#app').classList.remove('on'); }
+  const isGoogle = !!user && (user.providerData || []).some(p => p.providerId === 'google.com');
+  if (user && isGoogle) { boot(user); return; }
+  if (user && !isGoogle) signOut(auth).catch(() => {}); // any non-Google (typed email) session is rejected
+  showLoginOnly(); // not logged in → ONLY the login screen (no Chats / Ludo / Calls)
 });
 
 /* ============ BOOT ============ */
@@ -648,14 +658,17 @@ async function boot(user) {
   S.user = user; S.uid = user.uid;
   try {
     const ref = doc(db, 'users', user.uid), snap = await getDoc(ref);
+    const gName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
+    const gPhoto = user.photoURL || '';
     if (!snap.exists()) {
-      const nm = user.displayName || (user.email ? user.email.split('@')[0] : 'Guest');
-      const autoU = (cleanUsername(nm) || 'user').slice(0, 14) + Math.floor(100 + Math.random() * 8999);
-      await setDoc(ref, { uid: user.uid, name: nm, username: autoU, email: (user.email || '').toLowerCase(), bio: 'Hey there! I am using BondhuAdda', avatar: '', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' });
+      const autoU = (cleanUsername(gName) || 'user').slice(0, 14) + Math.floor(100 + Math.random() * 8999);
+      await setDoc(ref, { uid: user.uid, name: gName, displayName: gName, nick: gName.toLowerCase(), username: autoU, email: (user.email || '').toLowerCase(), photoURL: gPhoto, avatar: gPhoto, bio: 'Hey there! I am using BondhuAdda', createdAt: Date.now(), isOnline: true, lastSeen: Date.now(), peerId: '' });
     } else {
-      const d = snap.data(), upd = { isOnline: true, lastSeen: Date.now() };
+      const d = snap.data(), upd = { uid: user.uid, email: (user.email || '').toLowerCase(), displayName: gName, photoURL: gPhoto, isOnline: true, lastSeen: Date.now() };
+      if (!d.name) { upd.name = gName; upd.nick = gName.toLowerCase(); }
+      if (!d.avatar || /^https?:/.test(d.avatar)) upd.avatar = gPhoto || d.avatar || '';
       if (!d.username) {
-        const base = (cleanUsername(d.name || user.displayName || 'user') || 'user').slice(0, 14);
+        const base = (cleanUsername(d.name || gName) || 'user').slice(0, 14);
         upd.username = base + Math.floor(100 + Math.random() * 8999);
       }
       await updateDoc(ref, upd);
@@ -725,6 +738,7 @@ function expirySweep() {
 async function doLogout() {
   try { await updateDoc(doc(db, 'users', S.uid), { isOnline: false, lastSeen: Date.now() }); } catch (e) {}
   S.unsubs.forEach(u => u()); S.unsubs = []; clearInterval(S.hb); clearInterval(S.tick); clearInterval(S.exp);
+  try { if (Ludo.open) closeLudoScreen(); } catch (e) {}
   closeChat(); if (S.call) cleanupCall(); if (S.gcall) cleanupGroupCall(); try { S.peer?.destroy(); } catch (e) {}
   S.peer = null; S.peerId = null; S.users.clear(); S.chats.clear(); S.starred.clear(); S.stories = []; S.calls = []; S.booted = false; S.uid = null; S.unlocked.clear();
   await signOut(auth); $('#overlays').innerHTML = '';
@@ -2194,10 +2208,12 @@ function ludoLeave() {
   if (Ludo.msgUnsub) { Ludo.msgUnsub(); Ludo.msgUnsub = null; }
   ludoStopVoice();
   Ludo.roomId = null; Ludo.mode = null; Ludo.state = null; Ludo.msgs = []; Ludo.mySeat = -1; Ludo.winnerShown = false;
+  Ludo.shown = null; Ludo.walking = false; Ludo.walkSeq = (Ludo.walkSeq || 0) + 1; Ludo.seenSeq = undefined; Ludo.rolling = false; Ludo.remoteRolling = false;
   $('#ludoVoiceBtn')?.classList.add('hidden');
   $('#ludoInviteBtn')?.classList.add('hidden');
 }
 function openLudoScreen() {
+  if (!S.uid || !auth.currentUser) { showLoginOnly(); return; }
   Ludo.open = true;
   $('#ludoScreen').classList.add('on');
   renderLudo();
@@ -2205,7 +2221,6 @@ function openLudoScreen() {
 function closeLudoScreen() {
   Ludo.open = false;
   ludoLeave();
-  $$('.ludo-inv-ov').forEach(x => x.close());
   $('#ludoScreen').classList.remove('on');
 }
 function ludoStartBotGame(count) {
@@ -2325,7 +2340,7 @@ function ludoSubscribeRoom(code) {
     if (idx >= 0) Ludo.mySeat = idx;
     if (Ludo.voiceOn) ludoSyncVoicePeers();
     renderLudo();
-    if (Ludo.state.winner && !Ludo.winnerShown) { Ludo.winnerShown = true; ludoShowWinner(Ludo.state.winner); }
+    if (Ludo.state.winner && !Ludo.winnerShown) { Ludo.winnerShown = true; ludoShowWinnerLater(Ludo.state.winner); }
   }, onErr);
   Ludo.msgUnsub = onSnapshot(query(collection(db, 'ludoGames', code, 'messages'), orderBy('ts'), limitToLast(60)), snap => {
     Ludo.msgs = snap.docs.map(d => d.data());
@@ -2338,38 +2353,169 @@ async function ludoCommitState(next) {
   } else {
     Ludo.state = { ...Ludo.state, ...next };
     renderLudo();
-    if (Ludo.state.winner && !Ludo.winnerShown) { Ludo.winnerShown = true; ludoShowWinner(Ludo.state.winner); return; }
+    if (Ludo.state.winner && !Ludo.winnerShown) { Ludo.winnerShown = true; ludoShowWinnerLater(Ludo.state.winner); return; }
     ludoMaybeBotPlay();
   }
 }
+const LUDO_DIE_FACE = { 1: [0, 0], 2: [-90, 0], 3: [0, -90], 4: [0, 90], 5: [90, 0], 6: [0, 180] };
+function ludoRand(n) { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } }
+function ludoDieFacesHTML() {
+  const pos = { 1: [[2,2]], 2: [[1,1],[3,3]], 3: [[1,1],[2,2],[3,3]], 4: [[1,1],[1,3],[3,1],[3,3]], 5: [[1,1],[1,3],[2,2],[3,1],[3,3]], 6: [[1,1],[2,1],[3,1],[1,3],[2,3],[3,3]] };
+  return [1,2,3,4,5,6].map(n => `<div class="ldie-face f${n}">${pos[n].map(([r,c]) => `<span class="pip${n === 6 ? ' red' : ''}" style="grid-area:${r}/${c}"></span>`).join('')}</div>`).join('');
+}
+function ludoSetDie(n) {
+  const cube = $('#ludoDice .ldie'); if (!cube) return;
+  const [rx, ry] = LUDO_DIE_FACE[n] || [0, 0];
+  cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  cube.dataset.rx = rx; cube.dataset.ry = ry; cube.dataset.face = String(n);
+}
+// shake + spin + fast face change ~800ms, then slow stop with a bounce
+function ludoAnimateDice(val, total = 1300) {
+  return new Promise(resolve => {
+    const host = $('#ludoDice'), cube = host?.querySelector('.ldie'), body = host?.querySelector('.ldie-body');
+    if (!host || !cube || !cube.animate) { ludoSetDie(val); return resolve(); }
+    const [fx, fy] = LUDO_DIE_FACE[val] || [0, 0];
+    const sx = +cube.dataset.rx || 0, sy = +cube.dataset.ry || 0;
+    const kx = 360 * (2 + ludoRand(2)), ky = 360 * (2 + ludoRand(3));
+    host.classList.add('rolling');
+    setTimeout(() => host.classList.remove('rolling'), Math.min(800, total * .62));
+    const anim = cube.animate([
+      { transform: `rotateX(${sx}deg) rotateY(${sy}deg) rotateZ(0deg)` },
+      { transform: `rotateX(${fx + kx}deg) rotateY(${fy + ky}deg) rotateZ(360deg)` }
+    ], { duration: total, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'forwards' });
+    anim.onfinish = () => {
+      ludoSetDie(val);
+      try { anim.cancel(); } catch (e) {}
+      host.classList.remove('rolling');
+      if (body) { body.classList.remove('pop'); void body.offsetWidth; body.classList.add('pop'); setTimeout(() => body.classList.remove('pop'), 520); }
+      resolve();
+    };
+  });
+}
+// dice flies / slides to the current player's corner box
+function ludoPlaceDice(st, instant) {
+  const stage = $('#ludoStage'), host = $('#ludoDice'); if (!stage || !host || !st) return;
+  const cur = st.players[st.turn] || st.players[0]; if (!cur) return;
+  const card = stage.querySelector(`.lcard[data-ci="${cur.color}"]`); if (!card) return;
+  const left = cur.color === 3 || cur.color === 2; // Blue (TL) & Yellow (BL) boxes are on the left
+  const x = left ? card.offsetLeft + card.offsetWidth + 10 : card.offsetLeft - 10 - 70;
+  const y = card.offsetTop + (card.offsetHeight - 70) / 2;
+  const prev = host._pos; host._pos = { x, y };
+  host.style.transform = `translate(${x}px,${y}px)`;
+  if (prev && !instant && (prev.x !== x || prev.y !== y) && host.animate) {
+    host.animate([
+      { transform: `translate(${prev.x}px,${prev.y}px) scale(1)` },
+      { transform: `translate(${(prev.x + x) / 2}px,${(prev.y + y) / 2 - 30}px) scale(1.25)`, offset: .5 },
+      { transform: `translate(${x}px,${y}px) scale(1)` }
+    ], { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)' });
+  }
+}
+addEventListener('resize', () => { try { if (Ludo.open && Ludo.state) ludoPlaceDice(Ludo.state, true); } catch (e) {} });
+
+// ---- fair dice: 16.6% each; start boost (first 2 turns, no token out); 30% cut-assist ----
+function ludoCutPossible(st, mover, n) {
+  const p = st.players[mover], isTeam = st.gameMode === 'team';
+  for (let ti = 0; ti < 4; ti++) {
+    const pos = st.tokens[mover][ti];
+    if (pos < 0 || pos + n > 50) continue;
+    const g = ludoGlobalPos(p.color, pos + n);
+    if (g < 0 || LUDO_SAFE_GLOBAL.has(g)) continue;
+    for (let o = 0; o < st.players.length; o++) {
+      if (o === mover) continue;
+      if (isTeam && ludoTeamOf(st.players[o].color) === ludoTeamOf(p.color)) continue;
+      if (st.tokens[o].some(op => ludoGlobalPos(st.players[o].color, op) === g)) return true;
+    }
+  }
+  return false;
+}
+function ludoPickDice(st, seat) {
+  const mover = ludoActiveMover(st, seat), p = st.players[mover];
+  if (!p) return 1 + ludoRand(6);
+  const toks = st.tokens[mover] || [];
+  if (toks.every(x => x === -1) && (st['rb_' + LUDO_KEYS[p.color]] || 0) < 2) return ludoRand(100) < 30 ? 6 : 1 + ludoRand(5);
+  const cuts = [];
+  for (let n = 1; n <= 6; n++) if (ludoCutPossible(st, mover, n)) cuts.push(n);
+  if (cuts.length && ludoRand(100) < 30) return cuts[ludoRand(cuts.length)];
+  return 1 + ludoRand(6);
+}
+// 6 rule: 1st & 2nd six = roll again, 3rd six in a row cancels the whole turn
+function ludoResolveRoll(st, val) {
+  const p = st.players[st.turn];
+  const mover = ludoActiveMover(st, st.turn), mp = st.players[mover], helping = mover !== st.turn;
+  const sixes = val === 6 ? (st.sixes || 0) + 1 : 0;
+  const patch = { dice: val, rollSeq: (st.rollSeq || 0) + 1 };
+  const rbk = 'rb_' + LUDO_KEYS[mp.color];
+  if ((st.tokens[mover] || []).every(x => x === -1) && (st[rbk] || 0) < 2) patch[rbk] = (st[rbk] || 0) + 1;
+  if (sixes >= 3) {
+    Object.assign(patch, { rolled: false, turn: ludoNextTurn(st, st.turn), sixes: 0, lastText: `${p.name}: 3 bar 6! Pala Batil` });
+    return { patch, movable: [], cancelled: true };
+  }
+  const movable = ludoMovableTokens({ ...st, dice: val }, mover, val);
+  if (!movable.length) {
+    Object.assign(patch, { rolled: false, turn: val === 6 ? st.turn : ludoNextTurn(st, st.turn), sixes: val === 6 ? sixes : 0, lastText: `${p.name} rolled ${val} — no move` });
+  } else {
+    Object.assign(patch, { rolled: true, sixes, lastText: `${p.name} rolled ${val}${helping ? ` — help ${mp.name}!` : (p.isBot ? '' : ' — tap a glowing token')}` });
+  }
+  return { patch, movable, cancelled: false };
+}
 function ludoRollDice() {
   const st = Ludo.state;
-  if (!st || st.winner || st.rolled || Ludo.rolling) return;
+  if (!st || st.winner || st.rolled || Ludo.rolling || Ludo.walking) return;
   if (st.status === 'waiting' && (st.players || []).length < 2) return toast('Wait for at least 2 players to join');
   if (st.turn !== Ludo.mySeat) return toast('Not your turn');
   Ludo.rolling = true; Snd.dice();
-  const diceEl = $('#ludoDice'); diceEl?.classList.add('spin');
-  setTimeout(async () => {
+  $('#ludoDice')?.classList.remove('ready');
+  const val = ludoPickDice(st, st.turn);
+  ludoAnimateDice(val).then(async () => {
     Ludo.rolling = false;
-    const val = 1 + Math.floor(Math.random() * 6);
-    diceEl?.classList.remove('spin');
-    const p = st.players[st.turn];
-    const mover = ludoActiveMover(st, st.turn);
-    const helping = mover !== st.turn;
-    const mov = ludoMovableTokens({ ...st, dice: val }, mover, val);
-    if (!mov.length) {
-      const nextT = val === 6 ? st.turn : ludoNextTurn(st, st.turn);
-      await ludoCommitState({ dice: val, rolled: false, turn: nextT, lastText: `${p.name} rolled ${val} — no move` });
-    } else if (mov.length === 1 && Ludo.mode === 'bot' && p.isBot) {
-      await ludoCommitState({ dice: val, rolled: true, lastText: `${p.name} rolled ${val}` });
-    } else {
-      await ludoCommitState({ dice: val, rolled: true, lastText: `${p.name} rolled ${val}${helping ? ` — help ${st.players[mover].name}!` : ' — tap a token'}` });
-    }
-  }, 420);
+    const cur = Ludo.state; if (!cur || cur.winner) return;
+    const r = ludoResolveRoll(cur, val);
+    Ludo.localRollSeq = r.patch.rollSeq;
+    await ludoCommitState(r.patch);
+  });
 }
+// ---- smooth token walk: one cell at a time, 150ms per step, small hop ----
+function ludoSyncTokens(st) {
+  if (!ludoEnsureTokens(st)) return;
+  const copy = () => (st.tokens || []).map(a => [...a]);
+  if (!Ludo.shown || Ludo.shown.length !== (st.tokens || []).length) { Ludo.shown = copy(); ludoPlaceAll(st, Ludo.shown, 0); return; }
+  if (Ludo.walking) return;
+  let walker = null, fwd = 0;
+  (st.tokens || []).forEach((arr, pi) => arr.forEach((b, ti) => {
+    const a = Ludo.shown[pi]?.[ti];
+    if (a === b || a === undefined) return;
+    if (b > a && (a === -1 ? b === 0 : b - a <= 6)) { fwd++; walker = { pi, ti, from: a, to: b }; }
+  }));
+  if (fwd === 1 && walker) { ludoWalk(walker); return; }
+  Ludo.shown = copy(); ludoPlaceAll(st, Ludo.shown, 350);
+}
+async function ludoWalk(w) {
+  const wid = (Ludo.walkSeq = (Ludo.walkSeq || 0) + 1);
+  Ludo.walking = true;
+  const el = document.getElementById(`tk_${w.pi}_${w.ti}`), layer = $('#ludoTokensLayer');
+  if (el && layer && layer.lastElementChild !== el) layer.appendChild(el); // walking token drawn on top (only this token is touched)
+  for (let pos = w.from + 1; pos <= w.to; pos++) {
+    const st = Ludo.state; if (!st || wid !== Ludo.walkSeq) return;
+    const color = st.players[w.pi]?.color;
+    const [x, y] = ludoTokenXY(color, w.ti, pos);
+    Ludo.shown[w.pi][w.ti] = pos;
+    if (el) {
+      ludoSetTok(el, x, y, 150);
+      try { el.querySelector('.pin-in')?.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-.34px)' }, { transform: 'translateY(0)' }], { duration: 150, easing: 'ease-out' }); } catch (e) {}
+    }
+    try { Snd.step(); } catch (e) {}
+    await new Promise(r => setTimeout(r, 150));
+  }
+  if (wid !== Ludo.walkSeq) return;
+  Ludo.walking = false;
+  const st = Ludo.state; if (!st) return;
+  Ludo.shown = st.tokens.map(a => [...a]);
+  ludoPlaceAll(st, Ludo.shown, 350);
+}
+function ludoShowWinnerLater(w) { const go = () => { if (Ludo.walking) return setTimeout(go, 200); ludoShowWinner(w); }; go(); }
 async function ludoMoveToken(tokIdx) {
   const st = Ludo.state;
-  if (!st || st.winner || !st.rolled || Ludo.rolling) return;
+  if (!st || st.winner || !st.rolled || Ludo.rolling || Ludo.walking) return;
   const turnIdx = st.turn;
   const moverIdx = ludoActiveMover(st, turnIdx);
   if (turnIdx !== Ludo.mySeat && !(Ludo.mode === 'bot' && st.players[turnIdx]?.isBot)) return;
@@ -2382,6 +2528,7 @@ async function ludoMoveToken(tokIdx) {
   const oldPos = tokens[moverIdx][tokIdx];
   const newPos = oldPos === -1 ? 0 : oldPos + st.dice;
   tokens[moverIdx][tokIdx] = newPos;
+  const walkMs = Math.max(1, newPos - oldPos) * 150 + 80;
 
   let cutText = '';
   let gotCut = false;
@@ -2394,7 +2541,7 @@ async function ludoMoveToken(tokIdx) {
         if (ludoGlobalPos(st.players[o].color, tokens[o][t]) === gPos) {
           tokens[o][t] = -1;
           gotCut = true;
-          cutText = ` · Cut ${st.players[o].name}! 😡`; Snd.boom(); ludoShowFX('💥 BOOM!', '#ef4444');
+          cutText = ` · Guti Katse! 🔥 (${st.players[o].name} back home)`; setTimeout(() => { Snd.boom(); ludoShowFX('Guti Katse! 🔥', '#ef4444', 34); }, walkMs);
           if (Ludo.mode === 'bot') {
             Ludo.msgs.push({ sender: st.players[o].name, text: '😡 কাটা খাইছো', color: LUDO_COLORS[st.players[o].color], uid: st.players[o].uid, ts: Date.now() });
           }
@@ -2403,7 +2550,7 @@ async function ludoMoveToken(tokIdx) {
     }
   }
   const reachedHome = newPos === 56;
-  if (reachedHome) { Snd.sparkle(); ludoShowFX('✨ HOME!', '#facc15'); } else if (!gotCut) Snd.step();
+  if (reachedHome) setTimeout(() => { Snd.sparkle(); ludoShowFX('✨ HOME!', '#facc15'); }, walkMs);
   const myTeam = ludoTeamOf(p.color);
   const won = isTeam
     ? ludoTeamScore({ ...st, tokens }, myTeam) === 8
@@ -2414,57 +2561,59 @@ async function ludoMoveToken(tokIdx) {
     ? (isTeam ? `🏆 Team ${ludoTeamLabel(myTeam)} WINS!` : `🏆 ${p.name} WINS!`)
     : `${turnP.name} moved${moverIdx !== turnIdx ? ` (${p.name})` : ''}${cutText}${reachedHome ? ' · Home! 🏠' : ''}${extra ? ' · Extra turn!' : ''}`;
   await ludoCommitState({
-    tokens, rolled: false, turn: nextTurn,
+    tokens, rolled: false, turn: nextTurn, sixes: nextTurn === turnIdx ? (st.sixes || 0) : 0,
     status: won ? 'finished' : st.status,
     winner: won ? (isTeam ? { team: myTeam, name: `Team ${ludoTeamLabel(myTeam)}`, color: myTeam === 'A' ? 0 : 3 } : { uid: p.uid, name: p.name, color: p.color }) : null,
     lastText: msg
   });
 }
 function ludoMaybeBotPlay() {
-  const st = Ludo.state;
-  if (Ludo.mode !== 'bot' || !st || st.winner) return;
-  const p = st.players[st.turn];
-  if (!p?.isBot) return;
+  const st0 = Ludo.state;
+  if (Ludo.mode !== 'bot' || !st0 || st0.winner) return;
+  if (!st0.players[st0.turn]?.isBot) return;
   clearTimeout(Ludo.botTimer);
-  Ludo.botTimer = setTimeout(() => {
-    if (!Ludo.state || Ludo.state.winner) return;
-    if (!Ludo.state.rolled) {
-      const val = 1 + Math.floor(Math.random() * 6);
-      const mover = ludoActiveMover(Ludo.state, Ludo.state.turn);
-      const mp = Ludo.state.players[mover];
-      const mov = ludoMovableTokens({ ...Ludo.state, dice: val }, mover, val);
-      if (!mov.length) {
-        const nextT = val === 6 ? Ludo.state.turn : ludoNextTurn(Ludo.state, Ludo.state.turn);
-        ludoCommitState({ dice: val, rolled: false, turn: nextT, lastText: `${p.name} rolled ${val} — no move` });
-      } else {
-        Ludo.state = { ...Ludo.state, dice: val, rolled: true, lastText: `${p.name} rolled ${val}` };
-        renderLudo();
-        let best = mov[0], bestScore = -999;
-        for (const ti of mov) {
-          const cur = Ludo.state.tokens[mover][ti];
-          const nx = cur === -1 ? 0 : cur + val;
-          let score = nx;
-          if (nx === 56) score += 200;
-          if (cur === -1) score += 80;
-          const gp = ludoGlobalPos(mp.color, nx);
-          if (gp >= 0 && LUDO_SAFE_GLOBAL.has(gp)) score += 35;
-          if (gp >= 0 && !LUDO_SAFE_GLOBAL.has(gp)) {
-            for (let o = 0; o < Ludo.state.players.length; o++) {
-              if (o === mover) continue;
-              if (Ludo.state.gameMode === 'team' && ludoTeamOf(Ludo.state.players[o].color) === ludoTeamOf(mp.color)) continue;
-              if (Ludo.state.tokens[o].some(op => ludoGlobalPos(Ludo.state.players[o].color, op) === gp)) score += 160;
-            }
-          }
-          if (score > bestScore) { bestScore = score; best = ti; }
+  const tick = async () => {
+    const cur = Ludo.state;
+    if (Ludo.mode !== 'bot' || !cur || cur.winner) return;
+    const p = cur.players[cur.turn]; if (!p?.isBot || cur.rolled) return;
+    if (Ludo.walking || Ludo.rolling) { Ludo.botTimer = setTimeout(tick, 150); return; }
+    Ludo.state = { ...cur, lastText: 'Bot er pala...' }; renderLudo();
+    Ludo.rolling = true; Snd.dice();
+    const val = ludoPickDice(cur, cur.turn);
+    await ludoAnimateDice(val);
+    Ludo.rolling = false;
+    const base = Ludo.state;
+    if (Ludo.mode !== 'bot' || !base || base.winner) return;
+    const r = ludoResolveRoll(base, val);
+    Ludo.localRollSeq = r.patch.rollSeq;
+    if (!r.movable.length) { await ludoCommitState(r.patch); return; }
+    Ludo.state = { ...base, ...r.patch }; renderLudo();
+    const st = Ludo.state, mover = ludoActiveMover(st, st.turn), mp = st.players[mover];
+    let best = r.movable[0], bestScore = -999;
+    for (const ti of r.movable) {
+      const c0 = st.tokens[mover][ti];
+      const nx = c0 === -1 ? 0 : c0 + val;
+      let score = nx;
+      if (nx === 56) score += 200;
+      if (c0 === -1) score += 80;
+      const gp = ludoGlobalPos(mp.color, nx);
+      if (gp >= 0 && LUDO_SAFE_GLOBAL.has(gp)) score += 35;
+      if (gp >= 0 && !LUDO_SAFE_GLOBAL.has(gp)) {
+        for (let o = 0; o < st.players.length; o++) {
+          if (o === mover) continue;
+          if (st.gameMode === 'team' && ludoTeamOf(st.players[o].color) === ludoTeamOf(mp.color)) continue;
+          if (st.tokens[o].some(op => ludoGlobalPos(st.players[o].color, op) === gp)) score += 160;
         }
-        Ludo.botTimer = setTimeout(() => ludoMoveToken(best), 500);
       }
+      if (score > bestScore) { bestScore = score; best = ti; }
     }
-  }, st.oneVsBot ? 1000 : 650);
+    Ludo.botTimer = setTimeout(() => ludoMoveToken(best), 500);
+  };
+  Ludo.botTimer = setTimeout(tick, 1000); // bot auto-rolls 1 second after its turn starts
 }
-function ludoShowFX(text, color = '#fff') {
+function ludoShowFX(text, color = '#fff', size = 48) {
   const wrap = $('.ludo-board-wrap'); if (!wrap) return;
-  const el = document.createElement('div'); el.className = 'ludo-fx'; el.style.color = color; el.textContent = text;
+  const el = document.createElement('div'); el.className = 'ludo-fx'; el.style.color = color; el.style.fontSize = size + 'px'; el.style.textAlign = 'center'; el.style.padding = '0 10px'; el.textContent = text;
   wrap.appendChild(el); setTimeout(() => el.remove(), 950);
 }
 function ludoConfetti() {
@@ -2510,23 +2659,18 @@ function ludoRenderMsgs() {
   box.scrollTop = box.scrollHeight;
 }
 function ludoInviteModal() {
-  const roomCode = String(Ludo.roomId || Ludo.state?.code || Ludo.state?.roomCode || '').trim();
-  if (!roomCode) return toast('Create or join an online room first');
+  if (!Ludo.roomId) return toast('Create or join an online room first');
   const fr = [...friendIds()].map(id => S.users.get(id)).filter(Boolean);
   const o = modal(`<div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold">Invite Friend to Ludo</h3><button class="ib" data-act="closeModal">${I('x')}</button></div>
-    <div class="glass2 rounded-2xl p-3 text-center mb-3"><div class="text-xs tx2">Room Code</div><div class="text-2xl font-extrabold tracking-widest grad-text">${esc(roomCode)}</div></div>
-    ${fr.length ? `<div style="max-height:40dvh;overflow:auto">${fr.map(u => `<div class="row" style="margin:0" data-inv="${u.uid}" data-name="${esc(u.name || 'Friend')}"><div class="avw">${av(u, 40)}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(u.name)}</b></div><span class="btn btn-grad" style="padding:6px 12px;font-size:12px">Invite</span></div>`).join('')}</div>` : '<p class="tx2 text-sm text-center py-4">No friends yet to invite.</p>'}`);
-  o.classList.add('ludo-inv-ov');
+    <div class="glass2 rounded-2xl p-3 text-center mb-3"><div class="text-xs tx2">Room Code</div><div class="text-2xl font-extrabold tracking-widest grad-text">${esc(Ludo.roomId)}</div></div>
+    ${fr.length ? `<div style="max-height:40dvh;overflow:auto">${fr.map(u => `<div class="row" style="margin:0" data-inv="${u.uid}"><div class="avw">${av(u, 40)}</div><div class="flex-1 min-w-0"><b class="trunc block">${esc(u.name)}</b></div><span class="btn btn-grad" style="padding:6px 12px;font-size:12px">Invite</span></div>`).join('')}</div>` : '<p class="tx2 text-sm text-center py-4">No friends yet to invite.</p>'}`);
   o.addEventListener('click', async e => {
     const r = e.target.closest('[data-inv]'); if (!r) return;
-    const uid = r.dataset.inv;
-    const name = r.dataset.name || S.users.get(uid)?.name || 'Friend';
-    if (!roomCode) return toast('Room code unavailable');
-    o.close();
+    const uid = r.dataset.inv; o.close();
     const cid = directId(S.uid, uid);
     if (S.chats.has(cid)) {
-      await sendMessage(cid, { type: 'text', text: `🎲 Come play Ludo on BondhuAdda! Room Code: ${roomCode} - Open Ludo > Join Room > Enter this code` });
-      toast(`Invite sent to ${name}`);
+      await sendMessage(cid, { type: 'text', text: `🎲 Come play Ludo on BondhuAdda! Room Code: ${Ludo.roomId}` });
+      toast('Invite sent!');
     }
   });
 }
@@ -2628,36 +2772,54 @@ function buildLudoStaticBoardSVG() {
   g += `</svg>`;
   return g;
 }
-function buildLudoTokensInner(st) {
-  let g = `<defs>
-    ${LUDO_COLORS.map((c, ci) => `<radialGradient id="tokG${ci}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="40%" stop-color="${c}"/><stop offset="100%" stop-color="${c}" stop-opacity="1"/></radialGradient>`).join('')}
-  </defs>`;
+function ludoPinInner(color) {
+  return `<ellipse cx="0" cy=".43" rx=".23" ry=".07" fill="rgba(0,0,0,.4)"/>`
+    + `<path d="M0 .42 C-.08 .3 -.31 .12 -.31 -.13 A.31 .31 0 0 1 .31 -.13 C.31 .12 .08 .3 0 .42 Z" fill="url(#tokG${color})" stroke="rgba(0,0,0,.55)" stroke-width=".045" stroke-linejoin="round"/>`
+    + `<circle cx="0" cy="-.13" r=".14" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".025"/>`
+    + `<circle cx="-.13" cy="-.25" r=".05" fill="#fff" opacity=".7"/>`
+    + `<circle cx="0" cy="0" r=".5" fill="transparent"/>`;
+}
+// Build token elements ONCE per game (never cleared on a move). Moves only change transform/class.
+function ludoEnsureTokens(st) {
+  const layer = $('#ludoTokensLayer'); if (!layer) return false;
+  const sig = (st.players || []).map(p => p.color).join(',');
+  if (layer.dataset.sig === sig) return true;
+  let g = `<defs>${LUDO_COLORS.map((c, ci) => `<radialGradient id="tokG${ci}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="40%" stop-color="${c}"/><stop offset="100%" stop-color="${c}" stop-opacity="1"/></radialGradient>`).join('')}</defs>`;
+  (st.players || []).forEach((p, pi) => {
+    for (let ti = 0; ti < 4; ti++) {
+      g += `<g class="ludo-tok" id="tk_${pi}_${ti}" data-act="noop" data-ti="${ti}"><g class="pin-pos">`
+        + `<circle class="ring-bg" cx="0" cy="0" r=".52" fill="none" stroke="#0f172a" stroke-width=".06"/><circle class="tok-ring" cx="0" cy="0" r=".46" fill="none" stroke="#facc15" stroke-width=".18"/>`
+        + `<g class="pin-in">${ludoPinInner(p.color)}</g></g></g>`;
+    }
+  });
+  layer.innerHTML = g; layer.dataset.sig = sig; Ludo.shown = null;
+  return true;
+}
+function ludoSetTok(el, x, y, ms) {
+  const pp = el.firstElementChild; if (!pp) return;
+  const t = `translate(${x}px,${y}px)`;
+  if (!el._init) { pp.style.transition = 'none'; pp.style.transform = t; void pp.getBoundingClientRect(); pp.style.transition = ''; el._init = 1; return; }
+  pp.style.transitionDuration = ms + 'ms';
+  if (pp.style.transform !== t) pp.style.transform = t;
+}
+function ludoPlaceAll(st, toks, ms) {
   const moverSeat = ludoActiveMover(st, st.turn);
   const movable = (st.rolled && st.turn === Ludo.mySeat && !st.winner) ? new Set(ludoMovableTokens(st, moverSeat, st.dice)) : new Set();
   const buckets = {};
-  (st.players || []).forEach((p, pi) => {
-    (st.tokens[pi] || []).forEach((pos, ti) => {
-      const [bx, by] = ludoTokenXY(p.color, ti, pos);
-      const key = `${bx.toFixed(1)},${by.toFixed(1)}`;
-      (buckets[key] = buckets[key] || []).push({ pi, ti, color: p.color, bx, by, mv: st.turn === Ludo.mySeat && pi === moverSeat && movable.has(ti) });
-    });
-  });
-  Object.values(buckets).forEach(list => {
-    list.forEach((tk, k) => {
-      const off = list.length > 1 ? (k - (list.length - 1) / 2) * 0.16 : 0;
-      const cx = tk.bx + off, cy = tk.by + (list.length > 1 && k % 2 ? 0.08 : 0);
-      g += `<g class="ludo-tok ${tk.mv ? 'movable' : ''}" data-act="${tk.mv ? 'ludoMove' : 'noop'}" data-ti="${tk.ti}">`;
-      if (tk.mv) g += `<circle class="tok-ring" cx="${cx}" cy="${cy}" r=".46" fill="none" stroke="#0f172a" stroke-width=".18"/>`;
-      g += `<g transform="translate(${cx} ${cy})"><g class="pin-in">`;
-      g += `<ellipse cx="0" cy=".43" rx=".23" ry=".07" fill="rgba(0,0,0,.4)"/>`;
-      g += `<path d="M0 .42 C-.08 .3 -.31 .12 -.31 -.13 A.31 .31 0 0 1 .31 -.13 C.31 .12 .08 .3 0 .42 Z" fill="url(#tokG${tk.color})" stroke="rgba(0,0,0,.55)" stroke-width=".045" stroke-linejoin="round"/>`;
-      g += `<circle cx="0" cy="-.13" r=".14" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".025"/>`;
-      g += `<circle cx="-.13" cy="-.25" r=".05" fill="#fff" opacity=".7"/>`;
-      g += `<circle cx="0" cy="0" r=".5" fill="transparent"/>`;
-      g += `</g></g></g>`;
-    });
-  });
-  return g;
+  (st.players || []).forEach((p, pi) => (toks[pi] || []).forEach((pos, ti) => {
+    const [bx, by] = ludoTokenXY(p.color, ti, pos);
+    const key = `${bx.toFixed(1)},${by.toFixed(1)}`;
+    (buckets[key] = buckets[key] || []).push({ pi, ti, bx, by });
+  }));
+  Object.values(buckets).forEach(list => list.forEach((tk, k) => {
+    const off = list.length > 1 ? (k - (list.length - 1) / 2) * 0.16 : 0;
+    const cx = tk.bx + off, cy = tk.by + (list.length > 1 && k % 2 ? 0.08 : 0);
+    const el = document.getElementById(`tk_${tk.pi}_${tk.ti}`); if (!el) return;
+    ludoSetTok(el, cx, cy, ms);
+    const mv = st.turn === Ludo.mySeat && tk.pi === moverSeat && movable.has(tk.ti);
+    el.classList.toggle('movable', mv);
+    el.dataset.act = mv ? 'ludoMove' : 'noop';
+  }));
 }
 function ludoRenderCards(st) {
   const present = new Map((st.players || []).map((p, i) => [p.color, { p, i }]));
@@ -2665,19 +2827,21 @@ function ludoRenderCards(st) {
     const hit = present.get(ci);
     const col = LUDO_COLORS[ci];
     if (!hit) {
-      if (st.oneVsBot) return `<div class="lcard off" style="--c:${col}"></div>`;
-      return `<div class="lcard empty" style="--c:${col}"><div class="lc-av">${av({ name: '?' }, 36)}</div><div class="lc-info"><b>Waiting…</b><small>${LUDO_NAMES[ci]}</small></div></div>`;
+      if (st.oneVsBot) return `<div class="lcard off" data-ci="${ci}" style="--c:${col}"></div>`;
+      return `<div class="lcard empty" data-ci="${ci}" style="--c:${col}"><div class="lc-av">${av({ name: '?' }, 38)}</div><b>Waiting…</b><small>${LUDO_NAMES[ci]}</small></div>`;
     }
-    const { p, i } = hit;
+    const { p } = hit;
     const u = S.users.get(p.uid) || { name: p.name, avatar: '' };
     const face = p.isBot ? { name: '🤖', avatar: '' } : { name: p.name, avatar: u.avatar || '' };
-    const act = i === st.turn && !st.winner;
-    return `<div class="lcard ${act ? 'act' : ''}" style="--c:${col}"><div class="lc-av">${av(face, 36)}</div><div class="lc-info"><b>${esc(p.name)}</b><small>Lv ${Number(u.level) || 1} · 🪙 ${Number(u.coins) >= 0 && u.coins !== undefined ? Number(u.coins) : 1000}</small></div></div>`;
+    const coins = (u.coins !== undefined && Number(u.coins) >= 0) ? Number(u.coins) : 1000;
+    return `<div class="lcard" data-ci="${ci}" style="--c:${col}"><div class="lc-av">${av(face, 38)}</div><b>${esc(p.name)}</b><small>Lv ${Number(u.level) || 1} · 🪙 ${coins}</small></div>`;
   };
   const top = `${card(3)}${card(0)}`, bot = `${card(2)}${card(1)}`;
   const tEl = $('#ludoCardsTop'), bEl = $('#ludoCardsBot');
   if (tEl && tEl.dataset.sig !== top) { tEl.innerHTML = top; tEl.dataset.sig = top; }
   if (bEl && bEl.dataset.sig !== bot) { bEl.innerHTML = bot; bEl.dataset.sig = bot; }
+  const actCi = (!st.winner && st.players[st.turn]) ? st.players[st.turn].color : -1;
+  $$('#ludoStage .lcard').forEach(el => el.classList.toggle('act', +el.dataset.ci === actCi));
 }
 function renderLudo() {
   const body = $('#ludoBody'); if (!body) return;
@@ -2722,18 +2886,23 @@ function renderLudo() {
   if (!$('#ludoBoardWrap')) {
     body.innerHTML = `
       <div id="ludoTeamSlot"></div>
-      <div id="ludoCardsTop" class="ludo-cards"></div>
-      <div id="ludoBoardWrap" class="ludo-board-wrap">
-        ${buildLudoStaticBoardSVG()}
-        <svg id="ludoTokensLayer" class="ludo-tokens" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="ludoStage" class="ludo-stage">
+        <div id="ludoCardsTop" class="ludo-cards"></div>
+        <div id="ludoBoardWrap" class="ludo-board-wrap">
+          ${buildLudoStaticBoardSVG()}
+          <svg id="ludoTokensLayer" class="ludo-tokens" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div id="ludoCardsBot" class="ludo-cards"></div>
+        <div id="ludoDice" class="ldie-host" data-act="ludoRoll" title="Roll dice">
+          <div class="ldie-ring"></div><div class="ldie-shadow"></div>
+          <div class="ldie-body"><div class="ldie">${ludoDieFacesHTML()}</div></div>
+        </div>
       </div>
-      <div id="ludoCardsBot" class="ludo-cards"></div>
       <div class="ludo-ctrl glass">
         <div class="flex-1 min-w-0">
           <div id="ludoPlayersRow" class="flex flex-wrap gap-1 mb-1"></div>
           <div id="ludoLastText" class="text-xs tx2 trunc"></div>
         </div>
-        <button id="ludoDice" class="ludo-dice" data-act="ludoRoll" title="Roll dice"></button>
       </div>
       <div class="ludo-chat glass">
         <div id="ludoMsgs" class="ludo-msgs"></div>
@@ -2757,8 +2926,7 @@ function renderLudo() {
   if (tSlot) {
     tSlot.innerHTML = st.gameMode === 'team' ? `<div class="ludo-tscore glass"><span class="ts"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[0]}"></span><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[2]};margin-left:-3px"></span><span>Red+Yellow: ${ludoTeamScore(st,'A')}/8</span></span><span class="tx2">VS</span><span class="ts"><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[3]}"></span><span style="width:9px;height:9px;border-radius:50%;background:${LUDO_COLORS[1]};margin-left:-3px"></span><span>Blue+Green: ${ludoTeamScore(st,'B')}/8</span></span></div>` : '';
   }
-  const tokLayer = $('#ludoTokensLayer');
-  if (tokLayer) tokLayer.innerHTML = buildLudoTokensInner(st);
+  ludoSyncTokens(st);
   const pRow = $('#ludoPlayersRow');
   if (pRow) pRow.innerHTML = '';
   ludoRenderCards(st);
@@ -2772,22 +2940,25 @@ function renderLudo() {
   if (lt) lt.textContent = st.lastText || (myTurn ? 'Your turn — tap dice!' : `${curP?.name || ''}'s turn`);
   const dBtn = $('#ludoDice');
   if (dBtn) {
-    if (!Ludo.rolling) dBtn.classList.remove('spin');
-    dBtn.classList.toggle('ready', !!(myTurn && !st.rolled));
-    const face = String(st.dice || 1);
-    if (dBtn.dataset.face !== face) { dBtn.innerHTML = ludoDiceSVG(st.dice); dBtn.dataset.face = face; }
+    dBtn.classList.toggle('ready', !!(myTurn && !st.rolled && !Ludo.rolling && !Ludo.walking));
+    const cube = dBtn.querySelector('.ldie');
+    const seq = st.rollSeq || 0;
+    if (Ludo.seenSeq == null) Ludo.seenSeq = seq;
+    else if (seq !== Ludo.seenSeq) {
+      const mine = Ludo.localRollSeq === seq;
+      Ludo.seenSeq = seq;
+      if (/Pala Batil/.test(st.lastText || '')) ludoShowFX('3 bar 6! Pala Batil', '#fb923c', 26);
+      if (!mine && !Ludo.rolling) { Ludo.remoteRolling = true; ludoAnimateDice(st.dice, 900).then(() => { Ludo.remoteRolling = false; }); }
+    }
+    if (cube && !Ludo.rolling && !Ludo.remoteRolling && cube.dataset.face !== String(st.dice || 1)) ludoSetDie(st.dice || 1);
+    ludoPlaceDice(st);
   }
 }
 
 /* ============ action dispatcher ============ */
 const A = {
   closeModal(d, t) { t.closest('.overlay')?.close(); },
-  authTab(d) {
-    authMode = d.t; $('#tabLogin').classList.toggle('on', d.t === 'login'); $('#tabSignup').classList.toggle('on', d.t === 'signup');
-    $('#signupOnly').classList.toggle('hidden', d.t !== 'signup'); $('#authBtn').textContent = d.t === 'login' ? 'Log in' : 'Create account'; $('#authErr').textContent = '';
-    $('#fPass').autocomplete = d.t === 'login' ? 'current-password' : 'new-password';
-  },
-  async forgot() { const e = $('#fEmail').value.trim(); if (!e) return ($('#authErr').textContent = 'Enter your email above first.'); try { await sendPasswordResetEmail(auth, e); $('#authErr').style.color = '#4ade80'; $('#authErr').textContent = 'Password reset email sent.'; setTimeout(() => { $('#authErr').style.color = ''; }, 4000); } catch (er) { $('#authErr').textContent = authErrMap[er.code] || er.message; } },
+  googleSignIn() { doGoogleSignIn(); },
   setTab(d) { S.tab = d.t; $('#app').dataset.view = S.activeChatId && innerWidth >= 768 ? 'chat' : 'list'; if (innerWidth < 768) $('#app').dataset.view = 'list'; renderNav(); renderPanel(); },
   openChat(d) { openChat(d.id); },
   back() { closeChat(); },
