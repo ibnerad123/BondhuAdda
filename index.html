@@ -499,7 +499,7 @@ function listTime(ts) {
 }
 const fmtDur = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const fmtCallDurExact = sec => { sec = Math.max(0, Math.round(sec || 0)); if (sec < 60) return `${sec} sec`; const m = Math.floor(sec / 60), r = sec % 60; return `${m} min ${String(r).padStart(2, '0')} sec`; };
-const linkify = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" class="lnk">$1</a>');
+const linkify = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" class="lnk">$1</a>').replace(/(Room Code:\s*)([A-Z0-9]{4,8})/gi, '$1<span class="ludo-code-sel" style="user-select:all;-webkit-user-select:all;font-weight:800;letter-spacing:.8px">$2</span>');
 function fileToDataURL(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); }); }
 function compressImage(file, max = 900, q = .72, limit = 600000) {
   return new Promise((res, rej) => {
@@ -687,6 +687,7 @@ async function boot(user) {
   $('#splash')?.classList.add('hidden'); $('#auth').classList.add('hidden'); $('#app').classList.add('on');
   S.tab = 'chats'; renderNav(); renderPanel(); renderMeRail(); icons();
   startListeners(); initPeer();
+  ludoCheckPendingJoin();
   S.hb = setInterval(() => updateDoc(doc(db, 'users', S.uid), { isOnline: true, lastSeen: Date.now() }).catch(() => {}), 30000);
   S.tick = setInterval(tickers, 2000); S.exp = setInterval(expirySweep, 20000);
 }
@@ -2315,6 +2316,45 @@ function ludoMarkCodeExpired(code) {
     localStorage.setItem('ba_expired_ludo', JSON.stringify([...s].slice(-100)));
   } catch (e) {}
 }
+function ludoRoomLink(code) {
+  const clean = String(code || '').trim().toUpperCase();
+  const base = location.href.split('#')[0].split('?')[0];
+  return `${base}?code=${encodeURIComponent(clean)}`;
+}
+(function captureLudoUrlCode() {
+  try {
+    const p = new URLSearchParams(location.search);
+    const c = (p.get('code') || '').trim().toUpperCase();
+    if (c && c.length >= 4) sessionStorage.setItem('ba_pending_ludo_code', c);
+  } catch (e) {}
+})();
+function ludoCheckPendingJoin() {
+  let code = '';
+  try {
+    const p = new URLSearchParams(location.search);
+    code = (p.get('code') || '').trim().toUpperCase() || (sessionStorage.getItem('ba_pending_ludo_code') || '').trim().toUpperCase();
+    if (code) sessionStorage.removeItem('ba_pending_ludo_code');
+    if (p.has('code')) history.replaceState(null, '', location.pathname + location.hash);
+  } catch (e) {}
+  if (!code || code.length < 4) return;
+  openLudoScreen();
+  const inp = $('#ludoCodeInp'); if (inp) inp.value = code;
+  setTimeout(() => ludoJoinRoom(code), 150);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.lnk');
+  if (!a || !S.uid) return;
+  try {
+    const u = new URL(a.href, location.href);
+    const c = (u.searchParams.get('code') || '').trim().toUpperCase();
+    if (c && c.length >= 4 && a.href.includes('?code=')) {
+      e.preventDefault();
+      openLudoScreen();
+      const inp = $('#ludoCodeInp'); if (inp) inp.value = c;
+      ludoJoinRoom(c);
+    }
+  } catch (err) {}
+});
 function ludoCopyText(text) {
   const str = String(text || '');
   if (navigator.clipboard?.writeText) {
@@ -2474,6 +2514,7 @@ async function ludoCreateRoom(count) {
 async function ludoJoinRoom(rawCode) {
   const code = String(rawCode || '').trim().toUpperCase();
   if (!code || code.length < 4) return toast('Enter a valid Room Code');
+  const _inp = $('#ludoCodeInp'); if (_inp) _inp.value = code;
   if (ludoExpiredSet().has(code)) return toast('Code Expired / Room Closed');
   ludoLeave();
   try {
@@ -3027,7 +3068,8 @@ function ludoInviteModal() {
     o.close();
     const cid = directId(S.uid, uid);
     if (S.chats.has(cid)) {
-      await sendMessage(cid, { type: 'text', text: `🎲 Come play Ludo on BondhuAdda! Room Code: ${roomCode} - Open Ludo > Join Room > Enter this code` });
+      const roomLink = ludoRoomLink(roomCode);
+      await sendMessage(cid, { type: 'text', text: `Come play Ludo on BondhuAdda! 🎲\nRoom Code: ${roomCode}\nTap to Join: ${roomLink}` });
       toast(`Invite sent to ${name}`);
     }
   });
